@@ -1,0 +1,13 @@
+.pm { margin: 16px 0; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; }
+.pm-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; font-size: 14px; }
+.pm-head span { color: #6b7280; font-size: 13px; }
+.pm--great .pm-head strong { color: #16a34a; }
+.pm--fair .pm-head strong { color: #ca8a04; }
+.pm--high .pm-head strong { color: #dc2626; }
+.pm-bar { position: relative; display: flex; height: 8px; border-radius: 4px; overflow: visible; }
+.pm-zone { flex: 1; }
+.pm-zone--great { background: #86efac; border-radius: 4px 0 0 4px; }
+.pm-zone--fair { background: #fde68a; }
+.pm-zone--high { background: #fca5a5; border-radius: 0 4px 4px 0; }
+.pm-pin { position: absolute; top: -4px; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: #0b3d2e; }
+.pm-foot { margin: 10px 0 0; color: #6b7280; font-size: 12px; line-height: 1.5; }

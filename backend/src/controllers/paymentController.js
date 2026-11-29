@@ -1,39 +1,45 @@
 import Stripe from 'stripe';
+import mongoose from 'mongoose';
+import Phone from '../models/Phone.js';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || 'sk_test_dummy_key');
 
 // Create Payment Intent
 export async function createPaymentIntent(req, res) {
   try {
-    const { amount, currency = 'inr' } = req.body;
-
-    if (!amount || amount <= 0) {
-      return res.status(400).json({
-        success: false,
-        message: 'Invalid amount. Amount must be greater than 0.',
-      });
+    const { phoneIds } = req.body;
+    if (!Array.isArray(phoneIds) || phoneIds.length === 0 || phoneIds.length > 10 || !phoneIds.every((id) => mongoose.isValidObjectId(id))) {
+      return res.status(400).json({ success: false, message: 'Your cart is empty or invalid.' });
     }
 
-    // Create a PaymentIntent with Stripe
+    // The amount comes from our own prices, never from the browser.
+    const ids = [...new Set(phoneIds.map(String))];
+    const phones = await Phone.find({ _id: { $in: ids }, status: 'available', seller: { $ne: req.user.id } });
+    if (phones.length !== ids.length) {
+      return res.status(409).json({
+        success: false,
+        message: 'One of the phones in your cart is no longer available. Please review your cart.',
+      });
+    }
+    const amount = phones.reduce((sum, p) => sum + p.price, 0) * 100; // paise
+
     const paymentIntent = await stripe.paymentIntents.create({
-      amount: Math.round(amount), // Amount in smallest currency unit (paise for INR)
-      currency: currency,
-      automatic_payment_methods: {
-        enabled: true,
-      },
+      amount,
+      currency: 'inr',
+      automatic_payment_methods: { enabled: true },
     });
 
     res.status(200).json({
       success: true,
       clientSecret: paymentIntent.client_secret,
       paymentIntentId: paymentIntent.id,
+      amount,
     });
   } catch (error) {
     console.error('Stripe Payment Intent Error:', error);
     res.status(500).json({
       success: false,
       message: 'Failed to create payment intent',
-      error: error.message,
     });
   }
 }

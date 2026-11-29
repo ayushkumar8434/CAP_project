@@ -20,3 +20,11 @@ export function imageUrl(value) {
 export function firstImage(phone) {
   return imageUrl(phone?.images?.[0])
 }
+
+// Landing sections look best with real photos. Show phones that have one first,
+// and only fall back to photo-less phones if there are not enough.
+export function showcase(phones, count) {
+  const withPhoto = phones.filter((p) => p.images?.length)
+  const without = phones.filter((p) => !p.images?.length)
+  return [...withPhoto, ...without].slice(0, count)
+}

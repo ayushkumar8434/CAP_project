@@ -164,9 +164,6 @@ function Login() {
               <div className="login-field">
                 <div className="login-password-label">
                   <label htmlFor="login-password">Password</label>
-                  {!isSignup && (
-                    <span className="login-coming-soon">Forgot password? <span>Coming soon</span></span>
-                  )}
                 </div>
                 <div className="login-password-input">
                   <input
@@ -193,12 +190,6 @@ function Login() {
                 </div>
               </div>
 
-              {!isSignup && (
-                <label className="login-remember">
-                  <input name="remember" type="checkbox" disabled={loading} />
-                  <span>Remember me</span>
-                </label>
-              )}
 
               <button className="login-submit" type="submit" disabled={loading}>
                 {loading ? (isSignup ? 'Creating account...' : 'Logging in...') : (isSignup ? 'Sign Up' : 'Login')} <span aria-hidden="true">&rarr;</span>

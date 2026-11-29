@@ -1,93 +1,129 @@
-import { Link } from 'react-router-dom'
+import { useCallback, useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { API_BASE_URL } from '../../config'
+import { imageUrl, PLACEHOLDER_IMAGE } from '../../utils/images'
+import { ORDER_FLOW, PAYMENT_LABELS, PAYMENT_STATUS } from './orderLabels'
 import './Orders.css'
 
-const formatPrice = (price) =>
-  new Intl.NumberFormat('en-IN', {
-    style: 'currency',
-    currency: 'INR',
-    maximumFractionDigits: 0,
-  }).format(price)
+const inr = (n) =>
+  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n)
 
-const STATUS_LABELS = {
-  paid: 'Paid',
-  pending: 'Payment pending',
-  pay_on_delivery: 'Pay on delivery',
-}
-
-function loadOrders() {
-  const token = localStorage.getItem('authToken')
-  if (!token) return null
-  const user = JSON.parse(localStorage.getItem('user') || '{}')
-  const all = JSON.parse(localStorage.getItem('orders') || '[]')
-  return all.filter((o) => o.userEmail === user.email)
+function Timeline({ order }) {
+  if (order.status === 'cancelled') return <p className="ord-cancelled">This order was cancelled.</p>
+  const reached = ORDER_FLOW.findIndex(([s]) => s === order.status)
+  return (
+    <ol className="ord-timeline">
+      {ORDER_FLOW.map(([status, label], i) => {
+        const at = order.history.find((h) => h.status === status)?.at
+        return (
+          <li key={status} className={i <= reached ? 'is-reached' : ''}>
+            <span className="ord-dot" aria-hidden="true" />
+            <strong>{label}</strong>
+            {at && <small>{new Date(at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</small>}
+          </li>
+        )
+      })}
+    </ol>
+  )
 }
 
 function Orders() {
-  const orders = loadOrders()
+  const navigate = useNavigate()
+  const [orders, setOrders] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
-  if (orders === null) {
-    return (
-      <main className="orders-page">
-        <div className="orders-inner orders-empty">
-          <h1>Your Orders</h1>
-          <p>Please log in to see your orders.</p>
-          <Link to="/login" className="np-button np-button--primary">Log in</Link>
-        </div>
-      </main>
-    )
-  }
+  const headers = () => ({ Authorization: `Bearer ${localStorage.getItem('authToken')}` })
 
-  if (orders.length === 0) {
-    return (
-      <main className="orders-page">
-        <div className="orders-inner orders-empty">
-          <h1>Your Orders</h1>
-          <p>You have not placed any orders yet.</p>
-          <Link to="/phones" className="np-button np-button--primary">Browse Phones</Link>
-        </div>
-      </main>
-    )
+  const load = useCallback(async () => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/orders/mine`, { headers: headers() })
+      if (res.status === 401) {
+        navigate('/login', { state: { from: '/orders' } })
+        return
+      }
+      const data = await res.json()
+      if (!res.ok || !data.success) throw new Error(data.message)
+      setOrders(data.orders)
+    } catch (e) {
+      setError(e.message || 'Could not load your orders.')
+    } finally {
+      setLoading(false)
+    }
+  }, [navigate])
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- data fetch on mount
+    load()
+  }, [load])
+
+  async function cancel(id) {
+    if (!window.confirm('Cancel this order?')) return
+    setError('')
+    const res = await fetch(`${API_BASE_URL}/orders/${id}/cancel`, { method: 'PATCH', headers: headers() })
+    if (res.ok) load()
+    else setError((await res.json()).message || 'Could not cancel the order.')
   }
 
   return (
-    <main className="orders-page">
-      <div className="orders-inner">
-        <h1>Your Orders</h1>
-        {orders.map((order) => (
-          <section key={order.reference} className="order-card">
-            <header className="order-card-head">
+    <main className="ord-page">
+      <div className="ord-inner">
+        <header className="ord-head">
+          <p className="ord-eyebrow">BUYING</p>
+          <h1>Your orders</h1>
+        </header>
+
+        {error && <p className="ord-error" role="alert">{error}</p>}
+        {loading && <p>Loading...</p>}
+
+        {!loading && orders.length === 0 && (
+          <div className="ord-empty">
+            <div aria-hidden="true">🛍️</div>
+            <h2>No orders yet</h2>
+            <p>Phones you buy will show up here.</p>
+            <Link to="/phones" className="np-button np-button--primary">Browse phones</Link>
+          </div>
+        )}
+
+        {orders.map((o) => (
+          <article key={o._id} className="ord-card">
+            <header className="ord-card-head">
               <div>
-                <p className="order-card-ref">Order {order.reference}</p>
-                <p className="order-card-meta">
-                  Placed on {new Date(order.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                <p className="ord-ref">Order {o.reference}</p>
+                <p className="ord-meta">
+                  Placed on {new Date(o.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                 </p>
               </div>
-              <span className={`order-status order-status--${order.paymentStatus}`}>
-                {STATUS_LABELS[order.paymentStatus] || order.paymentStatus}
-              </span>
+              <span className={`ord-pay ord-pay--${o.payment.status}`}>{PAYMENT_STATUS[o.payment.status]}</span>
             </header>
 
-            <div className="order-card-items">
-              {order.items.map((item) => (
-                <div key={item._id} className="order-card-item">
+            <ul className="ord-items">
+              {o.items.map((i) => (
+                <li key={i.phone}>
+                  <img src={imageUrl(i.image)} alt="" onError={(e) => { e.currentTarget.src = PLACEHOLDER_IMAGE }} />
                   <div>
-                    <p className="order-card-brand">{item.brand}</p>
-                    <p className="order-card-title">{item.title}</p>
-                    <p className="order-card-meta">{item.storage} • {item.condition}</p>
+                    <strong>{i.title}</strong>
+                    <small>{i.brand} · {i.storage} · {i.condition}</small>
                   </div>
-                  <p className="order-card-price">{formatPrice(item.price)}</p>
-                </div>
+                  <span>{inr(i.price)}</span>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            <footer className="order-card-foot">
-              <p className="order-card-meta">
-                Payment: {order.paymentMethod || 'Card'}<br />
-                Deliver to: {order.customer.address}, {order.customer.city} {order.customer.pincode}
+            <Timeline order={o} />
+
+            <footer className="ord-foot">
+              <p className="ord-meta">
+                {PAYMENT_LABELS[o.payment.method]}{o.payment.detail ? ` (${o.payment.detail})` : ''} · Deliver to {o.customer.address}, {o.customer.city} {o.customer.pincode}
               </p>
-              <p className="order-card-total">Total {formatPrice(order.total)}</p>
+              <div className="ord-foot-right">
+                <strong>Total {inr(o.total)}</strong>
+                {o.status === 'placed' && (
+                  <button type="button" className="ord-cancel" onClick={() => cancel(o._id)}>Cancel order</button>
+                )}
+              </div>
             </footer>
-          </section>
+          </article>
         ))}
       </div>
     </main>

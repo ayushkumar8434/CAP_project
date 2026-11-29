@@ -1,2 +1,5 @@
 .env
 uploads/
+
+# Local-only backup written by src/fixSeedPrices.js
+seed-prices-backup.json

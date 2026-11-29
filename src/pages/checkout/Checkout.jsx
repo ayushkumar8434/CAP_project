@@ -5,18 +5,6 @@ import './Checkout.css'
 
 import { API_BASE_URL } from '../../config'
 
-function makeReference() {
-  return `NP-${Date.now().toString().slice(-8)}`
-}
-
-function saveOrder(order) {
-  const orders = JSON.parse(localStorage.getItem('orders') || '[]')
-  const user = JSON.parse(localStorage.getItem('user') || '{}')
-  orders.unshift({ ...order, userEmail: user.email || order.customer.email })
-  localStorage.setItem('orders', JSON.stringify(orders))
-  localStorage.setItem('lastOrder', JSON.stringify(order))
-}
-
 const PAYMENT_METHODS = [
   { id: 'card', label: 'Credit / Debit Card', icon: '💳' },
   { id: 'upi', label: 'UPI', icon: '📱' },
@@ -92,115 +80,71 @@ function Checkout() {
       return
     }
 
-    if (paymentMethod !== 'card') {
-      // UPI / Net Banking / Wallet / COD are not processed by Stripe yet.
-      // The order is recorded locally; UPI, Net Banking and Wallet are marked pending.
-      const labels = { upi: `UPI (${upiId.trim()})`, netbanking: `Net Banking (${bank})`, wallet: `Wallet (${wallet})`, cod: 'Cash on Delivery' }
-      const order = {
-        customer: formData,
-        items: cart,
-        total,
-        reference: makeReference(),
-        date: new Date().toISOString(),
-        paymentStatus: paymentMethod === 'cod' ? 'pay_on_delivery' : 'pending',
-        paymentMethod: labels[paymentMethod],
+    const token = localStorage.getItem('authToken')
+    if (!token) {
+      navigate('/login', { state: { from: '/checkout' } })
+      return
+    }
+    const authHeaders = { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }
+
+    // Saves the order on the server. The server works out the price itself.
+    async function placeOrder(payment) {
+      const res = await fetch(`${API_BASE_URL}/orders`, {
+        method: 'POST',
+        headers: authHeaders,
+        body: JSON.stringify({ phoneIds: cart.map((p) => p._id), customer: formData, payment }),
+      })
+      const data = await res.json()
+      if (res.status === 401) {
+        navigate('/login', { state: { from: '/checkout' } })
+        return null
       }
+      if (!res.ok || !data.success) throw new Error(data.message || 'Could not place the order.')
       localStorage.setItem('cart', JSON.stringify([]))
-      saveOrder(order)
-      navigate('/order-confirmation', { state: { demoOrder: order } })
-      return
+      navigate('/order-confirmation', { state: { order: data.order } })
+      return data.order
     }
 
-    if (!stripe || !elements) {
-      setFormError('Stripe is not loaded yet. Please wait.')
-      return
-    }
-
-    setPaymentProcessing(true)
     setLoading(true)
-
     try {
-      // Get auth token
-      const token = localStorage.getItem('authToken')
-      if (!token) {
-        setFormError('Please login to complete checkout.')
-        setLoading(false)
-        setPaymentProcessing(false)
-        setTimeout(() => navigate('/login'), 2000)
+      if (paymentMethod !== 'card') {
+        // UPI, net banking and wallets are not processed yet: the order is saved as "payment pending".
+        const detail = { upi: upiId.trim(), netbanking: bank, wallet, cod: '' }[paymentMethod]
+        await placeOrder({ method: paymentMethod, detail })
         return
       }
 
-      // Step 1: Create payment intent
-      const paymentIntentResponse = await fetch(`${API_BASE_URL}/payment/create-payment-intent`, {
+      if (!stripe || !elements) throw new Error('Stripe is not loaded yet. Please wait.')
+      setPaymentProcessing(true)
+
+      // Step 1: the server creates the payment for the real price of the phones in the cart.
+      const intentRes = await fetch(`${API_BASE_URL}/payment/create-payment-intent`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          amount: total * 100, // Convert to paise (smallest unit)
-          currency: 'inr',
-        }),
+        headers: authHeaders,
+        body: JSON.stringify({ phoneIds: cart.map((p) => p._id) }),
       })
+      const intentData = await intentRes.json()
+      if (!intentRes.ok || !intentData.success) throw new Error(intentData.message || 'Failed to create payment')
 
-      const paymentIntentData = await paymentIntentResponse.json()
-
-      if (!paymentIntentResponse.ok || !paymentIntentData.success) {
-        throw new Error(paymentIntentData.message || 'Failed to create payment')
-      }
-
-      // Step 2: Confirm payment with Stripe
-      const cardElement = elements.getElement(CardElement)
-      
-      const { error, paymentIntent } = await stripe.confirmCardPayment(
-        paymentIntentData.clientSecret,
-        {
-          payment_method: {
-            card: cardElement,
-            billing_details: {
-              name: formData.fullName,
-              email: formData.email,
-              phone: formData.phone,
-              address: {
-                line1: formData.address,
-                city: formData.city,
-                postal_code: formData.pincode,
-                country: 'IN',
-              },
-            },
+      // Step 2: the card is confirmed with Stripe directly from the browser.
+      const { error, paymentIntent } = await stripe.confirmCardPayment(intentData.clientSecret, {
+        payment_method: {
+          card: elements.getElement(CardElement),
+          billing_details: {
+            name: formData.fullName,
+            email: formData.email,
+            phone: formData.phone,
+            address: { line1: formData.address, city: formData.city, postal_code: formData.pincode, country: 'IN' },
           },
-        }
-      )
+        },
+      })
+      if (error) throw new Error(error.message)
+      if (paymentIntent.status !== 'succeeded') throw new Error('Payment was not successful')
 
-      if (error) {
-        throw new Error(error.message)
-      }
-
-      if (paymentIntent.status === 'succeeded') {
-        // Payment successful - create order
-        const demoOrder = {
-          customer: formData,
-          items: cart,
-          total,
-          reference: makeReference(),
-          date: new Date().toISOString(),
-          paymentStatus: 'paid',
-          paymentId: paymentIntent.id,
-          paymentMethod: 'Card',
-        }
-
-        // Clear cart and save order
-        localStorage.setItem('cart', JSON.stringify([]))
-        saveOrder(demoOrder)
-        
-        // Navigate to confirmation
-        navigate('/order-confirmation', { state: { demoOrder } })
-      } else {
-        throw new Error('Payment was not successful')
-      }
-    } catch (error) {
-      console.error('Payment error:', error)
-      setFormError(error.message || 'Payment failed. Please try again.')
+      // Step 3: the server checks with Stripe that this payment is real, then saves the order.
+      await placeOrder({ method: 'card', intentId: paymentIntent.id })
+    } catch (err) {
+      setFormError(err.message || 'Payment failed. Please try again.')
       setPaymentProcessing(false)
       setLoading(false)
     }
@@ -248,8 +192,8 @@ function Checkout() {
 
         <header className="checkout-header">
           <p className="checkout-eyebrow">SECURE CHECKOUT</p>
-          <h1>Payment Details</h1>
-          <p>Complete your order with secure Stripe payment.</p>
+          <h1>Checkout</h1>
+          <p>Add your delivery details and choose how you want to pay.</p>
         </header>
 
         <div className="checkout-layout">
@@ -484,7 +428,6 @@ function Checkout() {
             </div>
 
             <div className="secure-payment-badge">
-              <span>🔒</span>
               <div>
                 <strong>Secure Payment</strong>
                 <p>Powered by Stripe</p>

@@ -74,7 +74,7 @@
 .login-story h1 {
   margin: 28px 0 18px;
   color: #fff;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: inherit;
   font-size: clamp(42px, 5vw, 64px);
   font-weight: 400;
   letter-spacing: -2.6px;
@@ -236,7 +236,7 @@
 .login-card-heading h2 {
   margin: 0 0 9px;
   color: #173a2d;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: inherit;
   font-size: 38px;
   font-weight: 400;
   letter-spacing: -1.3px;
@@ -422,7 +422,7 @@
 .login-form-note {
   margin-top: 28px;
   color: #9aa59d;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: inherit;
   font-size: 12px;
   font-style: italic;
 }

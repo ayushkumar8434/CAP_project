@@ -2,12 +2,29 @@ import './Navbar.css'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 
+function Logo({ onClick }) {
+  return (
+    <Link className="logo" to="/" onClick={onClick} aria-label="PocketPhone home">
+      <span className="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+          <path d="M11 18.5h2" />
+        </svg>
+      </span>
+      <span className="logo-text">Pocket<b>Phone</b></span>
+    </Link>
+  )
+}
+
 function Navbar() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [userOpen, setUserOpen] = useState(false)
+  const [query, setQuery] = useState('')
   const [, forceRender] = useState(0)
   const menuButtonRef = useRef(null)
+  const userRef = useRef(null)
 
   // Login status and cart count are read on every render; the navbar re-renders on route change.
   const token = localStorage.getItem('authToken')
@@ -21,40 +38,59 @@ function Navbar() {
       userName = 'User'
     }
   }
+  const isAdmin = (() => {
+    try {
+      return JSON.parse(storedUser || '{}').role === 'admin'
+    } catch {
+      return false
+    }
+  })()
   const cartCount = JSON.parse(localStorage.getItem('cart') || '[]').length
 
   useEffect(() => {
-    if (!menuOpen) return undefined
-
-    function handleKeyDown(event) {
+    if (!menuOpen && !userOpen) return undefined
+    function onKey(event) {
       if (event.key === 'Escape') {
         setMenuOpen(false)
+        setUserOpen(false)
         menuButtonRef.current?.focus()
       }
     }
+    function onClick(event) {
+      if (userOpen && userRef.current && !userRef.current.contains(event.target)) setUserOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('mousedown', onClick)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('mousedown', onClick)
+    }
+  }, [menuOpen, userOpen])
 
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [menuOpen])
-
-  function closeMenu() {
+  function closeAll() {
     setMenuOpen(false)
+    setUserOpen(false)
   }
 
   function handleLogout() {
     localStorage.removeItem('authToken')
     localStorage.removeItem('user')
-    closeMenu()
+    closeAll()
     forceRender((n) => n + 1)
     navigate('/')
+  }
+
+  function handleSearch(e) {
+    e.preventDefault()
+    const q = query.trim()
+    closeAll()
+    navigate(q ? `/phones?q=${encodeURIComponent(q)}` : '/phones')
   }
 
   if (pathname === '/login') {
     return (
       <nav className="navbar navbar-login" aria-label="Main navigation">
-        <Link className="logo" to="/" onClick={closeMenu}>
-          PocketPhone
-        </Link>
+        <Logo onClick={closeAll} />
         <Link className="login-home-link" to="/">
           <span aria-hidden="true">&larr;</span> Back to Home
         </Link>
@@ -63,62 +99,89 @@ function Navbar() {
   }
 
   return (
-    <nav className={`navbar${menuOpen ? ' is-menu-open' : ''}`} aria-label="Main navigation">
-      <Link className="logo" to="/" onClick={closeMenu}>
-        PocketPhone
-      </Link>
+    <header className={`navbar${menuOpen ? ' is-menu-open' : ''}`}>
+      <nav className="nb-inner" aria-label="Main navigation">
+        <Logo onClick={closeAll} />
 
-      <button
-        className="nav-menu-toggle"
-        type="button"
-        ref={menuButtonRef}
-        aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-        aria-expanded={menuOpen}
-        aria-controls="primary-navigation"
-        onClick={() => setMenuOpen((isOpen) => !isOpen)}
-      >
-        <span />
-        <span />
-        <span />
-      </button>
+        <form className="nb-search" role="search" onSubmit={handleSearch}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search phones, e.g. iPhone 13"
+            aria-label="Search phones"
+          />
+        </form>
 
-      <div className="nav-links" id="primary-navigation">
-        {isLoggedIn && (
-          <>
-          <Link to="/phones" onClick={closeMenu}>Buy Phones</Link>
-          <Link to="/sell" onClick={closeMenu}>Sell Your Phone</Link>
-          <Link to="/orders" onClick={closeMenu}>Your Orders</Link>
-          <Link to="/my-listings" onClick={closeMenu}>My Listings</Link>
-          
-          <Link to="/cart" className="nav-cart-link" onClick={closeMenu}>
-            🛒 Cart
-            {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
-          </Link>
-          
-          </>
-        )}
-        {isLoggedIn ? (
-          <>
-            <span className="nav-user-name">Hi, {userName}</span>
-            <button
-              type="button"
-              className="nav-logout-btn"
-              onClick={handleLogout}
-            >
-              Logout
-            </button>
-          </>
-        ) : (
-          <Link
-            to="/login"
-            className="login-btn np-button np-button--primary"
-            onClick={closeMenu}
-          >
-            Login
-          </Link>
-        )}
-      </div>
-    </nav>
+        <button
+          className="nav-menu-toggle"
+          type="button"
+          ref={menuButtonRef}
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
+        <div className="nav-links" id="primary-navigation">
+          {isLoggedIn && <Link to="/phones" onClick={closeAll}>Buy</Link>}
+          <Link to="/sell-quote" onClick={closeAll}>Sell</Link>
+
+          {isLoggedIn && (
+            <Link to="/cart" className="nav-cart-link" onClick={closeAll} aria-label={`Cart, ${cartCount} items`}>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 4h2l2.2 11h10.5L20 8H6.2" />
+                <circle cx="9" cy="19" r="1.4" />
+                <circle cx="17" cy="19" r="1.4" />
+              </svg>
+              <span className="nav-cart-text">Cart</span>
+              {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
+            </Link>
+          )}
+
+          {isLoggedIn ? (
+            <div className="nav-user" ref={userRef}>
+              <button
+                type="button"
+                className="nav-user-btn"
+                aria-haspopup="menu"
+                aria-expanded={userOpen}
+                onClick={() => setUserOpen((open) => !open)}
+              >
+                <span className="nav-avatar" aria-hidden="true">{userName.charAt(0).toUpperCase()}</span>
+                <span className="nav-user-name">{userName}</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              {userOpen && (
+                <div className="nav-menu" role="menu">
+                  {isAdmin && <Link role="menuitem" to="/admin" onClick={closeAll}>Admin panel</Link>}
+                  <Link role="menuitem" to="/orders" onClick={closeAll}>Your orders</Link>
+                  <Link role="menuitem" to="/my-listings" onClick={closeAll}>My listings</Link>
+                  <Link role="menuitem" to="/sell-requests" onClick={closeAll}>Pickup requests</Link>
+                  <button role="menuitem" type="button" className="nav-logout-btn" onClick={handleLogout}>
+                    Log out
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <Link to="/login" className="login-btn np-button np-button--primary" onClick={closeAll}>
+              Login
+            </Link>
+          )}
+        </div>
+      </nav>
+    </header>
   )
 }
 

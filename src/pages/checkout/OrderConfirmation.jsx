@@ -1,102 +1,63 @@
-import { useEffect } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation } from 'react-router-dom'
+import { imageUrl, PLACEHOLDER_IMAGE } from '../../utils/images'
+import { PAYMENT_LABELS, PAYMENT_STATUS } from '../orders/orderLabels'
 import './OrderConfirmation.css'
 
+const inr = (n) =>
+  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n)
+
 function OrderConfirmation() {
-  const location = useLocation()
-  const navigate = useNavigate()
-  const demoOrder = location.state?.demoOrder
+  const order = useLocation().state?.order
+  if (!order) return <Navigate to="/orders" replace />
 
-  useEffect(() => {
-    // If no order data, redirect to home
-    if (!demoOrder) {
-      navigate('/', { replace: true })
-    }
-  }, [demoOrder, navigate])
-
-  if (!demoOrder) {
-    return null
-  }
-
-  const formatPrice = (price) => {
-    return new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
-      maximumFractionDigits: 0,
-    }).format(price)
-  }
-
+  const pay = order.payment
   return (
-    <main className="order-confirmation-page">
-      <div className="order-confirmation-inner">
-        <div className="confirmation-card">
-          <div className="success-icon" aria-hidden="true">
-            ✓
-          </div>
-
-          <h1>Order Placed Successfully!</h1>
-          <p className="confirmation-message">
-            Thank you for your order. We'll process it shortly.
+    <main className="oc-page">
+      <div className="oc-inner">
+        <div className="oc-hero">
+          <div className="oc-check" aria-hidden="true">✓</div>
+          <h1>Order placed</h1>
+          <p>
+            Thank you, {order.customer.fullName}. We have sent the details to {order.customer.email}.
           </p>
+          <p className="oc-ref">Order <strong>{order.reference}</strong></p>
+        </div>
 
-          <div className="order-reference">
-            <span className="reference-label">Order Reference:</span>
-            <span className="reference-number">{demoOrder.reference}</span>
-          </div>
-
-          <div className="order-details-section">
-            <h2>Order Summary</h2>
-
-            <div className="order-items">
-              {demoOrder.items.map((item) => (
-                <div key={item._id} className="order-item">
-                  <div className="order-item-info">
-                    <p className="order-item-brand">{item.brand}</p>
-                    <p className="order-item-title">{item.title}</p>
-                    <p className="order-item-specs">
-                      {item.storage} • {item.condition}
-                    </p>
+        <div className="oc-grid">
+          <section className="oc-card">
+            <h2>Your phones</h2>
+            <ul className="oc-items">
+              {order.items.map((i) => (
+                <li key={i.phone}>
+                  <img src={imageUrl(i.image)} alt="" onError={(e) => { e.currentTarget.src = PLACEHOLDER_IMAGE }} />
+                  <div>
+                    <strong>{i.title}</strong>
+                    <small>{i.brand} · {i.storage} · {i.condition}</small>
                   </div>
-                  <p className="order-item-price">{formatPrice(item.price)}</p>
-                </div>
+                  <span>{inr(i.price)}</span>
+                </li>
               ))}
-            </div>
+            </ul>
+            <div className="oc-total"><span>Total</span><strong>{inr(order.total)}</strong></div>
+          </section>
 
-            <div className="order-total">
-              <span>Total Amount:</span>
-              <span className="order-total-amount">{formatPrice(demoOrder.total)}</span>
-            </div>
-          </div>
-
-          <div className="delivery-info">
-            <h2>Delivery Information</h2>
-            <div className="delivery-details">
-              <p><strong>Name:</strong> {demoOrder.customer.fullName}</p>
-              <p><strong>Email:</strong> {demoOrder.customer.email}</p>
-              <p><strong>Phone:</strong> {demoOrder.customer.phone}</p>
-              <p><strong>Address:</strong></p>
-              <p className="address-text">
-                {demoOrder.customer.address}<br />
-                {demoOrder.customer.city}, {demoOrder.customer.pincode}
+          <section className="oc-card">
+            <h2>Delivery and payment</h2>
+            <dl className="oc-dl">
+              <div><dt>Deliver to</dt><dd>{order.customer.fullName}<br />{order.customer.address}, {order.customer.city} {order.customer.pincode}<br />{order.customer.phone}</dd></div>
+              <div><dt>Payment</dt><dd>{PAYMENT_LABELS[pay.method]}{pay.detail ? ` (${pay.detail})` : ''}<br /><span className={`oc-pay oc-pay--${pay.status}`}>{PAYMENT_STATUS[pay.status]}</span></dd></div>
+            </dl>
+            {pay.status === 'pending' && (
+              <p className="oc-note">
+                Online payment for this method is not processed yet, so your order is saved as payment pending.
               </p>
-            </div>
-          </div>
+            )}
+          </section>
+        </div>
 
-          <div className="confirmation-actions">
-            <Link to="/orders" className="np-button np-button--primary">
-              View Your Orders
-            </Link>
-            <Link to="/phones" className="np-button np-button--secondary">
-              Continue Shopping
-            </Link>
-            <Link to="/" className="np-button np-button--secondary">
-              Go to Home
-            </Link>
-          </div>
-
-          <p className="confirmation-note">
-            This is a demo order. No actual payment has been processed.
-          </p>
+        <div className="oc-actions">
+          <Link to="/orders" className="np-button np-button--primary">Track my order</Link>
+          <Link to="/phones" className="np-button np-button--secondary">Continue shopping</Link>
         </div>
       </div>
     </main>

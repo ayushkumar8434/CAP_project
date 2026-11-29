@@ -16,10 +16,10 @@ function FinalCTA() {
           Either way, make your next move a good one.
         </p>
         <div className="final-cta-actions">
-          <Link className="final-cta-link final-cta-primary np-button np-button--primary" to="/#popular-phones">
+          <Link className="final-cta-link final-cta-primary np-button np-button--primary" to="/phones">
             Explore Phones <span aria-hidden="true">↗</span>
           </Link>
-          <Link className="final-cta-link final-cta-secondary np-button np-button--secondary" to="/sell">
+          <Link className="final-cta-link final-cta-secondary np-button np-button--secondary" to="/sell-quote">
             Sell Your Phone <span aria-hidden="true">↗</span>
           </Link>
         </div>

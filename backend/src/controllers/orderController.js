@@ -1,0 +1,179 @@
+import crypto from "crypto";
+import mongoose from "mongoose";
+import Stripe from "stripe";
+import Order, { ORDER_STATUSES, PAYMENT_METHODS } from "../models/Order.js";
+import Phone from "../models/Phone.js";
+
+const clean = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+
+const newReference = () => `NP-${Date.now().toString(36).toUpperCase()}${crypto.randomBytes(2).toString("hex").toUpperCase()}`;
+
+function validateCustomer(c = {}) {
+  const customer = {
+    fullName: clean(c.fullName, 80),
+    email: clean(c.email, 120),
+    phone: clean(c.phone, 10),
+    address: clean(c.address, 200),
+    city: clean(c.city, 60),
+    pincode: clean(c.pincode, 6),
+  };
+  if (!customer.fullName || !customer.address || !customer.city) return { error: "Name, address and city are required." };
+  if (!/^\S+@\S+\.\S+$/.test(customer.email)) return { error: "Enter a valid email address." };
+  if (!/^\d{10}$/.test(customer.phone)) return { error: "Enter a 10-digit mobile number." };
+  if (!/^\d{6}$/.test(customer.pincode)) return { error: "Enter a 6-digit PIN code." };
+  return { customer };
+}
+
+/** POST /api/orders (auth). The server decides the price; the client only sends phone ids. */
+export const createOrder = async (req, res) => {
+  const { phoneIds, customer: rawCustomer, payment: rawPayment = {} } = req.body;
+
+  if (!Array.isArray(phoneIds) || phoneIds.length === 0 || phoneIds.length > 10) {
+    return res.status(400).json({ success: false, message: "Your cart is empty or too large." });
+  }
+  const ids = [...new Set(phoneIds.map(String))];
+  if (!ids.every((id) => mongoose.isValidObjectId(id))) {
+    return res.status(400).json({ success: false, message: "Invalid phone in cart." });
+  }
+  const { customer, error } = validateCustomer(rawCustomer);
+  if (error) return res.status(400).json({ success: false, message: error });
+
+  const method = rawPayment.method;
+  if (!PAYMENT_METHODS.includes(method)) {
+    return res.status(400).json({ success: false, message: "Choose a payment method." });
+  }
+
+  // Reserve every phone first. A phone can only be bought once.
+  const reserved = [];
+  const release = () => Promise.all(reserved.map((p) => Phone.updateOne({ _id: p._id }, { $set: { status: "available" } })));
+
+  for (const id of ids) {
+    const phone = await Phone.findOneAndUpdate(
+      { _id: id, status: "available", seller: { $ne: req.user.id } },
+      { $set: { status: "sold" } },
+      { new: true }
+    );
+    if (!phone) {
+      await release();
+      return res.status(409).json({
+        success: false,
+        message: "One of the phones in your cart is no longer available. Please review your cart.",
+      });
+    }
+    reserved.push(phone);
+  }
+
+  const total = reserved.reduce((sum, p) => sum + p.price, 0);
+
+  // Card payments: confirm with Stripe that this exact amount was really paid.
+  let paymentStatus = method === "cod" ? "pay_on_delivery" : "pending";
+  let intentId;
+  if (method === "card") {
+    try {
+      intentId = clean(rawPayment.intentId, 100);
+      const intent = await new Stripe(process.env.STRIPE_SECRET_KEY || "sk_test_dummy_key").paymentIntents.retrieve(intentId);
+      if (intent.status !== "succeeded" || intent.amount !== total * 100) throw new Error("not paid");
+      paymentStatus = "paid";
+    } catch {
+      await release();
+      return res.status(402).json({ success: false, message: "Card payment could not be confirmed." });
+    }
+  }
+
+  try {
+    const order = await Order.create({
+      user: req.user.id,
+      reference: newReference(),
+      items: reserved.map((p) => ({
+        phone: p._id,
+        title: p.title,
+        brand: p.brand,
+        storage: p.storage,
+        condition: p.condition,
+        image: p.images?.[0],
+        price: p.price,
+      })),
+      total,
+      customer,
+      payment: { method, detail: clean(rawPayment.detail, 80), status: paymentStatus, intentId },
+      history: [{ status: "placed" }],
+    });
+    return res.status(201).json({ success: true, order });
+  } catch (err) {
+    await release();
+    console.error("Create order error:", err);
+    return res.status(500).json({ success: false, message: "Could not place the order. Please try again." });
+  }
+};
+
+/** GET /api/orders/mine (auth) */
+export const myOrders = async (req, res) => {
+  const orders = await Order.find({ user: req.user.id }).sort({ createdAt: -1 });
+  res.json({ success: true, count: orders.length, orders });
+};
+
+/** PATCH /api/orders/:id/cancel (owner). Only before it ships. */
+export const cancelOrder = async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ success: false, message: "Invalid order ID." });
+  const order = await Order.findOne({ _id: req.params.id, user: req.user.id });
+  if (!order) return res.status(404).json({ success: false, message: "Order not found." });
+  if (order.status !== "placed") {
+    return res.status(400).json({ success: false, message: "This order can no longer be cancelled." });
+  }
+  order.status = "cancelled";
+  order.history.push({ status: "cancelled" });
+  await order.save();
+  await Phone.updateMany({ _id: { $in: order.items.map((i) => i.phone) }, status: "sold" }, { $set: { status: "available" } });
+  res.json({ success: true, order });
+};
+
+// ---- Admin ----
+const adminOnly = (req, res) => {
+  if (req.user.role !== "admin") {
+    res.status(403).json({ success: false, message: "Admins only." });
+    return false;
+  }
+  return true;
+};
+
+/** GET /api/admin/orders */
+export const adminListOrders = async (req, res) => {
+  if (!adminOnly(req, res)) return;
+  const orders = await Order.find().sort({ createdAt: -1 }).limit(200).populate("user", "name email");
+  res.json({ success: true, count: orders.length, orders });
+};
+
+/** PATCH /api/admin/orders/:id/status */
+export const adminSetOrderStatus = async (req, res) => {
+  if (!adminOnly(req, res)) return;
+  const { status } = req.body;
+  if (!ORDER_STATUSES.includes(status)) return res.status(400).json({ success: false, message: "Invalid status." });
+  if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ success: false, message: "Invalid order ID." });
+  const order = await Order.findById(req.params.id);
+  if (!order) return res.status(404).json({ success: false, message: "Order not found." });
+
+  const wasCancelled = order.status === "cancelled";
+  order.status = status;
+  order.history.push({ status });
+  // Cash on delivery is collected on delivery.
+  if (status === "delivered" && order.payment.status === "pay_on_delivery") order.payment.status = "paid";
+  await order.save();
+
+  const phoneIds = order.items.map((i) => i.phone);
+  if (status === "cancelled") {
+    await Phone.updateMany({ _id: { $in: phoneIds }, status: "sold" }, { $set: { status: "available" } });
+  } else if (wasCancelled) {
+    await Phone.updateMany({ _id: { $in: phoneIds }, status: "available" }, { $set: { status: "sold" } });
+  }
+  res.json({ success: true, order });
+};
+
+/** GET /api/admin/sell-requests */
+export const adminListSellRequests = async (req, res) => {
+  if (!adminOnly(req, res)) return;
+  const { default: SellRequest } = await import("../models/SellRequest.js");
+  const requests = await SellRequest.find().sort({ createdAt: -1 }).limit(200).populate("user", "name email");
+  res.json({ success: true, count: requests.length, requests });
+};
+
+export const adminOnlyCheck = adminOnly;

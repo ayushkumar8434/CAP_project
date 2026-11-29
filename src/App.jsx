@@ -8,11 +8,13 @@ import Hero from './components/Hero'
 import BrandSection from './components/BrandSection'
 import PopularPhones from './components/PopularPhones'
 import SellPhone from './pages/sell/sellphone'
-import FindPerfectPhone from './components/FindPerfectPhone'
+import StatsStrip from './components/StatsStrip'
+import TrustStrip from './components/TrustStrip'
+import BudgetSection from './components/BudgetSection'
 import TodaysDrops from './components/TodaysDrops'
 import YourPhoneValue from './components/YourPhoneValue'
-import GoodDeal from './components/GoodDeal'
 import FinalCTA from './components/FinalCTA'
+import HowItWorks from './components/HowItWorks'
 import Footer from './components/Footer'
 import PhoneListing from './pages/PhoneListing'
 import PhoneDetails from './pages/PhoneDetails'
@@ -21,6 +23,12 @@ import Checkout from './pages/checkout/Checkout'
 import OrderConfirmation from './pages/checkout/OrderConfirmation'
 import Orders from './pages/orders/Orders'
 import MyListings from './pages/sell/MyListings'
+import SellQuote from './pages/quote/SellQuote'
+import SellRequests from './pages/quote/SellRequests'
+import Admin from './pages/admin/Admin'
+import Faq from './pages/info/Faq'
+import Terms from './pages/info/Terms'
+import Privacy from './pages/info/Privacy'
 import RequireAuth from './components/RequireAuth'
 import StripeWrapper from './components/StripeWrapper'
 
@@ -59,12 +67,14 @@ function HomePage() {
   return (
     <>
       <Hero />
+      <TrustStrip />
+      <StatsStrip />
       <BrandSection />
       <PopularPhones />
-      <FindPerfectPhone />
+      <BudgetSection />
       <TodaysDrops />
-      <GoodDeal />
       <YourPhoneValue />
+      <HowItWorks />
       <FinalCTA />
     </>
   )
@@ -95,6 +105,12 @@ function AppContent() {
         <Route path="/order-confirmation" element={<RequireAuth><OrderConfirmation /></RequireAuth>} />
         <Route path="/orders" element={<RequireAuth><Orders /></RequireAuth>} />
         <Route path="/my-listings" element={<RequireAuth><MyListings /></RequireAuth>} />
+        <Route path="/sell-quote" element={<SellQuote />} />
+        <Route path="/sell-requests" element={<RequireAuth><SellRequests /></RequireAuth>} />
+        <Route path="/admin" element={<RequireAuth><Admin /></RequireAuth>} />
+        <Route path="/faq" element={<Faq />} />
+        <Route path="/terms" element={<Terms />} />
+        <Route path="/privacy" element={<Privacy />} />
         <Route path="/sell" element={<RequireAuth><SellPhone /></RequireAuth>} />
         <Route path="/login" element={<Login />} />
         <Route path="*" element={<NotFound />} />

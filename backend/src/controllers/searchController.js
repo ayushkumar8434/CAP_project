@@ -217,7 +217,7 @@ const queryPhones = async (req, res) => {
       .skip(skip)
       .limit(cappedLimit)
       .select("-__v")
-      .populate("seller", "name email");
+      .populate("seller", "name");
 
     // Count total matching documents
     const totalPhones = await Phone.countDocuments(filter);
@@ -273,7 +273,7 @@ export const getPhoneById = async (req, res) => {
     // Find phone by ID
     const phone = await Phone.findById(id)
       .select("-__v")
-      .populate("seller", "name email");
+      .populate("seller", "name");
 
     if (!phone) {
       return res.status(404).json({
@@ -386,7 +386,7 @@ export const createPhone = async (req, res) => {
     });
 
     // Populate seller information
-    await phone.populate("seller", "name email");
+    await phone.populate("seller", "name");
 
     return res.status(201).json({
       success: true,
@@ -520,7 +520,7 @@ export const updatePhone = async (req, res) => {
     await phone.save();
 
     // Populate seller information
-    await phone.populate("seller", "name email");
+    await phone.populate("seller", "name");
 
     return res.status(200).json({
       success: true,

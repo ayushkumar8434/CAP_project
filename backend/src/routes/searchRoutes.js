@@ -8,6 +8,7 @@ import {
   deletePhone,
   getMyPhones,
 } from "../controllers/searchController.js";
+import { getPhoneInsights, getBatchInsights } from "../controllers/insightController.js";
 import { authMiddleware } from "../middleware/authMiddleware.js";
 
 const router = Router();
@@ -27,6 +28,9 @@ router.get("/", getAllPhones);
 
 // CRUD routes for individual phones
 // GET single phone by ID (public - no auth required)
+// Must come before /:id so "insights" is not treated as an ID
+router.get("/insights", (req, res, next) => getBatchInsights(req, res).catch(next));
+router.get("/:id/insights", (req, res, next) => getPhoneInsights(req, res).catch(next));
 router.get("/:id", getPhoneById);
 
 // POST create new phone (requires authentication)

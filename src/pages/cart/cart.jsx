@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { firstImage, PLACEHOLDER_IMAGE } from '../../utils/images'
 import './Cart.css'
 
 function Cart() {
@@ -69,14 +70,16 @@ function Cart() {
             </Link>
           </section>
         ) : (
-          <>
+          <div className="cart-layout">
             <div className="cart-items">
               {cart.map((phone) => (
                 <article className="cart-item" key={phone._id}>
                   <div className="cart-item-image">
-                    <div className="cart-image-placeholder">
-                      {phone.brand.charAt(0)}
-                    </div>
+                    <img
+                      src={firstImage(phone)}
+                      alt=""
+                      onError={(e) => { e.currentTarget.src = PLACEHOLDER_IMAGE }}
+                    />
                   </div>
                   <div className="cart-item-info">
                     <p className="cart-item-brand">{phone.brand}</p>
@@ -125,7 +128,7 @@ function Cart() {
                 </Link>
               </div>
             </div>
-          </>
+          </div>
         )}
       </div>
     </main>

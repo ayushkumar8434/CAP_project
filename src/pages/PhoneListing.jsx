@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import PhoneCard from '../components/PhoneCard'
+import { usePhoneInsights } from '../hooks/usePhoneInsights'
 import './PhoneListing.css'
 
 import { API_BASE_URL } from '../config'
@@ -8,6 +9,7 @@ import { API_BASE_URL } from '../config'
 function PhoneListing() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [phones, setPhones] = useState([])
+  const insights = usePhoneInsights(phones)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [pagination, setPagination] = useState({
@@ -138,8 +140,8 @@ function PhoneListing() {
           <p className="phone-listing-eyebrow">POCKETPHONE MARKETPLACE</p>
           <h1 className="phone-listing-title">Explore Phones</h1>
           <p className="phone-listing-description">
-            Discover quality pre-owned phones at great prices. Each device is
-            verified and ready for a new life.
+            Discover pre-owned phones at fair prices. Every listing shows how its
+            price compares with similar phones.
           </p>
         </header>
 
@@ -353,7 +355,7 @@ function PhoneListing() {
               <>
                 <div className="phone-grid">
                   {phones.map((phone) => (
-                    <PhoneCard key={phone._id} phone={phone} />
+                    <PhoneCard key={phone._id} phone={phone} insight={insights[phone._id]} />
                   ))}
                 </div>
 

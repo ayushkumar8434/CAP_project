@@ -1,53 +1,41 @@
+import { Link } from 'react-router-dom'
 import './BrandSection.css'
 
-const brands = [
-  { name: 'Apple', mark: 'A' },
-  { name: 'Samsung', mark: 'S' },
-  { name: 'OnePlus', mark: '1+' },
-  { name: 'Google', mark: 'G' },
-  { name: 'Xiaomi', mark: 'Mi' },
-  { name: 'Nothing', mark: 'N' },
-  { name: 'Oppo', mark: 'O' },
-  { name: 'Vivo', mark: 'V' },
-  { name: 'Realme', mark: 'R' },
-  { name: 'Motorola', mark: 'M' },
+const BRANDS = [
+  { name: 'Apple', mark: 'A', color: '#111827' },
+  { name: 'Samsung', mark: 'S', color: '#1d4ed8' },
+  { name: 'OnePlus', mark: '1+', color: '#dc2626' },
+  { name: 'Google', mark: 'G', color: '#16a34a' },
+  { name: 'Xiaomi', mark: 'Mi', color: '#ea580c' },
+  { name: 'Vivo', mark: 'V', color: '#2563eb' },
+  { name: 'Oppo', mark: 'O', color: '#15803d' },
+  { name: 'Realme', mark: 'R', color: '#ca8a04' },
+  { name: 'Nothing', mark: 'N', color: '#374151' },
+  { name: 'Motorola', mark: 'M', color: '#0369a1' },
 ]
-
-function BrandCard({ name, mark, decorative = false }) {
-  return (
-    <div className="brand-item" aria-hidden={decorative || undefined}>
-      <span className="brand-image" aria-hidden="true">{mark}</span>
-      <span className="brand-name">{name}</span>
-    </div>
-  )
-}
 
 function BrandSection() {
   return (
-    <section className="brand-section" aria-labelledby="brand-heading">
-      <header className="brand-header">
-        <p className="brand-label">EXPLORE BRANDS</p>
-        <h2 className="brand-title" id="brand-heading">Shop By Brand</h2>
-        <p className="brand-description">Find the phone that's right for you.</p>
-      </header>
-
-      <div className="brand-slider">
-        <div className="brand-track">
-          {brands.map((brand) => (
-            <BrandCard key={brand.name} {...brand} />
-          ))}
-          {brands.map((brand) => (
-            <BrandCard
-              key={`duplicate-${brand.name}`}
-              {...brand}
-              decorative
-            />
-          ))}
+    <section className="np-container brands" aria-labelledby="brand-heading">
+      <div className="section-head">
+        <div>
+          <p className="section-eyebrow">SHOP BY BRAND</p>
+          <h2 id="brand-heading">Pick your favourite brand</h2>
         </div>
+        <Link to="/phones" className="section-link">All phones →</Link>
       </div>
+      <ul className="brand-grid">
+        {BRANDS.map((b) => (
+          <li key={b.name}>
+            <Link to={`/phones?brand=${encodeURIComponent(b.name)}`} className="brand-tile">
+              <span className="brand-mark" style={{ '--brand': b.color }} aria-hidden="true">{b.mark}</span>
+              <span className="brand-name">{b.name}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
-
 
 export default BrandSection

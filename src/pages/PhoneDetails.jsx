@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
+import PriceMeter from '../components/PriceMeter'
+import TradeUp from '../components/TradeUp'
 import { imageUrl, PLACEHOLDER_IMAGE } from '../utils/images'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import './PhoneDetails.css'
@@ -84,26 +86,11 @@ function PhoneDetails() {
       setError(null)
 
       try {
-        // Backend doesn't have GET /api/phones/:id yet
-        // Using search as workaround: fetch all and filter by ID
-        const response = await fetch(`${API_BASE_URL}/phones?limit=50`)
-
-        if (!response.ok) {
-          throw new Error('Failed to fetch phone details')
-        }
-
+        const response = await fetch(`${API_BASE_URL}/phones/${id}`)
         const data = await response.json()
-
-        if (data.success) {
-          const foundPhone = data.phones.find((p) => p._id === id)
-          if (foundPhone) {
-            setPhone(foundPhone)
-          } else {
-            throw new Error('Phone not found')
-          }
-        } else {
-          throw new Error(data.message || 'Failed to fetch phone details')
-        }
+        if (response.status === 404 || response.status === 400) throw new Error('Phone not found')
+        if (!response.ok || !data.success) throw new Error(data.message || 'Failed to fetch phone details')
+        setPhone(data.phone)
       } catch (err) {
         setError(err.message)
       } finally {
@@ -203,6 +190,34 @@ function PhoneDetails() {
             <h1 className="phone-details-title">{phone.title}</h1>
 
             <p className="phone-details-price">{formatPrice(phone.price)}</p>
+            <PriceMeter phoneId={phone._id} price={phone.price} />
+            {isOwner ? (
+              <div className="phone-details-owner">
+                <p>This is your listing, so buying is disabled.</p>
+                <Link to="/my-listings" className="np-button np-button--primary">
+                  Manage in My Listings
+                </Link>
+              </div>
+            ) : (
+              <div className="phone-details-actions">
+                <button
+                  type="button"
+                  className="np-button np-button--primary"
+                  onClick={buyNow}
+                  disabled={phone.status !== 'available'}
+                >
+                  {phone.status === 'available' ? 'Buy Now' : 'Sold Out'}
+                </button>
+                <button
+                  type="button"
+                  className="np-button np-button--secondary"
+                  onClick={addToCart}
+                  disabled={phone.status !== 'available' || addedToCart}
+                >
+                  {addedToCart ? '✓ Added to Cart' : 'Add to Cart'}
+                </button>
+              </div>
+            )}
 
             <div className="phone-details-specs">
               <div className="spec-item">
@@ -232,37 +247,10 @@ function PhoneDetails() {
               <div className="phone-details-seller">
                 <h2>Seller Information</h2>
                 <p className="seller-name">{phone.seller.name}</p>
-                <p className="seller-email">{phone.seller.email}</p>
               </div>
             )}
 
-            {isOwner ? (
-              <div className="phone-details-owner">
-                <p>This is your listing, so buying is disabled.</p>
-                <Link to="/my-listings" className="np-button np-button--primary">
-                  Manage in My Listings
-                </Link>
-              </div>
-            ) : (
-              <div className="phone-details-actions">
-                <button
-                  type="button"
-                  className="np-button np-button--primary"
-                  onClick={buyNow}
-                  disabled={phone.status !== 'available'}
-                >
-                  {phone.status === 'available' ? 'Buy Now' : 'Sold Out'}
-                </button>
-                <button
-                  type="button"
-                  className="np-button np-button--secondary"
-                  onClick={addToCart}
-                  disabled={phone.status !== 'available' || addedToCart}
-                >
-                  {addedToCart ? '✓ Added to Cart' : 'Add to Cart'}
-                </button>
-              </div>
-            )}
+            {!isOwner && phone.status === 'available' && <TradeUp price={phone.price} />}
             <div className="phone-details-extra-actions">
               <Link
                 to="/phones"

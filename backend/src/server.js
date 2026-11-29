@@ -7,6 +7,8 @@ import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import searchRoutes from "./routes/searchRoutes.js";
 import paymentRoutes from "./routes/paymentRoutes.js";
+import { quoteRouter, sellRequestRouter } from "./routes/quoteRoutes.js";
+import { orderRouter, adminRouter } from "./routes/orderRoutes.js";
 import uploadRoutes, { UPLOAD_DIR } from "./routes/uploadRoutes.js";
 
 dotenv.config();
@@ -22,12 +24,17 @@ const allowedOrigins = (process.env.CLIENT_URL || "")
 app.use(
   cors(allowedOrigins.length ? { origin: allowedOrigins } : undefined)
 );
+app.set("trust proxy", 1); // behind Render/Vercel proxies, so req.ip is the real client
 app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/phones", searchRoutes);
 app.use("/api/payment", paymentRoutes);
 app.use("/api/uploads", uploadRoutes);
+app.use("/api/orders", orderRouter);
+app.use("/api/admin", adminRouter);
+app.use("/api/quotes", quoteRouter);
+app.use("/api/sell-requests", sellRequestRouter);
 app.use("/uploads", express.static(UPLOAD_DIR));
 
 // Test route
@@ -36,6 +43,16 @@ app.get("/", (req, res) => {
     success: true,
     message: "PocketPhone Backend is running!",
   });
+});
+
+// Last-resort error handler: always answer with JSON, never leak stack traces.
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  if (err.type === "entity.parse.failed") {
+    return res.status(400).json({ success: false, message: "Invalid JSON body." });
+  }
+  console.error("Unhandled error:", err);
+  res.status(500).json({ success: false, message: "Something went wrong." });
 });
 
 // Server

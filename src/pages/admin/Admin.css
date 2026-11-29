@@ -1,0 +1,20 @@
+.adm-page { min-height: calc(100vh - 72px); padding: 40px 20px 80px; background: #f6f8f7; }
+.adm-inner { max-width: 1180px; margin: 0 auto; }
+.adm-eyebrow { margin: 0 0 6px; color: #16a34a; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; }
+.adm-head h1 { margin: 0 0 20px; color: #0b3d2e; font-size: 34px; font-weight: 800; letter-spacing: -1px; }
+.adm-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+.adm-stats div { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border: 1px solid #e6ebe8; border-radius: 16px; background: #fff; }
+.adm-stats strong { color: #0b3d2e; font-size: 28px; }
+.adm-stats span { color: #6b7280; font-size: 13px; }
+.adm-tabs { display: inline-flex; gap: 6px; margin-bottom: 16px; padding: 4px; border-radius: 12px; background: #e9efec; }
+.adm-tabs button { padding: 9px 16px; border: 0; border-radius: 9px; background: transparent; color: #4b5563; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.adm-tabs button.is-on { background: #0b3d2e; color: #fff; }
+.adm-error { padding: 10px 14px; border: 1px solid #fca5a5; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.adm-table-wrap { overflow-x: auto; border: 1px solid #e6ebe8; border-radius: 16px; background: #fff; }
+.adm-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.adm-table th { padding: 12px 16px; background: #f9fbfa; color: #6b7280; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-align: left; text-transform: uppercase; }
+.adm-table td { padding: 14px 16px; border-top: 1px solid #f0f2f1; color: #1f2937; vertical-align: top; }
+.adm-table small { display: block; margin-top: 2px; color: #6b7280; font-size: 12px; }
+.adm-table select { padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; font: inherit; font-size: 13px; }
+.adm-empty { padding: 36px !important; color: #6b7280 !important; text-align: center; }
+@media (max-width: 760px) { .adm-stats { grid-template-columns: 1fr 1fr; } }

@@ -87,7 +87,10 @@ function MyListings() {
             <h1>My Listings</h1>
             <p className="mylist-sub">Manage the phones you have put up for sale.</p>
           </div>
-          <Link to="/sell" className="np-button np-button--primary">+ Sell another phone</Link>
+          <div className="mylist-head-actions">
+            <Link to="/sell-requests" className="np-button np-button--secondary">Pickup requests</Link>
+            <Link to="/sell" className="np-button np-button--primary">+ List a phone</Link>
+          </div>
         </header>
 
         {error && <div className="form-error" role="alert">{error}</div>}

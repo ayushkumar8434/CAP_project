@@ -1,56 +1,42 @@
 import { Link } from 'react-router-dom'
 import { useLivePhones } from '../hooks/useLivePhones'
 import PhoneCard from './PhoneCard'
+import { showcase } from '../utils/images'
+import { usePhoneInsights } from '../hooks/usePhoneInsights'
+import { useReveal } from '../hooks/useReveal'
 import './PopularPhones.css'
 
 function PopularPhones() {
-  const { phones, loading, error } = useLivePhones('limit=8&sort=newest')
+  const { phones: all, loading, error } = useLivePhones('limit=30&sort=newest')
+  const phones = showcase(all, 8)
+  const insights = usePhoneInsights(phones)
+  const reveal = useReveal()
 
   return (
-    <section
-      className="popular-section"
-      id="popular-phones"
-      aria-labelledby="popular-heading"
-    >
-      <div className="popular-header">
-        <p className="popular-label">POCKETPHONE INVENTORY</p>
-        <h2 className="popular-title" id="popular-heading">
-          Popular Phones
-        </h2>
-        <p className="popular-description">
-          Latest phones listed on PocketPhone, ready to buy.
-        </p>
+    <section ref={reveal} className="np-container popular reveal" id="popular-phones" aria-labelledby="popular-heading">
+      <div className="section-head">
+        <div>
+          <p className="section-eyebrow">JUST LISTED</p>
+          <h2 id="popular-heading">Fresh on PocketPhone</h2>
+        </div>
+        <Link to="/phones" className="section-link">View all phones →</Link>
       </div>
 
       {loading && <p className="popular-status">Loading phones...</p>}
 
       {!loading && (error || phones.length === 0) && (
-        <div className="popular-availability" role="status">
-          <span className="availability-mark" aria-hidden="true"><span /></span>
-          <div>
-            <h3>{error ? 'Could not load phones' : 'No phones available right now'}</h3>
-            <p>
-              {error
-                ? 'Please check that the server is running and try again.'
-                : 'Check back soon as new phones are listed.'}
-            </p>
-          </div>
+        <div className="popular-empty" role="status">
+          <h3>{error ? 'Could not load phones' : 'No phones available right now'}</h3>
+          <p>{error ? 'Please check that the server is running and try again.' : 'Check back soon as new phones are listed.'}</p>
         </div>
       )}
 
       {!loading && phones.length > 0 && (
-        <>
-          <div className="popular-grid">
-            {phones.map((phone) => (
-              <PhoneCard key={phone._id} phone={phone} />
-            ))}
-          </div>
-          <div className="popular-more">
-            <Link to="/phones" className="np-button np-button--primary">
-              View all phones
-            </Link>
-          </div>
-        </>
+        <div className="popular-grid">
+          {phones.map((phone) => (
+            <PhoneCard key={phone._id} phone={phone} insight={insights[phone._id]} />
+          ))}
+        </div>
       )}
     </section>
   )
