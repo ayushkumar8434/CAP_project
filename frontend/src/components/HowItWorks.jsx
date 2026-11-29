@@ -39,7 +39,7 @@ function HowItWorks() {
           <div>
             <h3>Buying? Know if the price is fair.</h3>
             <p>
-              Every phone on PocketPhone shows how its price compares with similar phones, so you can tell a good deal
+              Phones show how their price compares with similar phones whenever we have enough to compare, so you can tell a good deal
               from an inflated one before you pay.
               {stats && <> There are <strong>{stats.phones}</strong> phones available right now.</>}
             </p>

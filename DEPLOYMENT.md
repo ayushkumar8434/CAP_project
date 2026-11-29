@@ -60,7 +60,7 @@ Order matters: database, then backend, then frontend, then connect the two.
    | Field | Value |
    |---|---|
    | Framework Preset | Vite |
-   | Root Directory | `./` (the repo root, not `backend`) |
+   | Root Directory | `frontend` |
    | Build Command | `npm run build` |
    | Output Directory | `dist` |
 
@@ -73,7 +73,7 @@ Order matters: database, then backend, then frontend, then connect the two.
 
    `VITE_API_URL` must end in `/api` and must be set before the build. Changing it later needs a redeploy.
 
-4. Deploy. `vercel.json` is already in the repo, so refreshing on a page like `/phones` works.
+4. Deploy. `frontend/vercel.json` is already in the repo, so refreshing on a page like `/phones` works.
 
 ## 4. Connect them (CORS)
 
@@ -116,7 +116,8 @@ If something fails:
 | Blank list, console shows a CORS error | `CLIENT_URL` is wrong or has a trailing slash or a path |
 | Requests go to `localhost:5001` | `VITE_API_URL` was not set before the build. Set it and redeploy |
 | Render logs show `MongoDB connection error` | Wrong password, special characters not URL-encoded, or `0.0.0.0/0` not allowed in Atlas |
-| 404 on refresh of `/phones` | `vercel.json` missing from the repo root |
+| 404 on refresh of `/phones` | `frontend/vercel.json` is missing, or Vercel's Root Directory is not `frontend` |
+| Vercel says it cannot find `package.json` | Set Root Directory to `frontend` (Settings -> General) |
 | First request takes about a minute | Render's free plan sleeps after 15 minutes idle |
 
 ## 7. Known limits of this setup
@@ -125,4 +126,4 @@ If something fails:
 - **Card payments need real Stripe test keys.** The keys in the repo history and the `.env` were placeholders.
 - **Orders live in the browser** (`localStorage`), not in the database.
 - **Changing `JWT_SECRET` logs everyone out.**
-- Never commit `.env` files. They are in `.gitignore`. Use `.env.example` and `backend/.env.example` as templates.
+- Never commit `.env` files. They are in `.gitignore`. Use `frontend/.env.example` and `backend/.env.example` as templates.

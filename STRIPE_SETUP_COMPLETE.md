@@ -104,7 +104,7 @@ The integration code is complete, but you need **real Stripe test API keys** to 
    STRIPE_PUBLISHABLE_KEY=pk_test_YOUR_ACTUAL_KEY
    ```
 
-5. **Update Frontend** (`src/components/StripeWrapper.jsx`):
+5. **Update Frontend** (`frontend/src/components/StripeWrapper.jsx`):
    ```javascript
    const stripePromise = loadStripe('pk_test_YOUR_ACTUAL_KEY');
    ```
@@ -152,10 +152,10 @@ backend/src/server.js                     (modified - registered routes)
 ```
 package.json                              (modified - added @stripe packages)
 package-lock.json                         (modified)
-src/components/StripeWrapper.jsx          (new)
-src/pages/checkout/Checkout.jsx           (modified - complete rewrite)
-src/pages/checkout/Checkout.css           (modified - added Stripe styles)
-src/App.jsx                               (modified - wrapped checkout route)
+frontend/src/components/StripeWrapper.jsx          (new)
+frontend/src/pages/checkout/Checkout.jsx           (modified - complete rewrite)
+frontend/src/pages/checkout/Checkout.css           (modified - added Stripe styles)
+frontend/src/App.jsx                               (modified - wrapped checkout route)
 ```
 
 ### Documentation (2 files)
@@ -176,7 +176,7 @@ STRIPE_SETUP_COMPLETE.md                  (new - this file)
 ### To Test Payment Flow:
 1. Get real Stripe test API keys (see above)
 2. Update `backend/.env` with your keys
-3. Update `src/components/StripeWrapper.jsx` with your publishable key
+3. Update `frontend/src/components/StripeWrapper.jsx` with your publishable key
 4. Restart backend server
 5. Open http://localhost:5173
 6. Add a phone to cart

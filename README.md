@@ -1,129 +1,74 @@
-PocketPhone
-==========
+# PocketPhone
 
-ABOUT THE PROJECT
------------------
-PocketPhone is a second-hand smartphone marketplace project designed to help people buy and sell pre-owned phones. It provides a platform where users can explore the marketplace, while sellers can share details about the devices they want to sell.
+A marketplace to **sell** your old phone and **buy** pre-owned phones.
 
-The main idea behind this project is to give used phones a new life instead of letting them remain unused.
+- **Sell:** get an instant quote with every rupee explained, book a free pickup, or list the phone yourself.
+- **Buy:** browse phones, see how each price compares with similar phones, and order with cash on delivery or card.
 
-Currently, the frontend mainly contains the marketplace landing page. Live phone listings and complete buying or selling transactions are not available yet.
+```
+.
+├── frontend/   React 19 + Vite (the website)
+├── backend/    Node.js + Express + MongoDB (the API)
+└── DEPLOYMENT.md   How to put it online (Vercel + Render + Atlas)
+```
 
-KEY FEATURES
-------------
-- Marketplace landing page with different sections introducing PocketPhone.
-- Navigation to the phone section, sell page and login page.
-- 3D phone model displayed on the landing page.
-- Sell flow where users can select a phone brand and continue to the next step.
-- Login form with required-field and email validation, along with a password visibility option.
-- Backend APIs for user registration, login and profile management.
-- Password hashing and JWT-based authentication.
+## Run it on your computer
 
+You need Node.js 18 or newer and MongoDB running locally.
 
-TECH STACK
-----------
+**1. Backend** (port 5001)
 
-Frontend
+```bash
+cd backend
+npm install
+cp .env.example .env        # then fill in MONGO_URI and JWT_SECRET
+npm start
+```
 
-- React 19
-- Vite
-- React Router
-- Three.js, React Three Fiber and Drei for the 3D phone model
+**2. Frontend** (port 5173), in a second terminal
 
-Backend
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-- Node.js
-- Express 5
-- MongoDB with Mongoose
-- bcryptjs for password hashing
-- JSON Web Tokens for authentication
-- dotenv for environment configuration
-- CORS middleware
+Open http://localhost:5173. The frontend talks to http://localhost:5001/api by default.
+To point it somewhere else, set `VITE_API_URL` (see `frontend/.env.example`).
 
+### Sample data
 
-PROJECT STRUCTURE
------------------
+```bash
+cd backend
+node src/seedDummyPhones.js     # 16 phones with photos (safe to run again)
+node src/seedPhones.js          # older sample phones
+```
 
-    .
-    ├── backend/
-    │   └── src/
-    │       ├── config/       MongoDB connection
-    │       ├── controllers/  Authentication and user profile logic
-    │       ├── middleware/   JWT authentication
-    │       ├── models/       Database models
-    │       ├── routes/       API routes
-    │       └── server.js     Backend server
-    ├── public/
-    │   ├── images/           Phone images
-    │   └── models/           3D phone model
-    ├── src/
-    │   ├── components/       Landing page sections and shared UI
-    │   ├── pages/            Login, sell and not-found pages
-    │   ├── App.jsx           Frontend routes
-    │   └── main.jsx          Frontend entry point
-    ├── package.json          Frontend dependencies
-    └── README.md
+### Make yourself an admin
 
-The dist folder contains the generated frontend build files. It is not part of the source code.
+The admin panel is at `/admin`. Give an existing user the role, then log in again:
 
+```bash
+cd backend
+node src/makeAdmin.js you@example.com
+```
 
-GETTING STARTED
----------------
-Prerequisites
-- Node.js and npm
-- MongoDB running locally or an available MongoDB connection URI
+## Folder guide
 
-Install dependencies separately for the frontend and backend. Both should be run in separate terminals.
+| Folder | What is inside |
+|---|---|
+| `frontend/src/pages` | One folder per screen: quote, orders, admin, checkout, sell, info pages |
+| `frontend/src/components` | Navbar, hero, phone card, footer and other shared pieces |
+| `frontend/src/config.js` | API address, social links, support details (read from `.env`) |
+| `backend/src/controllers` | The logic behind each API |
+| `backend/src/models` | MongoDB models: User, Phone, Order, SellRequest |
+| `backend/src/data/phoneCatalog.js` | Reference prices used by quotes and the fair-price check |
 
-FRONTEND SETUP
---------------
-Open a terminal in the project root directory and run:
+## Good to know
 
-    npm install
-    npm run dev
+- Prices in `phoneCatalog.js` are **estimates**, not live market prices. Change them to suit your market.
+- Card payments need real Stripe test keys in `backend/.env` (`STRIPE_SECRET_KEY`) and `frontend/.env` (`VITE_STRIPE_PUBLISHABLE_KEY`).
+- UPI, net banking and wallets are shown at checkout, but online payment for them is not processed yet.
+- Uploaded phone photos are stored in `backend/uploads/`. On hosts with a temporary disk (such as Render's free plan) they are lost on restart.
 
-Vite will show the local development URL in the terminal.
-
-To create a production build, run:
-
-    npm run build
-
-
-BACKEND SETUP
--------------
-Open another terminal and move into the backend directory:
-
-    cd backend
-    npm install
-    npm run dev
-
-The development server uses nodemon and runs on port 5000 by default.
-
-To start the backend without nodemon, run npm start from the backend directory.
-
-
-ENVIRONMENT VARIABLES
----------------------
-Create a .env file inside the backend folder and add your own configuration:
-
-    MONGO_URI=your_mongodb_connection_uri
-    JWT_SECRET=your_secret_key
-    PORT=5000
-
-MONGO_URI is used to connect to MongoDB, while JWT_SECRET is used for authentication.
-
-PORT is optional and defaults to 5000. Keep your actual environment values private and never upload your .env file to GitHub.
-
-API OVERVIEW
-------------
-The following backend endpoints are currently implemented:
-
-| Method | Endpoint | Description | Authentication |
-|--------|----------|-------------|----------------|
-| GET | / | Backend health status | No |
-| POST | /api/auth/register | Register a new user | No |
-| POST | /api/auth/login | Login and receive a JWT | No |
-| GET | /api/users/me | Get the logged-in user's profile | Yes |
-| PUT | /api/users/me | Update the user's name or email | Yes |
-
-The profile endpoints require a valid JWT token in the Authorization header.
+More: `DEPLOYMENT.md` (going live), `STRIPE_INTEGRATION_GUIDE.md` (card payments).

@@ -159,6 +159,8 @@
   transition: transform 200ms ease, box-shadow 200ms ease;
 }
 
+.hero-phone-assured { position: absolute; top: 10px; left: 10px; z-index: 2; }
+.hero-phone { position: relative; }
 .hero-phone:hover { transform: translateY(-8px); box-shadow: 0 30px 56px rgba(11, 61, 46, 0.22); }
 .hero-phone img { width: 100%; aspect-ratio: 1 / 1; padding: 14px; border-radius: 22px 22px 0 0; background: #f3f6f4; object-fit: contain; }
 .hero-phone-info { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 14px; }

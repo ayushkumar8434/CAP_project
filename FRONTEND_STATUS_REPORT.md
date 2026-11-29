@@ -213,38 +213,38 @@
 These page files exist in the project but are NOT configured in routes:
 
 ### 1. Cart Page ⚠️
-- **File**: `src/pages/cart/cart.jsx`
+- **File**: `frontend/src/pages/cart/cart.jsx`
 - **Status**: Not routed
 - **Impact**: Accessing `/cart` shows 404
 
 ### 2. Checkout Page ⚠️
-- **File**: `src/pages/checkout/Checkout.jsx`
+- **File**: `frontend/src/pages/checkout/Checkout.jsx`
 - **Status**: Not routed
 - **Impact**: Accessing `/checkout` shows 404
 
 ### 3. Order Confirmation Page ⚠️
-- **File**: `src/pages/checkout/OrderConfirmation.jsx`
+- **File**: `frontend/src/pages/checkout/OrderConfirmation.jsx`
 - **Status**: Not routed
 - **Impact**: Accessing `/order-confirmation` shows 404
 
 ### 4. Wishlist Page ⚠️
-- **File**: `src/pages/wishlist/wishlist.jsx`
+- **File**: `frontend/src/pages/wishlist/wishlist.jsx`
 - **Status**: Not routed
 - **Impact**: Accessing `/wishlist` shows 404
 
 ### 5. Product Details (Duplicate) ⚠️
-- **File**: `src/pages/product/ProductDetails.jsx`
+- **File**: `frontend/src/pages/product/ProductDetails.jsx`
 - **Status**: Not routed (duplicate of PhoneDetails)
 - **Note**: Use `/phones/:id` instead
 
 ### 6. Old Sell Wizard Files ⚠️
 These were part of the old step-based wizard (replaced with single-page form):
-- `src/pages/sell/battery.jsx`
-- `src/pages/sell/condition.jsx`
-- `src/pages/sell/photos.jsx`
-- `src/pages/sell/selectbrand.jsx`
-- `src/pages/sell/selectmodel.jsx`
-- `src/pages/sell/sellresult.jsx`
+- `frontend/src/pages/sell/battery.jsx`
+- `frontend/src/pages/sell/condition.jsx`
+- `frontend/src/pages/sell/photos.jsx`
+- `frontend/src/pages/sell/selectbrand.jsx`
+- `frontend/src/pages/sell/selectmodel.jsx`
+- `frontend/src/pages/sell/sellresult.jsx`
 
 **Status**: Not used anymore (kept single-page form in `sellphone.jsx`)
 
@@ -353,14 +353,14 @@ If you want to enable cart/checkout/wishlist:
 
 ### Priority 2: Cleanup (Optional)
 Remove unused old wizard files:
-- Delete `src/pages/sell/battery.jsx`
-- Delete `src/pages/sell/condition.jsx`
-- Delete `src/pages/sell/photos.jsx`
-- Delete `src/pages/sell/selectbrand.jsx`
-- Delete `src/pages/sell/selectmodel.jsx`
-- Delete `src/pages/sell/sellresult.jsx`
-- Delete `src/pages/product/ProductDetails.jsx` (duplicate)
-- Delete `src/pages/login/login.jsx` (duplicate)
+- Delete `frontend/src/pages/sell/battery.jsx`
+- Delete `frontend/src/pages/sell/condition.jsx`
+- Delete `frontend/src/pages/sell/photos.jsx`
+- Delete `frontend/src/pages/sell/selectbrand.jsx`
+- Delete `frontend/src/pages/sell/selectmodel.jsx`
+- Delete `frontend/src/pages/sell/sellresult.jsx`
+- Delete `frontend/src/pages/product/ProductDetails.jsx` (duplicate)
+- Delete `frontend/src/pages/login/login.jsx` (duplicate)
 
 ### Priority 3: Enhancements (Future)
 - Add loading skeletons for phone cards

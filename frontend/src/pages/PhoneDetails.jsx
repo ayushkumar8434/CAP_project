@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import PriceMeter from '../components/PriceMeter'
+import { AssuredBadge, AssuredInfo } from '../components/AssuredBadge'
 import TradeUp from '../components/TradeUp'
 import { imageUrl, PLACEHOLDER_IMAGE } from '../utils/images'
 import { useParams, Link, useNavigate } from 'react-router-dom'
@@ -152,6 +153,7 @@ function PhoneDetails() {
           {/* Image Section */}
           <div className="phone-details-image-section">
             <div className="phone-details-image-wrapper">
+              <span className="phone-details-assured"><AssuredBadge size="lg" /></span>
               <img
                 src={phoneImage}
                 alt={phone.title}
@@ -251,6 +253,7 @@ function PhoneDetails() {
             )}
 
             {!isOwner && phone.status === 'available' && <TradeUp price={phone.price} />}
+            <AssuredInfo />
             <div className="phone-details-extra-actions">
               <Link
                 to="/phones"

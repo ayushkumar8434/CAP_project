@@ -26,7 +26,7 @@ STRIPE_PUBLISHABLE_KEY=pk_test_YOUR_ACTUAL_PUBLISHABLE_KEY_HERE
 
 ### Step 3: Update Frontend Key (1 minute)
 
-Open `src/components/StripeWrapper.jsx` and find line 4:
+Open `frontend/src/components/StripeWrapper.jsx` and find line 4:
 
 ```javascript
 const stripePromise = loadStripe('pk_test_YOUR_ACTUAL_PUBLISHABLE_KEY_HERE');

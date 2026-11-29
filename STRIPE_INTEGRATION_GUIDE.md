@@ -49,10 +49,10 @@ To test payment functionality, you need to:
 
 ### Frontend (React/Vite)
 **Files Modified/Created:**
-- `src/components/StripeWrapper.jsx` - Stripe Elements provider wrapper
-- `src/pages/checkout/Checkout.jsx` - Complete checkout with Stripe CardElement
-- `src/pages/checkout/Checkout.css` - Stripe-specific styles
-- `src/App.jsx` - Wrapped checkout route with StripeWrapper
+- `frontend/src/components/StripeWrapper.jsx` - Stripe Elements provider wrapper
+- `frontend/src/pages/checkout/Checkout.jsx` - Complete checkout with Stripe CardElement
+- `frontend/src/pages/checkout/Checkout.css` - Stripe-specific styles
+- `frontend/src/App.jsx` - Wrapped checkout route with StripeWrapper
 
 **Packages Installed:**
 - `@stripe/stripe-js` - Stripe.js library
@@ -84,7 +84,7 @@ To test payment functionality, you need to:
 cd backend && node src/server.js
 
 # Frontend (Port 5173)
-npm run dev
+cd frontend && npm run dev
 ```
 
 ### 2. Browser Testing Flow
@@ -220,7 +220,7 @@ STRIPE_PUBLISHABLE_KEY=pk_live_xxx
 
 ### 2. Move Frontend Key to Environment Variable
 ```javascript
-// src/components/StripeWrapper.jsx
+// frontend/src/components/StripeWrapper.jsx
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
 ```
 

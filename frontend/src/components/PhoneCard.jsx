@@ -1,6 +1,7 @@
 import './PhoneCard.css'
 import { Link } from 'react-router-dom'
 import { firstImage, PLACEHOLDER_IMAGE } from '../utils/images'
+import { AssuredBadge } from './AssuredBadge'
 
 const inr = (price) =>
   new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(price)
@@ -27,6 +28,7 @@ function PhoneCard({ phone, insight }) {
           loading="lazy"
           onError={(e) => { e.currentTarget.src = PLACEHOLDER_IMAGE }}
         />
+        <span className="phone-card-assured"><AssuredBadge size="sm" /></span>
         <span className={`phone-card-condition ${CONDITION_CLASS[phone.condition] || 'good'}`}>
           {phone.condition}
         </span>

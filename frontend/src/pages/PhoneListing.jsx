@@ -140,8 +140,7 @@ function PhoneListing() {
           <p className="phone-listing-eyebrow">POCKETPHONE MARKETPLACE</p>
           <h1 className="phone-listing-title">Explore Phones</h1>
           <p className="phone-listing-description">
-            Discover pre-owned phones at fair prices. Every listing shows how its
-            price compares with similar phones.
+            Discover pre-owned phones at fair prices. Phones show how their price compares with similar phones when we can compare.
           </p>
         </header>
 

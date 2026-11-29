@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { API_BASE_URL } from '../config'
 import { firstImage, PLACEHOLDER_IMAGE } from '../utils/images'
+import { AssuredBadge } from './AssuredBadge'
 import './Hero.css'
 
 const inr = (n) =>
@@ -104,7 +105,7 @@ function Hero() {
             <span>Buy a better one.</span>
           </h1>
           <p className="hero-description">
-            Get an instant price with every rupee explained. Or shop pre-owned phones with a fair-price check on each one.
+            Get an instant price with every rupee explained. Or shop pre-owned phones with a fair-price check built in.
           </p>
 
           <div className="hero-card">
@@ -157,6 +158,7 @@ function Hero() {
             <>
               {featured.map((p, i) => (
                 <Link key={p._id} to={`/phones/${p._id}`} className={`hero-phone hero-phone--${i + 1}`}>
+                  <span className="hero-phone-assured"><AssuredBadge size="sm" /></span>
                   <img src={firstImage(p)} alt={p.title} onError={(e) => { e.currentTarget.src = PLACEHOLDER_IMAGE }} />
                   <span className="hero-phone-info">
                     <strong>{p.title}</strong>
@@ -164,7 +166,7 @@ function Hero() {
                   </span>
                 </Link>
               ))}
-              <span className="hero-badge hero-badge--top">✓ Fair-price check on every phone</span>
+              <span className="hero-badge hero-badge--top">✓ Built-in fair-price check</span>
               <Receipt />
             </>
           ) : (
