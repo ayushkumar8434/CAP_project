@@ -16,7 +16,7 @@ const sellRequestSchema = new mongoose.Schema(
       amount: Number,
       min: Number,
       max: Number,
-      breakdown: [{ label: String, amount: Number, kind: String, _id: false }],
+      breakdown: [{ label: String, amount: Number, kind: String, zone: String, _id: false }],
     },
     pickup: {
       name: String,

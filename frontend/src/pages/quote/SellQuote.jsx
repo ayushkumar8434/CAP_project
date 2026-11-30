@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { API_BASE_URL } from '../../config'
+import { useCountUp } from '../../hooks/useCountUp'
+import PhoneXray from '../../components/PhoneXray'
 import './SellQuote.css'
 import { usePageTitle } from '../../hooks/usePageTitle'
 
@@ -48,6 +50,7 @@ function SellQuote() {
   })
   const [result, setResult] = useState(() => resumeDraft?.result ?? null)
   const [calculating, setCalculating] = useState(false)
+  const [hot, setHot] = useState(null)
   const [error, setError] = useState('')
 
   const [pickup, setPickup] = useState(() => {
@@ -118,6 +121,9 @@ function SellQuote() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liveKey])
+
+  const shownPrice = useCountUp(result?.quote?.amount ?? 0, 900)
+  const shownLive = useCountUp(live ?? 0, 450)
 
   const conditionReady =
     !answers.powersOn || (answers.screen && answers.body && answers.battery && answers.warranty && answers.age)
@@ -239,7 +245,7 @@ function SellQuote() {
         {!catalog && <p className="quote-loading">Loading phones...</p>}
 
         {catalog && step === 0 && (
-          <section className="quote-card">
+          <section className="quote-card step-in">
             <h2>Which phone do you have?</h2>
             <div className="quote-field">
               <label htmlFor="q-brand">Brand</label>
@@ -292,8 +298,15 @@ function SellQuote() {
           </section>
         )}
 
+        {catalog && (step === 1 || (step === 2 && result)) && (
+          <div className="quote-split">
+            <aside className="quote-split-phone">
+              <PhoneXray answers={answers} hot={hot} onHot={setHot} name={selectedModel?.name} />
+              {step === 2 && <p className="quote-split-hint">Point at a line in the price to see which part of your phone it is about.</p>}
+            </aside>
+            <div className="quote-split-main">
         {catalog && step === 1 && (
-          <section className="quote-card">
+          <section className="quote-card step-in">
             <h2>Tell us about its condition</h2>
             <div className="quote-field">
               <span className="quote-label">Does the phone switch on?</span>
@@ -361,7 +374,7 @@ function SellQuote() {
               <div className="quote-live" aria-live="polite">
                 <div>
                   <small>{unanswered > 0 ? 'Your price so far, up to' : 'Your price'}</small>
-                  <strong>{inr(live)}</strong>
+                  <strong>{inr(shownLive)}</strong>
                 </div>
                 <span>
                   {unanswered > 0
@@ -381,11 +394,11 @@ function SellQuote() {
         )}
 
         {catalog && step === 2 && result && (
-          <section className="quote-card">
+          <section className="quote-card step-in">
             <p className="quote-result-label">
               Your {result.quote.model.name} ({result.quote.storage}) is worth
             </p>
-            <p className="quote-price">{inr(result.quote.amount)}</p>
+            <p className="quote-price">{inr(shownPrice)}</p>
             <p className="quote-range">
               Final offer is confirmed after a quick check at pickup. It can be as low as {inr(result.quote.min)} if the
               phone is in worse shape than described.
@@ -394,7 +407,16 @@ function SellQuote() {
             <h3>Where every rupee comes from</h3>
             <ul className="quote-breakdown">
               {result.quote.breakdown.map((line, i) => (
-                <li key={i} className={`is-${line.kind}`}>
+                <li
+                  key={i}
+                  className={`is-${line.kind}${line.zone && hot === line.zone ? ' is-hot' : ''}`}
+                  onMouseEnter={() => line.zone && setHot(line.zone)}
+                  onMouseLeave={() => setHot(null)}
+                  onClick={() => line.zone && setHot((h) => (h === line.zone ? null : line.zone))}
+                  tabIndex={line.zone ? 0 : undefined}
+                  onFocus={() => line.zone && setHot(line.zone)}
+                  onBlur={() => setHot(null)}
+                >
                   <span>{line.label}</span>
                   <strong>
                     {line.amount > 0 && line.kind !== 'base' ? '+' : ''}
@@ -440,9 +462,12 @@ function SellQuote() {
             </p>
           </section>
         )}
+            </div>
+          </div>
+        )}
 
         {catalog && step === 3 && result && (
-          <form className="quote-card" onSubmit={submitPickup}>
+          <form className="quote-card step-in" onSubmit={submitPickup}>
             <h2>Where should we pick it up?</h2>
             <p className="quote-hint">Offer: {inr(result.quote.amount)} for {result.quote.model.name} ({result.quote.storage})</p>
             <div className="quote-grid">

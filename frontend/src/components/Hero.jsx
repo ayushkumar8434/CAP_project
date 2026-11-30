@@ -49,6 +49,12 @@ function Receipt() {
 
 function Hero() {
   const navigate = useNavigate()
+  const spotlight = (e) => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+    const r = e.currentTarget.getBoundingClientRect()
+    e.currentTarget.style.setProperty('--sx', `${e.clientX - r.left}px`)
+    e.currentTarget.style.setProperty('--sy', `${e.clientY - r.top}px`)
+  }
   const [tab, setTab] = useState('sell')
   const [catalog, setCatalog] = useState(null)
   const [brand, setBrand] = useState('')
@@ -93,7 +99,7 @@ function Hero() {
   }
 
   return (
-    <section className="hero">
+    <section className="hero" onPointerMove={spotlight}>
       <div className="hero-glow" aria-hidden="true" />
       <div className="np-container hero-grid">
         <div className="hero-copy">

@@ -62,7 +62,7 @@ function Saved() {
           </div>
         )}
 
-        <div className="saved-grid">
+        <div className="saved-grid cards-in">
           {shown.map((phone) => (
             <PhoneCard key={phone._id} phone={phone} insight={insights[phone._id]} />
           ))}

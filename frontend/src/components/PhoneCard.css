@@ -8,11 +8,28 @@
   background: #fff;
   color: inherit;
   text-decoration: none;
-  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  transform: perspective(900px) translateY(var(--ty, 0)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 260ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  will-change: transform;
 }
 
+/* a soft shine that follows the pointer */
+.phone-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.55), transparent 60%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+.phone-card:hover::before { opacity: 1; }
+
 .phone-card:hover {
-  transform: translateY(-6px) rotate(-0.4deg);
+  --ty: -6px;
+  transition: transform 90ms ease-out, box-shadow 180ms ease, border-color 180ms ease;
   border-color: #bfe6cd;
   box-shadow: 0 22px 40px rgba(11, 61, 46, 0.14);
 }
@@ -118,7 +135,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .phone-card, .phone-card-image, .phone-card-go { transition: none; }
-  .phone-card:hover { transform: none; }
+  .phone-card:hover { --ty: 0; }
+  .phone-card::before { display: none; }
 }
 
 .phone-card-heart { position: absolute; top: 10px; right: 10px; z-index: 3; }

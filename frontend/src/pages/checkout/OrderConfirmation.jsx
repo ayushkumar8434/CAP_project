@@ -17,7 +17,14 @@ function OrderConfirmation() {
     <main className="oc-page">
       <div className="oc-inner">
         <div className="oc-hero">
-          <div className="oc-check" aria-hidden="true">✓</div>
+          <div className="oc-confetti" aria-hidden="true">
+            {Array.from({ length: 18 }, (_, i) => <span key={i} style={{ '--i': i }} />)}
+          </div>
+          <div className="oc-check" aria-hidden="true">
+            <svg viewBox="0 0 52 52" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+              <path className="oc-tick" d="M14 27l8 8 16-17" />
+            </svg>
+          </div>
           <h1>Order placed</h1>
           <p>
             Thank you, {order.customer.fullName}. We have sent the details to {order.customer.email}.

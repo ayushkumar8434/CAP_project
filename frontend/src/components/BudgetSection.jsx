@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useReveal } from '../hooks/useReveal'
 import './BudgetSection.css'
 
 const BUDGETS = [
@@ -9,6 +10,7 @@ const BUDGETS = [
 ]
 
 function BudgetSection() {
+  const reveal = useReveal()
   return (
     <section className="np-container budget" aria-labelledby="budget-heading">
       <div className="section-head">
@@ -17,7 +19,7 @@ function BudgetSection() {
           <h2 id="budget-heading">What do you want to spend?</h2>
         </div>
       </div>
-      <ul className="budget-grid">
+      <ul ref={reveal} className="budget-grid stagger">
         {BUDGETS.map((b) => {
           const p = new URLSearchParams()
           if (b.min) p.set('minPrice', b.min)

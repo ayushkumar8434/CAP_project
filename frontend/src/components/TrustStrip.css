@@ -1,4 +1,4 @@
-.trust { margin-top: -28px; position: relative; z-index: 2; }
+.trust { margin-top: 28px; position: relative; z-index: 2; }
 .trust-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-block: 0; padding: 18px 8px; list-style: none; border: 1px solid #e3e8e5; border-radius: 20px; background: #fff; box-shadow: 0 16px 36px rgba(11, 61, 46, 0.08); }
 .trust-list li { display: flex; align-items: center; gap: 14px; padding: 6px 22px; }
 .trust-list li + li { border-left: 1px solid #edf1ef; }

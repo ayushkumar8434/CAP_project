@@ -1,3 +1,4 @@
+import { useReveal } from '../hooks/useReveal'
 import './TrustStrip.css'
 
 const ITEMS = [
@@ -8,9 +9,10 @@ const ITEMS = [
 ]
 
 function TrustStrip() {
+  const reveal = useReveal()
   return (
     <section className="trust" aria-label="Why PocketPhone">
-      <ul className="np-container trust-list">
+      <ul ref={reveal} className="np-container trust-list stagger">
         {ITEMS.map((i) => (
           <li key={i.title}>
             <span className="trust-icon" aria-hidden="true">

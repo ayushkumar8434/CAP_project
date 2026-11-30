@@ -2,6 +2,7 @@ import './App.css'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Navbar from './components/Navbar'
+import ScrollProgress from './components/ScrollProgress'
 import { WishlistProvider } from './context/Wishlist'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
@@ -10,6 +11,7 @@ import BrandSection from './components/BrandSection'
 import PopularPhones from './components/PopularPhones'
 import SellPhone from './pages/sell/sellphone'
 import StatsStrip from './components/StatsStrip'
+import PriceTicker from './components/PriceTicker'
 import TrustStrip from './components/TrustStrip'
 import BudgetSection from './components/BudgetSection'
 import TodaysDrops from './components/TodaysDrops'
@@ -70,6 +72,7 @@ function HomePage() {
   return (
     <>
       <Hero />
+      <PriceTicker />
       <TrustStrip />
       <StatsStrip />
       <BrandSection />
@@ -88,8 +91,10 @@ function AppContent() {
 
   return (
     <>
+      <ScrollProgress />
       <Navbar />
       <ScrollToHash />
+      <div key={pathname} className="page-fade">
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/phones" element={<RequireAuth><PhoneListing /></RequireAuth>} />
@@ -120,6 +125,7 @@ function AppContent() {
         <Route path="/login" element={<Login />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </div>
       {pathname !== '/login' && <Footer />}
     </>
   )

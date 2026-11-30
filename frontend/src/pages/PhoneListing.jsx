@@ -348,7 +348,7 @@ function PhoneListing() {
             {/* Phone Grid */}
             {!loading && !error && phones.length > 0 && (
               <>
-                <div className="phone-grid">
+                <div className="phone-grid cards-in">
                   {phones.map((phone) => (
                     <PhoneCard key={phone._id} phone={phone} insight={insights[phone._id]} />
                   ))}

@@ -27,3 +27,48 @@
 .oc-note { margin: 16px 0 0; padding: 10px 12px; border-radius: 10px; background: #fefce8; color: #854d0e; font-size: 13px; line-height: 1.5; }
 .oc-actions { display: flex; justify-content: center; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
 @media (max-width: 760px) { .oc-grid { grid-template-columns: 1fr; } }
+
+/* The circle pops in, then the tick draws itself */
+.oc-check { animation: oc-pop 650ms cubic-bezier(0.2, 1.5, 0.4, 1) backwards; }
+@keyframes oc-pop { from { transform: scale(0); } }
+.oc-tick { stroke-dasharray: 40; stroke-dashoffset: 0; animation: oc-draw 520ms ease 450ms backwards; }
+@keyframes oc-draw { from { stroke-dashoffset: 40; } }
+.oc-hero h1, .oc-hero p { animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.oc-hero h1 { animation-delay: 500ms; } .oc-hero p { animation-delay: 620ms; } .oc-hero .oc-ref { animation-delay: 740ms; }
+.oc-card { animation: rise 640ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.oc-card:nth-child(1) { animation-delay: 800ms; } .oc-card:nth-child(2) { animation-delay: 920ms; }
+
+/* A small burst of confetti, falls once and is gone */
+.oc-hero { position: relative; }
+.oc-confetti { position: absolute; top: 28px; left: 50%; width: 0; height: 0; pointer-events: none; }
+.oc-confetti span { position: absolute; width: 9px; height: 14px; border-radius: 2px; background: #16a34a; opacity: 0; animation: confetti 1500ms ease-out 450ms forwards; }
+.oc-confetti span:nth-child(3n) { background: #fbbf24; }
+.oc-confetti span:nth-child(3n+1) { background: #0b3d2e; }
+.oc-confetti span:nth-child(4n) { background: #86efac; width: 7px; height: 7px; border-radius: 50%; }
+@keyframes confetti {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+}
+.oc-confetti span:nth-child(1) { --x: -170px; --y: 150px; --r: 300deg; }
+.oc-confetti span:nth-child(2) { --x: -130px; --y: 210px; --r: -200deg; }
+.oc-confetti span:nth-child(3) { --x: -90px; --y: 120px; --r: 420deg; }
+.oc-confetti span:nth-child(4) { --x: -50px; --y: 230px; --r: -340deg; }
+.oc-confetti span:nth-child(5) { --x: -10px; --y: 170px; --r: 250deg; }
+.oc-confetti span:nth-child(6) { --x: 40px; --y: 240px; --r: -300deg; }
+.oc-confetti span:nth-child(7) { --x: 90px; --y: 130px; --r: 360deg; }
+.oc-confetti span:nth-child(8) { --x: 130px; --y: 220px; --r: -260deg; }
+.oc-confetti span:nth-child(9) { --x: 175px; --y: 160px; --r: 330deg; }
+.oc-confetti span:nth-child(10) { --x: -150px; --y: 70px; --r: -180deg; }
+.oc-confetti span:nth-child(11) { --x: -70px; --y: 40px; --r: 220deg; }
+.oc-confetti span:nth-child(12) { --x: 20px; --y: 90px; --r: -240deg; }
+.oc-confetti span:nth-child(13) { --x: 100px; --y: 60px; --r: 200deg; }
+.oc-confetti span:nth-child(14) { --x: 160px; --y: 100px; --r: -310deg; }
+.oc-confetti span:nth-child(15) { --x: -110px; --y: 260px; --r: 140deg; }
+.oc-confetti span:nth-child(16) { --x: 60px; --y: 280px; --r: -150deg; }
+.oc-confetti span:nth-child(17) { --x: -30px; --y: 300px; --r: 290deg; }
+.oc-confetti span:nth-child(18) { --x: 140px; --y: 270px; --r: -120deg; }
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-check, .oc-tick, .oc-hero h1, .oc-hero p, .oc-card { animation: none !important; }
+  .oc-confetti { display: none; }
+}

@@ -23,6 +23,7 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [userOpen, setUserOpen] = useState(false)
   const [query, setQuery] = useState('')
+  const [scrolled, setScrolled] = useState(false)
   const [, forceRender] = useState(0)
   const menuButtonRef = useRef(null)
   const { ids: savedIds, refreshSession } = useWishlist()
@@ -48,6 +49,13 @@ function Navbar() {
     }
   })()
   const cartCount = JSON.parse(localStorage.getItem('cart') || '[]').length
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     if (!menuOpen && !userOpen) return undefined
@@ -102,7 +110,7 @@ function Navbar() {
   }
 
   return (
-    <header className={`navbar${menuOpen ? ' is-menu-open' : ''}`}>
+    <header className={`navbar${menuOpen ? ' is-menu-open' : ''}${scrolled ? ' is-scrolled' : ''}`}>
       <nav className="nb-inner" aria-label="Main navigation">
         <Logo onClick={closeAll} />
 
@@ -146,7 +154,7 @@ function Navbar() {
                 <circle cx="17" cy="19" r="1.4" />
               </svg>
               <span className="nav-cart-text">Cart</span>
-              {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
+              {cartCount > 0 && <span key={cartCount} className="cart-badge">{cartCount}</span>}
             </Link>
           )}
 

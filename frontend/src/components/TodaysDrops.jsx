@@ -4,12 +4,14 @@ import PhoneCard from './PhoneCard'
 import { CardSkeletons } from './Skeleton'
 import { showcase } from '../utils/images'
 import { usePhoneInsights } from '../hooks/usePhoneInsights'
+import { useReveal } from '../hooks/useReveal'
 import './TodaysDrops.css'
 
 function TodaysDrops() {
   const { phones: all, loading, error } = useLivePhones('limit=30&sort=price_asc')
   const phones = showcase(all, 4)
   const insights = usePhoneInsights(phones)
+  const reveal = useReveal()
 
   return (
     <section className="drops" aria-labelledby="drops-heading">
@@ -28,7 +30,7 @@ function TodaysDrops() {
         )}
 
         {!loading && phones.length > 0 && (
-          <div className="drops-grid">
+          <div ref={reveal} className="drops-grid stagger">
             {phones.map((phone) => (
               <div key={phone._id} className="drops-item">
                 <span className="drops-badge">Best price</span>

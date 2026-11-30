@@ -24,7 +24,7 @@ function SimilarPhones({ phoneId }) {
   return (
     <section className="similar" aria-labelledby="similar-heading">
       <h2 id="similar-heading">More phones in this budget</h2>
-      <div className="similar-grid">
+      <div className="similar-grid cards-in">
         {phones.slice(0, 4).map((p) => (
           <PhoneCard key={p._id} phone={p} insight={insights[p._id]} />
         ))}

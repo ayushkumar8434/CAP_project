@@ -14,7 +14,7 @@ function PopularPhones() {
   const reveal = useReveal()
 
   return (
-    <section ref={reveal} className="np-container popular reveal" id="popular-phones" aria-labelledby="popular-heading">
+    <section className="np-container popular" id="popular-phones" aria-labelledby="popular-heading">
       <div className="section-head">
         <div>
           <p className="section-eyebrow">JUST LISTED</p>
@@ -33,7 +33,7 @@ function PopularPhones() {
       )}
 
       {!loading && phones.length > 0 && (
-        <div className="popular-grid">
+        <div ref={reveal} className="popular-grid stagger">
           {phones.map((phone) => (
             <PhoneCard key={phone._id} phone={phone} insight={insights[phone._id]} />
           ))}

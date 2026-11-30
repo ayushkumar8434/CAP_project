@@ -1,6 +1,6 @@
 import Phone from "../models/Phone.js";
 import SellRequest, { SELL_STATUSES } from "../models/SellRequest.js";
-import { publicCatalog, getModel } from "../data/phoneCatalog.js";
+import { publicCatalog, getModel, MODELS } from "../data/phoneCatalog.js";
 import { computeQuote, RULES, FAULTS, ACCESSORIES } from "../services/quoteEngine.js";
 
 const SLOTS = ["10am-1pm", "1pm-4pm", "4pm-7pm"];
@@ -42,6 +42,15 @@ async function marketFor(model) {
   const prices = listings.map((p) => p.price);
   return { count: prices.length, median: median(prices), low: Math.min(...prices), high: Math.max(...prices) };
 }
+
+/** GET /api/quotes/ticker (public): reference sell values, used for the scrolling strip. */
+export const getTicker = (req, res) => {
+  const items = MODELS.map((m) => {
+    const storage = Object.keys(m.prices)[0];
+    return { id: m.id, name: m.name, brand: m.brand, storage, upTo: m.prices[storage] };
+  });
+  res.json({ success: true, note: "Reference values for a phone in flawless condition. Your price depends on your answers.", items });
+};
 
 /** POST /api/quotes/estimate (public) */
 export const estimate = async (req, res) => {

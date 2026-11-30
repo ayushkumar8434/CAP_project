@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useReveal } from '../hooks/useReveal'
 import './BrandSection.css'
 
 const BRANDS = [
@@ -15,6 +16,7 @@ const BRANDS = [
 ]
 
 function BrandSection() {
+  const reveal = useReveal()
   return (
     <section className="np-container brands" aria-labelledby="brand-heading">
       <div className="section-head">
@@ -24,7 +26,7 @@ function BrandSection() {
         </div>
         <Link to="/phones" className="section-link">All phones →</Link>
       </div>
-      <ul className="brand-grid">
+      <ul ref={reveal} className="brand-grid stagger">
         {BRANDS.map((b) => (
           <li key={b.name}>
             <Link to={`/phones?brand=${encodeURIComponent(b.name)}`} className="brand-tile">

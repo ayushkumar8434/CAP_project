@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { API_BASE_URL } from '../config'
+import { useReveal } from '../hooks/useReveal'
 import './HowItWorks.css'
 
 const STEPS = [
@@ -11,6 +12,7 @@ const STEPS = [
 ]
 
 function HowItWorks() {
+  const reveal = useReveal()
   const [stats, setStats] = useState(null)
 
   useEffect(() => {
@@ -25,7 +27,7 @@ function HowItWorks() {
       <div className="how-inner">
         <p className="how-eyebrow">HOW IT WORKS</p>
         <h2>Sell in four steps. Buy with a fair price check.</h2>
-        <ol className="how-steps">
+        <ol ref={reveal} className="how-steps stagger">
           {STEPS.map((s) => (
             <li key={s.n}>
               <span>{s.n}</span>

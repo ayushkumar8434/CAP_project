@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { firstImage, PLACEHOLDER_IMAGE } from '../utils/images'
 import { AssuredBadge } from './AssuredBadge'
 import HeartButton from './HeartButton'
+import { useTilt } from '../hooks/useTilt'
 
 const inr = (price) =>
   new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(price)
@@ -19,8 +20,9 @@ function verdictChip(insight) {
 
 function PhoneCard({ phone, insight }) {
   const chip = verdictChip(insight)
+  const tilt = useTilt()
   return (
-    <Link to={`/phones/${phone._id}`} className="phone-card" aria-label={`${phone.title}, ${inr(phone.price)}`}>
+    <Link to={`/phones/${phone._id}`} className="phone-card" aria-label={`${phone.title}, ${inr(phone.price)}`} {...tilt}>
       <div className="phone-card-image-wrapper">
         <img
           src={firstImage(phone)}

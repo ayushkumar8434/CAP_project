@@ -73,3 +73,49 @@
 .quote-live strong { color: #fbbf24; font-size: 26px; font-weight: 800; letter-spacing: -0.8px; transition: transform 160ms ease; }
 .quote-live span { max-width: 240px; font-size: 12px; line-height: 1.45; text-align: right; }
 @media (max-width: 560px) { .quote-live { flex-direction: column; align-items: flex-start; gap: 4px; } .quote-live span { max-width: none; text-align: left; } }
+
+/* Breakdown lines appear one after another, like the receipt printing */
+.quote-breakdown li { animation: rise 480ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.quote-breakdown li:nth-child(1) { animation-delay: 150ms; } .quote-breakdown li:nth-child(2) { animation-delay: 230ms; }
+.quote-breakdown li:nth-child(3) { animation-delay: 310ms; } .quote-breakdown li:nth-child(4) { animation-delay: 390ms; }
+.quote-breakdown li:nth-child(5) { animation-delay: 470ms; } .quote-breakdown li:nth-child(6) { animation-delay: 550ms; }
+.quote-breakdown li:nth-child(7) { animation-delay: 630ms; } .quote-breakdown li:nth-child(n+8) { animation-delay: 710ms; }
+.quote-price { animation: price-pop 700ms cubic-bezier(0.2, 1.4, 0.4, 1) backwards; }
+@keyframes price-pop { from { opacity: 0; transform: scale(0.8); } }
+@media (prefers-reduced-motion: reduce) { .quote-breakdown li, .quote-price { animation: none !important; } }
+
+/* ---- Steps 2 and 3: the phone on the left, the questions or the price on the right ---- */
+.quote-inner:has(.quote-split) { max-width: 1080px; }
+.quote-split { display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: start; gap: 28px; }
+.quote-split-phone { position: sticky; top: 96px; }
+.quote-split-hint { margin: 12px 4px 0; color: #6b7280; font-size: 12.5px; line-height: 1.55; text-align: center; }
+.quote-split-main { min-width: 0; }
+.quote-breakdown li { cursor: default; transition: background 160ms ease, transform 160ms ease; outline: none; }
+.quote-breakdown li[tabindex] { cursor: pointer; }
+.quote-breakdown li.is-hot, .quote-breakdown li[tabindex]:hover { background: #fffbeb; }
+.quote-breakdown li.is-hot { transform: translateX(4px); box-shadow: inset 3px 0 0 #f59e0b; }
+.quote-live { bottom: 14px; }
+@media (max-width: 900px) {
+  .quote-split { grid-template-columns: 1fr; }
+  .quote-split-phone { position: static; max-width: 280px; margin: 0 auto; }
+  .quote-inner:has(.quote-split) { max-width: 760px; }
+}
+
+/* On a phone the drawing is small and sticks to the top, so the questions stay close and the phone keeps reacting */
+@media (max-width: 900px) {
+  .quote-split-phone { position: sticky; top: 72px; z-index: 6; max-width: none; margin: 0 0 16px; }
+  .quote-split-phone .xray { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 18px; }
+  .quote-split-phone .xray svg { width: 74px; flex: none; margin: 0; filter: drop-shadow(0 8px 12px rgba(11, 61, 46, 0.25)); }
+  .quote-split-phone .xr-tags { flex: 1; justify-content: flex-start; margin: 0; }
+  .quote-split-phone .xr-tags span { font-size: 11px; padding: 4px 8px; }
+  .quote-split-hint { display: none; }
+}
+
+/* On a phone the live price is a slim bar, so it never hides the answer buttons behind it */
+@media (max-width: 900px) {
+  .quote-live { position: sticky; bottom: 8px; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding: 8px 14px; border-radius: 12px; }
+  .quote-live small { font-size: 10px; }
+  .quote-live strong { font-size: 20px; }
+  .quote-live span { max-width: 150px; font-size: 11px; line-height: 1.35; text-align: right; }
+}
+.quote-card { scroll-padding-bottom: 90px; }

@@ -3,6 +3,7 @@ import { authMiddleware } from "../middleware/authMiddleware.js";
 import { rateLimit } from "../middleware/rateLimit.js";
 import {
   getCatalog,
+  getTicker,
   estimate,
   createSellRequest,
   mySellRequests,
@@ -15,6 +16,7 @@ const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).cat
 
 export const quoteRouter = Router();
 quoteRouter.get("/catalog", getCatalog);
+quoteRouter.get("/ticker", getTicker);
 quoteRouter.post("/estimate", rateLimit({ max: 60 }), wrap(estimate));
 
 export const sellRequestRouter = Router();

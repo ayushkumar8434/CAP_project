@@ -77,26 +77,26 @@ export function computeQuote({ modelId, storage, powersOn, screen, body, battery
   if (!base) return { error: "That storage option is not available for this model." };
 
   const breakdown = [{ label: `${model.name} ${storage} in flawless condition`, amount: base, kind: "base" }];
-  const line = (label, pct) => {
+  const line = (label, pct, zone) => {
     const amount = roundStep((base * pct) / 100);
-    if (amount !== 0) breakdown.push({ label, amount, kind: amount < 0 ? "deduction" : "bonus" });
+    if (amount !== 0) breakdown.push({ label, amount, kind: amount < 0 ? "deduction" : "bonus", zone });
   };
 
   if (powersOn === false) {
-    line("Phone does not switch on (value for parts)", POWER_OFF_PCT);
+    line("Phone does not switch on (value for parts)", POWER_OFF_PCT, "power");
   } else {
     for (const [key, value] of Object.entries({ screen, body, battery, warranty, age })) {
       const opt = RULES[key]?.options[value];
       if (!opt) return { error: `Please choose a valid option for ${RULES[key]?.label || key}.` };
-      line(`${RULES[key].label}: ${opt.text}`, opt.pct);
+      line(`${RULES[key].label}: ${opt.text}`, opt.pct, key);
     }
     for (const f of new Set(Array.isArray(faults) ? faults : [])) {
       if (!FAULTS[f]) return { error: "Unknown fault selected." };
-      line(FAULTS[f].text, FAULTS[f].pct);
+      line(FAULTS[f].text, FAULTS[f].pct, f);
     }
     for (const a of new Set(Array.isArray(accessories) ? accessories : [])) {
       if (!ACCESSORIES[a]) return { error: "Unknown accessory selected." };
-      line(`${ACCESSORIES[a].text} included`, ACCESSORIES[a].pct);
+      line(`${ACCESSORIES[a].text} included`, ACCESSORIES[a].pct, `acc_${a}`);
     }
   }
 
