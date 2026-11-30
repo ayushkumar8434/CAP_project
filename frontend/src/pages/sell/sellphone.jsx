@@ -3,8 +3,10 @@ import { Link, useNavigate } from 'react-router-dom'
 import './sellphone.css'
 
 import { API_BASE_URL } from '../../config'
+import { usePageTitle } from '../../hooks/usePageTitle'
 
 function SellPhone() {
+  usePageTitle('List your phone')
   const navigate = useNavigate()
   
   // Form state

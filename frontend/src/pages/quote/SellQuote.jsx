@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { API_BASE_URL } from '../../config'
 import './SellQuote.css'
+import { usePageTitle } from '../../hooks/usePageTitle'
 
 const DRAFT_KEY = 'quoteDraft'
 const STEPS = ['Your phone', 'Condition', 'Your price', 'Pickup']
@@ -32,6 +33,7 @@ function loadDraft() {
 }
 
 function SellQuote() {
+  usePageTitle('Get an instant quote')
   const navigate = useNavigate()
   const [params] = useSearchParams()
 

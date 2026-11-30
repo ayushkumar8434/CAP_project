@@ -68,6 +68,7 @@ function Footer() {
           <nav className="site-footer-nav" aria-label="Help">
             <h2 className="site-footer-heading">Help</h2>
             <Link to="/faq">FAQ</Link>
+            <Link to="/wishlist">Wishlist</Link>
             <Link to="/orders">Your orders</Link>
             <Link to="/terms">Terms of use</Link>
             <Link to="/privacy">Privacy policy</Link>

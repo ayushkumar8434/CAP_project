@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useLivePhones } from '../hooks/useLivePhones'
 import PhoneCard from './PhoneCard'
+import { CardSkeletons } from './Skeleton'
 import { showcase } from '../utils/images'
 import { usePhoneInsights } from '../hooks/usePhoneInsights'
 import './TodaysDrops.css'
@@ -21,7 +22,7 @@ function TodaysDrops() {
           <Link to="/phones?sort=price_asc" className="section-link drops-link">See more deals →</Link>
         </div>
 
-        {loading && <p className="drops-status">Loading offers...</p>}
+        {loading && <CardSkeletons count={4} className="skel-grid--dark" />}
         {!loading && (error || phones.length === 0) && (
           <p className="drops-status">{error ? 'Could not load offers. Please try again shortly.' : 'New phones will appear here.'}</p>
         )}

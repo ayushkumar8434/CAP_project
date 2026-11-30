@@ -87,3 +87,34 @@ export const getBatchInsights = async (req, res) => {
   }
   res.json({ success: true, insights });
 };
+
+/**
+ * GET /api/phones/:id/similar (public).
+ * Other available phones that are close in price, preferring the same brand.
+ */
+export const getSimilarPhones = async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    return res.status(400).json({ success: false, message: "Invalid phone ID." });
+  }
+  const phone = await Phone.findById(req.params.id);
+  if (!phone) return res.status(404).json({ success: false, message: "Phone not found." });
+
+  const base = { _id: { $ne: phone._id }, status: "available" };
+  const near = { $gte: Math.round(phone.price * 0.6), $lte: Math.round(phone.price * 1.5) };
+
+  // Same brand and a similar price first, then fill up with any similar-priced phone.
+  const sameBrand = await Phone.find({ ...base, brand: phone.brand, price: near })
+    .sort({ createdAt: -1 })
+    .limit(6)
+    .populate("seller", "name");
+  let phones = sameBrand;
+  if (phones.length < 4) {
+    const taken = new Set([String(phone._id), ...phones.map((p) => String(p._id))]);
+    const others = await Phone.find({ ...base, price: near, _id: { $nin: [...taken] } })
+      .sort({ createdAt: -1 })
+      .limit(6 - phones.length)
+      .populate("seller", "name");
+    phones = [...phones, ...others];
+  }
+  res.json({ success: true, count: phones.length, phones });
+};

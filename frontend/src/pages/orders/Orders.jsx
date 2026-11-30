@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { useToast } from '../../context/toastContext'
+import { usePageTitle } from '../../hooks/usePageTitle'
 import { API_BASE_URL } from '../../config'
 import { imageUrl, PLACEHOLDER_IMAGE } from '../../utils/images'
 import { ORDER_FLOW, PAYMENT_LABELS, PAYMENT_STATUS } from './orderLabels'
@@ -29,6 +31,8 @@ function Timeline({ order }) {
 
 function Orders() {
   const navigate = useNavigate()
+  const { toast, confirm } = useToast()
+  usePageTitle('Your orders')
   const [orders, setOrders] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -58,10 +62,11 @@ function Orders() {
   }, [load])
 
   async function cancel(id) {
-    if (!window.confirm('Cancel this order?')) return
+    const yes = await confirm({ title: 'Cancel this order?', message: 'The phone goes back on sale.', confirmText: 'Cancel order', danger: true })
+    if (!yes) return
     setError('')
     const res = await fetch(`${API_BASE_URL}/orders/${id}/cancel`, { method: 'PATCH', headers: headers() })
-    if (res.ok) load()
+    if (res.ok) { load(); toast('Order cancelled') }
     else setError((await res.json()).message || 'Could not cancel the order.')
   }
 
@@ -118,6 +123,7 @@ function Orders() {
               </p>
               <div className="ord-foot-right">
                 <strong>Total {inr(o.total)}</strong>
+                <Link to={`/orders/${o._id}/receipt`} className="ord-receipt">Receipt</Link>
                 {o.status === 'placed' && (
                   <button type="button" className="ord-cancel" onClick={() => cancel(o._id)}>Cancel order</button>
                 )}

@@ -1,0 +1,9 @@
+.heart { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.92); color: #6b7280; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14); cursor: pointer; transition: transform 140ms ease, color 140ms ease, background 140ms ease; }
+.heart svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; transition: fill 140ms ease; }
+.heart:hover { transform: scale(1.12); color: #e11d48; }
+.heart.is-saved { color: #e11d48; }
+.heart.is-saved svg { fill: currentColor; }
+.heart.is-saved { animation: heart-pop 320ms ease; }
+@keyframes heart-pop { 0% { transform: scale(0.8); } 55% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.heart:focus-visible { outline: 3px solid #16a34a; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .heart, .heart svg { transition: none; } .heart.is-saved { animation: none; } }

@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { useToast } from '../../context/toastContext'
+import { usePageTitle } from '../../hooks/usePageTitle'
 import { API_BASE_URL } from '../../config'
 import './SellRequests.css'
 
@@ -38,6 +40,8 @@ function Timeline({ request }) {
 
 function SellRequests() {
   const navigate = useNavigate()
+  const { toast, confirm } = useToast()
+  usePageTitle('Pickup requests')
   const [requests, setRequests] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -67,10 +71,11 @@ function SellRequests() {
   }, [load])
 
   async function cancel(id) {
-    if (!window.confirm('Cancel this pickup request?')) return
+    const yes = await confirm({ title: 'Cancel this pickup?', message: 'You can always get a new quote later.', confirmText: 'Cancel pickup', danger: true })
+    if (!yes) return
     setError('')
     const res = await fetch(`${API_BASE_URL}/sell-requests/${id}/cancel`, { method: 'PATCH', headers: headers() })
-    if (res.ok) load()
+    if (res.ok) { load(); toast('Pickup request cancelled') }
     else setError((await res.json()).message || 'Could not cancel the request.')
   }
 

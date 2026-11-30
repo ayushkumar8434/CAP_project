@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from 'react-router-dom'
 import { API_BASE_URL } from '../../config'
 import { PAYMENT_LABELS, PAYMENT_STATUS } from '../orders/orderLabels'
 import './Admin.css'
+import { usePageTitle } from '../../hooks/usePageTitle'
 
 const inr = (n) =>
   new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n)
@@ -31,6 +32,7 @@ function isAdmin() {
 }
 
 function Admin() {
+  usePageTitle('Admin')
   const navigate = useNavigate()
   const [tab, setTab] = useState('orders')
   const [orders, setOrders] = useState([])

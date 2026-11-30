@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { SUPPORT } from '../../config'
 import './Info.css'
+import { usePageTitle } from '../../hooks/usePageTitle'
 
 const SECTIONS = [
   {
@@ -24,6 +25,7 @@ const SECTIONS = [
 ]
 
 function Faq() {
+  usePageTitle('FAQ')
   return (
     <main className="info-page">
       <div className="info-inner">

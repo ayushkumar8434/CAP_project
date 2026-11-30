@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useLivePhones } from '../hooks/useLivePhones'
 import PhoneCard from './PhoneCard'
+import { CardSkeletons } from './Skeleton'
 import { showcase } from '../utils/images'
 import { usePhoneInsights } from '../hooks/usePhoneInsights'
 import { useReveal } from '../hooks/useReveal'
@@ -22,7 +23,7 @@ function PopularPhones() {
         <Link to="/phones" className="section-link">View all phones →</Link>
       </div>
 
-      {loading && <p className="popular-status">Loading phones...</p>}
+      {loading && <CardSkeletons count={8} />}
 
       {!loading && (error || phones.length === 0) && (
         <div className="popular-empty" role="status">

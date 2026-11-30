@@ -35,3 +35,6 @@
 .ord-cancel { padding: 7px 14px; border: 1px solid #fca5a5; border-radius: 8px; background: #fff; color: #dc2626; font: inherit; font-size: 13px; cursor: pointer; }
 .ord-cancel:hover { background: #fef2f2; }
 @media (max-width: 560px) { .ord-card { padding: 18px; } .ord-timeline { grid-template-columns: 1fr 1fr 1fr; } }
+
+.ord-receipt { padding: 7px 14px; border: 1px solid #cbd9d0; border-radius: 8px; color: #0b3d2e; font-size: 13px; font-weight: 600; text-decoration: none; }
+.ord-receipt:hover { border-color: #16a34a; background: #f0fdf4; }

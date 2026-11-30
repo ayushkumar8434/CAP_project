@@ -1,0 +1,5 @@
+.similar { width: min(1240px, 100% - 40px); margin: 56px auto 0; }
+.similar h2 { margin: 0 0 18px; color: #0b3d2e; font-size: 26px; font-weight: 800; letter-spacing: -0.6px; }
+.similar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+@media (max-width: 1000px) { .similar-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
+@media (max-width: 420px) { .similar-grid { grid-template-columns: 1fr; } }

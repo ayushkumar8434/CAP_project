@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { useToast } from '../../context/toastContext'
+import { usePageTitle } from '../../hooks/usePageTitle'
 import { firstImage, PLACEHOLDER_IMAGE } from '../../utils/images'
 import './MyListings.css'
 
@@ -14,6 +16,8 @@ const formatPrice = (price) =>
 
 function MyListings() {
   const navigate = useNavigate()
+  const { toast, confirm } = useToast()
+  usePageTitle('My listings')
   const [phones, setPhones] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -61,13 +65,14 @@ function MyListings() {
   }
 
   const remove = async (id) => {
-    if (!window.confirm('Delete this listing?')) return
+    const yes = await confirm({ title: 'Delete this listing?', message: 'It will be removed from PocketPhone for good.', confirmText: 'Delete', danger: true })
+    if (!yes) return
     setError('')
     const res = await fetch(`${API_BASE_URL}/phones/${id}`, {
       method: 'DELETE',
       headers: authHeaders(),
     })
-    if (res.ok) load()
+    if (res.ok) { load(); toast('Listing deleted') }
     else setError('Could not delete the listing.')
   }
 

@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import './NotFound.css'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function NotFound() {
+  usePageTitle('Page not found')
   return (
     <main className="not-found-page">
       <section className="not-found-card" aria-labelledby="not-found-heading">

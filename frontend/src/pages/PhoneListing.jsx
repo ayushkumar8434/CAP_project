@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import PhoneCard from '../components/PhoneCard'
+import { CardSkeletons } from '../components/Skeleton'
 import { usePhoneInsights } from '../hooks/usePhoneInsights'
 import './PhoneListing.css'
 
 import { API_BASE_URL } from '../config'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function PhoneListing() {
+  usePageTitle('Buy phones')
   const [searchParams, setSearchParams] = useSearchParams()
   const [phones, setPhones] = useState([])
   const insights = usePhoneInsights(phones)
@@ -301,14 +304,7 @@ function PhoneListing() {
             )}
 
             {/* Loading State */}
-            {loading && (
-              <div className="phone-listing-state">
-                <div className="loading-spinner" aria-label="Loading phones">
-                  <span />
-                </div>
-                <p>Loading phones...</p>
-              </div>
-            )}
+            {loading && <CardSkeletons count={9} className="skel-grid--listing" />}
 
             {/* Error State */}
             {error && (

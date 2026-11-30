@@ -2,11 +2,13 @@ import { Link, Navigate, useLocation } from 'react-router-dom'
 import { imageUrl, PLACEHOLDER_IMAGE } from '../../utils/images'
 import { PAYMENT_LABELS, PAYMENT_STATUS } from '../orders/orderLabels'
 import './OrderConfirmation.css'
+import { usePageTitle } from '../../hooks/usePageTitle'
 
 const inr = (n) =>
   new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n)
 
 function OrderConfirmation() {
+  usePageTitle('Order placed')
   const order = useLocation().state?.order
   if (!order) return <Navigate to="/orders" replace />
 
@@ -57,6 +59,7 @@ function OrderConfirmation() {
 
         <div className="oc-actions">
           <Link to="/orders" className="np-button np-button--primary">Track my order</Link>
+          <Link to={`/orders/${order._id}/receipt`} className="np-button np-button--secondary">View receipt</Link>
           <Link to="/phones" className="np-button np-button--secondary">Continue shopping</Link>
         </div>
       </div>

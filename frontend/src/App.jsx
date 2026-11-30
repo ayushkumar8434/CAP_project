@@ -2,6 +2,7 @@ import './App.css'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Navbar from './components/Navbar'
+import { WishlistProvider } from './context/Wishlist'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
 import Hero from './components/Hero'
@@ -22,6 +23,8 @@ import Cart from './pages/cart/cart'
 import Checkout from './pages/checkout/Checkout'
 import OrderConfirmation from './pages/checkout/OrderConfirmation'
 import Orders from './pages/orders/Orders'
+import Saved from './pages/saved/Saved'
+import Receipt from './pages/orders/Receipt'
 import MyListings from './pages/sell/MyListings'
 import SellQuote from './pages/quote/SellQuote'
 import SellRequests from './pages/quote/SellRequests'
@@ -103,6 +106,8 @@ function AppContent() {
           } 
         />
         <Route path="/order-confirmation" element={<RequireAuth><OrderConfirmation /></RequireAuth>} />
+        <Route path="/wishlist" element={<RequireAuth><Saved /></RequireAuth>} />
+        <Route path="/orders/:id/receipt" element={<RequireAuth><Receipt /></RequireAuth>} />
         <Route path="/orders" element={<RequireAuth><Orders /></RequireAuth>} />
         <Route path="/my-listings" element={<RequireAuth><MyListings /></RequireAuth>} />
         <Route path="/sell-quote" element={<SellQuote />} />
@@ -123,7 +128,9 @@ function AppContent() {
 function App() {
   return (
     <BrowserRouter>
-      <AppContent />
+      <WishlistProvider>
+        <AppContent />
+      </WishlistProvider>
     </BrowserRouter>
   )
 }

@@ -1,10 +1,14 @@
 import { useState } from 'react'
+import { useToast } from '../../context/toastContext'
+import { usePageTitle } from '../../hooks/usePageTitle'
 import { Link, useNavigate } from 'react-router-dom'
 import { firstImage, PLACEHOLDER_IMAGE } from '../../utils/images'
 import './Cart.css'
 
 function Cart() {
   const navigate = useNavigate()
+  const { toast, confirm } = useToast()
+  usePageTitle('Your cart')
   const [cart, setCart] = useState(() => JSON.parse(localStorage.getItem('cart') || '[]'))
   const loading = false
 
@@ -26,9 +30,11 @@ function Cart() {
     updateCart(nextCart)
   }
 
-  const clearCart = () => {
-    if (window.confirm('Are you sure you want to clear your cart?')) {
+  const clearCart = async () => {
+    const yes = await confirm({ title: 'Clear your cart?', message: 'All phones will be removed from your cart.', confirmText: 'Clear cart', danger: true })
+    if (yes) {
       updateCart([])
+      toast('Cart cleared')
     }
   }
 

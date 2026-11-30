@@ -1,0 +1,17 @@
+.skel-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.skel-card { overflow: hidden; border: 1px solid #e6ebe8; border-radius: 20px; background: #fff; }
+.skel-body { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+.skel { background: linear-gradient(90deg, #eef2f0 25%, #f7faf8 50%, #eef2f0 75%); background-size: 200% 100%; animation: skel-shimmer 1.3s linear infinite; }
+.skel-photo { aspect-ratio: 1 / 1; }
+.skel-line { height: 14px; border-radius: 7px; }
+.skel-line--short { width: 45%; }
+.skel-line--price { width: 35%; height: 20px; margin-top: 6px; }
+@keyframes skel-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (max-width: 1100px) { .skel-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 780px) { .skel-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
+@media (max-width: 420px) { .skel-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+
+.skel-grid--dark .skel-card { border-color: rgba(255, 255, 255, 0.12); }
+
+.skel-grid--listing { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }

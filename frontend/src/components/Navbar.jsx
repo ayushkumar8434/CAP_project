@@ -1,6 +1,7 @@
 import './Navbar.css'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
+import { useWishlist } from '../context/wishlistContext'
 
 function Logo({ onClick }) {
   return (
@@ -24,6 +25,7 @@ function Navbar() {
   const [query, setQuery] = useState('')
   const [, forceRender] = useState(0)
   const menuButtonRef = useRef(null)
+  const { ids: savedIds, refreshSession } = useWishlist()
   const userRef = useRef(null)
 
   // Login status and cart count are read on every render; the navbar re-renders on route change.
@@ -77,6 +79,7 @@ function Navbar() {
     localStorage.removeItem('user')
     closeAll()
     forceRender((n) => n + 1)
+    refreshSession()
     navigate('/')
   }
 
@@ -165,6 +168,7 @@ function Navbar() {
               {userOpen && (
                 <div className="nav-menu" role="menu">
                   {isAdmin && <Link role="menuitem" to="/admin" onClick={closeAll}>Admin panel</Link>}
+                  <Link role="menuitem" to="/wishlist" onClick={closeAll}>Wishlist{savedIds.length > 0 ? ` (${savedIds.length})` : ''}</Link>
                   <Link role="menuitem" to="/orders" onClick={closeAll}>Your orders</Link>
                   <Link role="menuitem" to="/my-listings" onClick={closeAll}>My listings</Link>
                   <Link role="menuitem" to="/sell-requests" onClick={closeAll}>Pickup requests</Link>

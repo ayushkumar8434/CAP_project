@@ -1,4 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useToast } from '../context/toastContext'
+import { usePageTitle } from '../hooks/usePageTitle'
+import HeartButton from '../components/HeartButton'
+import ShareButton from '../components/ShareButton'
+import SimilarPhones from '../components/SimilarPhones'
 import PriceMeter from '../components/PriceMeter'
 import { AssuredBadge, AssuredInfo } from '../components/AssuredBadge'
 import TradeUp from '../components/TradeUp'
@@ -11,6 +16,7 @@ import { API_BASE_URL } from '../config'
 function PhoneDetails() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const { toast } = useToast()
   const [phone, setPhone] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -23,6 +29,7 @@ function PhoneDetails() {
     [id, cartVersion],
   )
   const currentUser = JSON.parse(localStorage.getItem('user') || '{}')
+  usePageTitle(phone ? phone.title : 'Phone')
   const isOwner = Boolean(
     currentUser._id && phone?.seller?._id && currentUser._id === phone.seller._id,
   )
@@ -42,13 +49,7 @@ function PhoneDetails() {
     localStorage.setItem('cart', JSON.stringify(cart))
     setCartVersion((v) => v + 1)
 
-    // Show feedback
-    setTimeout(() => {
-      const goToCart = window.confirm('Added to cart! Go to cart now?')
-      if (goToCart) {
-        navigate('/cart')
-      }
-    }, 300)
+    toast('Added to your cart', { action: { label: 'View cart', onClick: () => navigate('/cart') } })
   }
 
   const buyNow = () => {
@@ -154,6 +155,7 @@ function PhoneDetails() {
           <div className="phone-details-image-section">
             <div className="phone-details-image-wrapper">
               <span className="phone-details-assured"><AssuredBadge size="lg" /></span>
+              <HeartButton phone={phone} className="phone-details-heart" />
               <img
                 src={phoneImage}
                 alt={phone.title}
@@ -254,6 +256,7 @@ function PhoneDetails() {
 
             {!isOwner && phone.status === 'available' && <TradeUp price={phone.price} />}
             <AssuredInfo />
+            <ShareButton title={phone.title} price={phone.price} />
             <div className="phone-details-extra-actions">
               <Link
                 to="/phones"
@@ -265,6 +268,7 @@ function PhoneDetails() {
           </div>
         </div>
       </div>
+      <SimilarPhones phoneId={phone._id} />
     </main>
   )
 }

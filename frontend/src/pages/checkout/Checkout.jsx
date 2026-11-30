@@ -4,6 +4,7 @@ import { CardElement, useStripe, useElements } from '@stripe/react-stripe-js'
 import './Checkout.css'
 
 import { API_BASE_URL } from '../../config'
+import { usePageTitle } from '../../hooks/usePageTitle'
 
 const PAYMENT_METHODS = [
   { id: 'card', label: 'Credit / Debit Card', icon: '💳' },
@@ -16,6 +17,7 @@ const BANKS = ['State Bank of India', 'HDFC Bank', 'ICICI Bank', 'Axis Bank', 'K
 const WALLETS = ['Paytm', 'PhonePe', 'Amazon Pay', 'Mobikwik', 'Freecharge']
 
 function Checkout() {
+  usePageTitle('Checkout')
   const navigate = useNavigate()
   const stripe = useStripe()
   const elements = useElements()

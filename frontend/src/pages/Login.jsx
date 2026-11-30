@@ -1,12 +1,16 @@
 import { useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { useWishlist } from '../context/wishlistContext'
 import './Login.css'
 
 import { API_BASE_URL } from '../config'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function Login() {
+  usePageTitle('Log in')
   const navigate = useNavigate()
   const location = useLocation()
+  const { refreshSession } = useWishlist()
   const [isSignup, setIsSignup] = useState(false)
   const [passwordVisible, setPasswordVisible] = useState(false)
   const [feedback, setFeedback] = useState('')
@@ -71,6 +75,7 @@ function Login() {
           localStorage.setItem('authToken', data.token)
           localStorage.setItem('user', JSON.stringify(data.user))
 
+          refreshSession()
           setFeedback('Login successful! Redirecting...')
           
           setTimeout(() => {

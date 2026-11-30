@@ -120,3 +120,5 @@
   .phone-card, .phone-card-image, .phone-card-go { transition: none; }
   .phone-card:hover { transform: none; }
 }
+
+.phone-card-heart { position: absolute; top: 10px; right: 10px; z-index: 3; }

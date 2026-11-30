@@ -319,3 +319,6 @@
 
 .phone-details-image-wrapper { position: relative; }
 .phone-details-assured { position: absolute; top: 14px; left: 14px; z-index: 2; }
+
+.phone-details-heart { position: absolute; top: 14px; right: 14px; z-index: 2; width: 42px; height: 42px; }
+.phone-details-heart svg { width: 22px; height: 22px; }

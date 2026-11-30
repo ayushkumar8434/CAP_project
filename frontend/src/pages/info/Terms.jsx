@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import './Info.css'
+import { usePageTitle } from '../../hooks/usePageTitle'
 
 function Terms() {
+  usePageTitle('Terms of use')
   return (
     <main className="info-page">
       <div className="info-inner info-prose">

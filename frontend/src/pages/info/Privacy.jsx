@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import './Info.css'
+import { usePageTitle } from '../../hooks/usePageTitle'
 
 function Privacy() {
+  usePageTitle('Privacy policy')
   return (
     <main className="info-page">
       <div className="info-inner info-prose">
