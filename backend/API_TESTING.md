@@ -3,7 +3,7 @@
 ## Prerequisites
 
 1. MongoDB must be running locally on `mongodb://localhost:27017`
-2. Backend server must be running on port 5000
+2. Backend server must be running on port 5001
 3. Database must be seeded with test data
 
 ## Setup Instructions
@@ -42,7 +42,7 @@ cd backend
 npm run dev
 ```
 
-Server should start on `http://localhost:5000`
+Server should start on `http://localhost:5001`
 
 ---
 
@@ -75,99 +75,99 @@ Same query parameters as search endpoint, but without `q` parameter.
 
 #### 1. Search by Title
 ```bash
-curl "http://localhost:5000/api/phones/search?q=iphone"
+curl "http://localhost:5001/api/phones/search?q=iphone"
 ```
 
 **Expected:** All phones with "iphone" in title, brand, or model (case-insensitive)
 
 #### 2. Search by Brand
 ```bash
-curl "http://localhost:5000/api/phones/search?q=Samsung"
+curl "http://localhost:5001/api/phones/search?q=Samsung"
 ```
 
 **Expected:** All Samsung phones
 
 #### 3. Search by Model
 ```bash
-curl "http://localhost:5000/api/phones/search?q=Galaxy"
+curl "http://localhost:5001/api/phones/search?q=Galaxy"
 ```
 
 **Expected:** All phones with "Galaxy" in model name
 
 #### 4. Case-Insensitive Search
 ```bash
-curl "http://localhost:5000/api/phones/search?q=IPHONE"
-curl "http://localhost:5000/api/phones/search?q=apple"
+curl "http://localhost:5001/api/phones/search?q=IPHONE"
+curl "http://localhost:5001/api/phones/search?q=apple"
 ```
 
 **Expected:** Same results regardless of case
 
 #### 5. Filter by Brand
 ```bash
-curl "http://localhost:5000/api/phones?brand=Samsung"
+curl "http://localhost:5001/api/phones?brand=Samsung"
 ```
 
 **Expected:** Only Samsung phones
 
 #### 6. Filter by Minimum Price
 ```bash
-curl "http://localhost:5000/api/phones?minPrice=50000"
+curl "http://localhost:5001/api/phones?minPrice=50000"
 ```
 
 **Expected:** Only phones priced ≥ 50000
 
 #### 7. Filter by Maximum Price
 ```bash
-curl "http://localhost:5000/api/phones?maxPrice=40000"
+curl "http://localhost:5001/api/phones?maxPrice=40000"
 ```
 
 **Expected:** Only phones priced ≤ 40000
 
 #### 8. Filter by Condition
 ```bash
-curl "http://localhost:5000/api/phones?condition=Excellent"
+curl "http://localhost:5001/api/phones?condition=Excellent"
 ```
 
 **Expected:** Only phones in Excellent condition
 
 #### 9. Filter by Storage
 ```bash
-curl "http://localhost:5000/api/phones?storage=256GB"
+curl "http://localhost:5001/api/phones?storage=256GB"
 ```
 
 **Expected:** Only phones with 256GB storage
 
 #### 10. Multiple Filters Together
 ```bash
-curl "http://localhost:5000/api/phones?brand=Samsung&minPrice=30000&maxPrice=70000&condition=Good&storage=128GB"
+curl "http://localhost:5001/api/phones?brand=Samsung&minPrice=30000&maxPrice=70000&condition=Good&storage=128GB"
 ```
 
 **Expected:** Samsung phones, Good condition, 128GB, price between 30000-70000
 
 #### 11. Sort Price Ascending
 ```bash
-curl "http://localhost:5000/api/phones?sort=price_asc"
+curl "http://localhost:5001/api/phones?sort=price_asc"
 ```
 
 **Expected:** Phones sorted from lowest to highest price
 
 #### 12. Sort Price Descending
 ```bash
-curl "http://localhost:5000/api/phones?sort=price_desc"
+curl "http://localhost:5001/api/phones?sort=price_desc"
 ```
 
 **Expected:** Phones sorted from highest to lowest price
 
 #### 13. Sort Newest First (Default)
 ```bash
-curl "http://localhost:5000/api/phones?sort=newest"
+curl "http://localhost:5001/api/phones?sort=newest"
 ```
 
 **Expected:** Phones sorted by creation date, newest first
 
 #### 14. Pagination - Page 1
 ```bash
-curl "http://localhost:5000/api/phones?page=1&limit=5"
+curl "http://localhost:5001/api/phones?page=1&limit=5"
 ```
 
 **Expected Response Structure:**
@@ -184,15 +184,15 @@ curl "http://localhost:5000/api/phones?page=1&limit=5"
 
 #### 15. Pagination - Page 2
 ```bash
-curl "http://localhost:5000/api/phones?page=2&limit=5"
+curl "http://localhost:5001/api/phones?page=2&limit=5"
 ```
 
 **Expected:** Next 5 phones
 
 #### 16. Invalid Page Number
 ```bash
-curl "http://localhost:5000/api/phones?page=-1"
-curl "http://localhost:5000/api/phones?page=abc"
+curl "http://localhost:5001/api/phones?page=-1"
+curl "http://localhost:5001/api/phones?page=abc"
 ```
 
 **Expected Response:**
@@ -205,8 +205,8 @@ curl "http://localhost:5000/api/phones?page=abc"
 
 #### 17. Invalid Limit
 ```bash
-curl "http://localhost:5000/api/phones?limit=0"
-curl "http://localhost:5000/api/phones?limit=-5"
+curl "http://localhost:5001/api/phones?limit=0"
+curl "http://localhost:5001/api/phones?limit=-5"
 ```
 
 **Expected Response:**
@@ -219,9 +219,9 @@ curl "http://localhost:5000/api/phones?limit=-5"
 
 #### 18. Invalid Price Values
 ```bash
-curl "http://localhost:5000/api/phones?minPrice=-100"
-curl "http://localhost:5000/api/phones?minPrice=abc"
-curl "http://localhost:5000/api/phones?maxPrice=xyz"
+curl "http://localhost:5001/api/phones?minPrice=-100"
+curl "http://localhost:5001/api/phones?minPrice=abc"
+curl "http://localhost:5001/api/phones?maxPrice=xyz"
 ```
 
 **Expected Response:**
@@ -234,7 +234,7 @@ curl "http://localhost:5000/api/phones?maxPrice=xyz"
 
 #### 19. Minimum Price Greater Than Maximum Price
 ```bash
-curl "http://localhost:5000/api/phones?minPrice=50000&maxPrice=30000"
+curl "http://localhost:5001/api/phones?minPrice=50000&maxPrice=30000"
 ```
 
 **Expected Response:**
@@ -247,7 +247,7 @@ curl "http://localhost:5000/api/phones?minPrice=50000&maxPrice=30000"
 
 #### 20. No Matching Results
 ```bash
-curl "http://localhost:5000/api/phones/search?q=NonExistentPhone123"
+curl "http://localhost:5001/api/phones/search?q=NonExistentPhone123"
 ```
 
 **Expected Response:**
@@ -264,7 +264,7 @@ curl "http://localhost:5000/api/phones/search?q=NonExistentPhone123"
 
 #### 21. Confirm Only Available Listings Shown
 ```bash
-curl "http://localhost:5000/api/phones"
+curl "http://localhost:5001/api/phones"
 ```
 
 **Expected:** Only phones with `status: "available"` (should be 18 phones)
@@ -276,7 +276,7 @@ curl "http://localhost:5000/api/phones"
 
 ### Complex Query Example
 ```bash
-curl "http://localhost:5000/api/phones/search?q=iphone&minPrice=40000&maxPrice=80000&condition=Excellent&sort=price_asc&page=1&limit=5"
+curl "http://localhost:5001/api/phones/search?q=iphone&minPrice=40000&maxPrice=80000&condition=Excellent&sort=price_asc&page=1&limit=5"
 ```
 
 **Expected:** iPhone models, Excellent condition, price 40000-80000, sorted by price ascending, first 5 results
@@ -285,21 +285,21 @@ curl "http://localhost:5000/api/phones/search?q=iphone&minPrice=40000&maxPrice=8
 
 #### Empty Search Query
 ```bash
-curl "http://localhost:5000/api/phones/search?q="
+curl "http://localhost:5001/api/phones/search?q="
 ```
 
 **Expected:** Returns all available phones (no search filter applied)
 
 #### Limit Exceeding Maximum
 ```bash
-curl "http://localhost:5000/api/phones?limit=100"
+curl "http://localhost:5001/api/phones?limit=100"
 ```
 
 **Expected:** Returns maximum 50 phones (capped at 50)
 
 #### Invalid Sort Value
 ```bash
-curl "http://localhost:5000/api/phones?sort=invalid_sort"
+curl "http://localhost:5001/api/phones?sort=invalid_sort"
 ```
 
 **Expected Response:**
@@ -312,7 +312,7 @@ curl "http://localhost:5000/api/phones?sort=invalid_sort"
 
 #### Invalid Condition
 ```bash
-curl "http://localhost:5000/api/phones?condition=Brand New"
+curl "http://localhost:5001/api/phones?condition=Brand New"
 ```
 
 **Expected Response:**
@@ -325,7 +325,7 @@ curl "http://localhost:5000/api/phones?condition=Brand New"
 
 #### Invalid Storage
 ```bash
-curl "http://localhost:5000/api/phones?storage=2TB"
+curl "http://localhost:5001/api/phones?storage=2TB"
 ```
 
 **Expected Response:**
@@ -343,7 +343,7 @@ curl "http://localhost:5000/api/phones?storage=2TB"
 ### Example Fetch Request
 ```javascript
 // Search for iPhones
-fetch('http://localhost:5000/api/phones/search?q=iphone')
+fetch('http://localhost:5001/api/phones/search?q=iphone')
   .then(res => res.json())
   .then(data => console.log(data));
 
@@ -358,7 +358,7 @@ const params = new URLSearchParams({
   limit: 10
 });
 
-fetch(`http://localhost:5000/api/phones?${params}`)
+fetch(`http://localhost:5001/api/phones?${params}`)
   .then(res => res.json())
   .then(data => console.log(data));
 ```
@@ -376,7 +376,7 @@ function usePhoneSearch(filters) {
   useEffect(() => {
     const params = new URLSearchParams(filters);
     
-    fetch(`http://localhost:5000/api/phones?${params}`)
+    fetch(`http://localhost:5001/api/phones?${params}`)
       .then(res => res.json())
       .then(data => {
         if (data.success) {
