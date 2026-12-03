@@ -7,6 +7,8 @@ import SimilarPhones from '../components/SimilarPhones'
 import PriceMeter from '../components/PriceMeter'
 import { AssuredBadge, AssuredInfo } from '../components/AssuredBadge'
 import TradeUp from '../components/TradeUp'
+import OfferBox from '../components/OfferBox'
+import SellerReviews from '../components/SellerReviews'
 import { imageUrl, PLACEHOLDER_IMAGE } from '../utils/images'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import './PhoneDetails.css'
@@ -223,6 +225,7 @@ function PhoneDetails() {
               </div>
             )}
 
+            {!isOwner && phone.status === 'available' && <OfferBox phone={phone} />}
             <div className="phone-details-specs">
               <div className="spec-item">
                 <span className="spec-label">Storage</span>
@@ -251,6 +254,7 @@ function PhoneDetails() {
               <div className="phone-details-seller">
                 <h2>Seller Information</h2>
                 <p className="seller-name">{phone.seller.name}</p>
+                {phone.seller._id && <SellerReviews sellerId={phone.seller._id} />}
               </div>
             )}
 

@@ -17,6 +17,9 @@ const orderSchema = new mongoose.Schema(
         condition: String,
         image: String,
         price: Number,
+        // Set when the buyer paid an agreed offer price instead of the asking price.
+        listPrice: Number,
+        seller: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
         _id: false,
       },
     ],

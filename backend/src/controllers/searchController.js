@@ -1,5 +1,6 @@
 import Phone from "../models/Phone.js";
 import mongoose from "mongoose";
+import { closeOffersForPhones } from "../services/offers.js";
 
 /**
  * ⚠️ IMPORTANT: This controller uses Phone model from ../models/Phone.js
@@ -513,11 +514,14 @@ export const updatePhone = async (req, res) => {
     if (condition) phone.condition = condition;
     if (storage) phone.storage = storage;
     if (status) phone.status = status;
+    // Offers were made on the old price or availability, so they close when either changes.
+    const offersStale = phone.isModified("price") || phone.isModified("status");
     if (description !== undefined) phone.description = description ? description.trim() : "";
     if (images) phone.images = images;
 
     // Save updated phone
     await phone.save();
+    if (offersStale) await closeOffersForPhones([phone._id]);
 
     // Populate seller information
     await phone.populate("seller", "name");
@@ -584,6 +588,7 @@ export const deletePhone = async (req, res) => {
 
     // Delete the phone
     await Phone.findByIdAndDelete(id);
+    await closeOffersForPhones([id]);
 
     return res.status(200).json({
       success: true,

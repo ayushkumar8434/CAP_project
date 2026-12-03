@@ -95,7 +95,15 @@ function Cart() {
                       <span>•</span>
                       <span>{phone.condition}</span>
                     </div>
-                    <p className="cart-item-price">{formatPrice(phone.price)}</p>
+                    <p className="cart-item-price">
+                      {formatPrice(phone.price)}
+                      {phone.listPrice > phone.price && (
+                        <>
+                          <s className="cart-item-was">{formatPrice(phone.listPrice)}</s>
+                          <span className="cart-item-offer">Your offer</span>
+                        </>
+                      )}
+                    </p>
                   </div>
                   <div className="cart-item-actions">
                     <button

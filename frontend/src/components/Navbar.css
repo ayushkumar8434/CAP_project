@@ -252,3 +252,5 @@
 @media (max-width: 560px) {
   .logo-text { display: none; }
 }
+.nav-user-btn { position: relative; }
+.nav-dot { position: absolute; top: 4px; left: 28px; width: 10px; height: 10px; border: 2px solid #fff; border-radius: 50%; background: #e11d48; }

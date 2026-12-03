@@ -3,6 +3,9 @@ import mongoose from "mongoose";
 import Stripe from "stripe";
 import Order, { ORDER_STATUSES, PAYMENT_METHODS } from "../models/Order.js";
 import Phone from "../models/Phone.js";
+import Offer from "../models/Offer.js";
+import Review from "../models/Review.js";
+import { agreedPrices, closeOffersForPhones } from "../services/offers.js";
 
 const clean = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -63,7 +66,10 @@ export const createOrder = async (req, res) => {
     reserved.push(phone);
   }
 
-  const total = reserved.reduce((sum, p) => sum + p.price, 0);
+  // Where the buyer agreed a price with the seller, that price applies. Otherwise the asking price.
+  const agreed = await agreedPrices(req.user.id, reserved.map((p) => p._id));
+  const priceOf = (p) => agreed.get(String(p._id))?.amount ?? p.price;
+  const total = reserved.reduce((sum, p) => sum + priceOf(p), 0);
 
   // Card payments: confirm with Stripe that this exact amount was really paid.
   let paymentStatus = method === "cod" ? "pay_on_delivery" : "pending";
@@ -86,18 +92,26 @@ export const createOrder = async (req, res) => {
       reference: newReference(),
       items: reserved.map((p) => ({
         phone: p._id,
+        seller: p.seller,
         title: p.title,
         brand: p.brand,
         storage: p.storage,
         condition: p.condition,
         image: p.images?.[0],
-        price: p.price,
+        price: priceOf(p),
+        listPrice: agreed.has(String(p._id)) ? p.price : undefined,
       })),
       total,
       customer,
       payment: { method, detail: clean(rawPayment.detail, 80), status: paymentStatus, intentId },
       history: [{ status: "placed" }],
     });
+    // The agreed offers are used up, and every other live offer on these phones is closed.
+    await Offer.updateMany(
+      { _id: { $in: [...agreed.values()].map((o) => o._id) }, status: "accepted" },
+      { $set: { status: "purchased", active: false, order: order._id } }
+    );
+    await closeOffersForPhones(reserved.map((p) => p._id));
     return res.status(201).json({ success: true, order });
   } catch (err) {
     await release();
@@ -108,7 +122,15 @@ export const createOrder = async (req, res) => {
 
 /** GET /api/orders/mine (auth) */
 export const myOrders = async (req, res) => {
-  const orders = await Order.find({ user: req.user.id }).sort({ createdAt: -1 });
+  const found = await Order.find({ user: req.user.id }).sort({ createdAt: -1 });
+  // Mark the items the buyer already rated, so the page can show the stars instead of a form.
+  const reviews = await Review.find({ buyer: req.user.id, order: { $in: found.map((o) => o._id) } });
+  const byKey = new Map(reviews.map((r) => [`${r.order}:${r.phone}`, { rating: r.rating, comment: r.comment }]));
+  const orders = found.map((o) => {
+    const obj = o.toObject();
+    obj.items = obj.items.map((i) => ({ ...i, review: byKey.get(`${o._id}:${i.phone}`) ?? null }));
+    return obj;
+  });
   res.json({ success: true, count: orders.length, orders });
 };
 

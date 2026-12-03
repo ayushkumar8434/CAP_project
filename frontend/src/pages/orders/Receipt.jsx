@@ -82,7 +82,7 @@ function Receipt() {
               <tr key={i.phone}>
                 <td>{i.title}</td>
                 <td>{i.brand} · {i.storage} · {i.condition}</td>
-                <td className="rc-right">{inr(i.price)}</td>
+                <td className="rc-right">{inr(i.price)}{i.listPrice > i.price && <small className="rc-offer"> offer price (was {inr(i.listPrice)})</small>}</td>
               </tr>
             ))}
           </tbody>

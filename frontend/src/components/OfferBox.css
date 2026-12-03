@@ -1,0 +1,19 @@
+.ofb { margin: 18px 0; padding: 18px 20px; border: 1px solid #cfe8d8; border-radius: 16px; background: linear-gradient(180deg, #f3fbf6, #fff); }
+.ofb-kicker { margin: 0 0 6px; color: #16a34a; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+.ofb-kicker--ok { color: #15803d; }
+.ofb-big { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; color: #0b3d2e; font-size: 18px; }
+.ofb-big strong { font-size: 28px; letter-spacing: -0.8px; }
+.ofb-big s { color: #9ca3af; font-size: 15px; }
+.ofb-note { margin: 0 0 12px; color: #6b7280; font-size: 13px; line-height: 1.5; }
+.ofb-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.ofb-chips button { padding: 6px 14px; border: 1px solid #cbd9d0; border-radius: 999px; background: #fff; color: #0b3d2e; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: border-color 150ms, background 150ms; }
+.ofb-chips button:hover { border-color: #16a34a; }
+.ofb-chips button.is-on { border-color: #16a34a; background: #dcfce7; }
+.ofb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ofb-input { display: flex; align-items: center; flex: 1 1 160px; gap: 6px; padding: 0 14px; border: 1px solid #cbd9d0; border-radius: 12px; background: #fff; }
+.ofb-input:focus-within { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15); }
+.ofb-input span { color: #6b7280; font-weight: 700; }
+.ofb-input input { width: 100%; min-width: 0; padding: 12px 0; border: 0; outline: 0; background: transparent; color: #111827; font: inherit; font-size: 16px; font-weight: 700; }
+.ofb-link { padding: 8px 4px; border: 0; background: none; color: #6b7280; font: inherit; font-size: 13px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.ofb-link:hover { color: #dc2626; }
+.ofb-error { margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; background: #fef2f2; color: #b91c1c; font-size: 13px; }

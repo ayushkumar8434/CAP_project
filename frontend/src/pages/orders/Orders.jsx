@@ -4,6 +4,7 @@ import { useToast } from '../../context/toastContext'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { API_BASE_URL } from '../../config'
 import { imageUrl, PLACEHOLDER_IMAGE } from '../../utils/images'
+import { Stars, StarInput } from '../../components/Stars'
 import { ORDER_FLOW, PAYMENT_LABELS, PAYMENT_STATUS } from './orderLabels'
 import './Orders.css'
 
@@ -29,6 +30,72 @@ function Timeline({ order }) {
   )
 }
 
+// Under a delivered phone: the buyer's rating, or a small form to rate the seller.
+function RateSeller({ order, item, onDone }) {
+  const [open, setOpen] = useState(false)
+  const [rating, setRating] = useState(0)
+  const [comment, setComment] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const { toast } = useToast()
+
+  if (item.review) {
+    return (
+      <div className="ord-rate">
+        <Stars value={item.review.rating} size={15} />
+        <span>Your rating{item.review.comment ? `: "${item.review.comment}"` : ''}</span>
+      </div>
+    )
+  }
+  if (!open) {
+    return (
+      <div className="ord-rate">
+        <button type="button" className="ord-rate-btn" onClick={() => setOpen(true)}>★ Rate the seller</button>
+      </div>
+    )
+  }
+  async function submit(e) {
+    e.preventDefault()
+    if (!rating) {
+      setError('Tap a star to rate.')
+      return
+    }
+    setBusy(true)
+    setError('')
+    try {
+      const res = await fetch(`${API_BASE_URL}/reviews`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('authToken')}` },
+        body: JSON.stringify({ orderId: order._id, phoneId: item.phone, rating, comment }),
+      })
+      const data = await res.json()
+      if (!res.ok || !data.success) throw new Error(data.message || 'Could not save your review.')
+      toast('Thanks for your review')
+      onDone()
+    } catch (err) {
+      setError(err.message)
+      setBusy(false)
+    }
+  }
+  return (
+    <form className="ord-rate ord-rate--form" onSubmit={submit}>
+      <StarInput value={rating} onChange={setRating} />
+      <textarea
+        value={comment}
+        onChange={(e) => setComment(e.target.value)}
+        maxLength={500}
+        rows={2}
+        placeholder="How was the seller and the phone? (optional)"
+        aria-label="Your review"
+      />
+      {error && <p className="ord-rate-error" role="alert">{error}</p>}
+      <div>
+        <button type="submit" className="np-button np-button--primary" disabled={busy}>Post review</button>
+        <button type="button" className="ord-rate-cancel" onClick={() => setOpen(false)}>Cancel</button>
+      </div>
+    </form>
+  )
+}
 function Orders() {
   const navigate = useNavigate()
   const { toast, confirm } = useToast()
@@ -110,7 +177,8 @@ function Orders() {
                     <strong>{i.title}</strong>
                     <small>{i.brand} · {i.storage} · {i.condition}</small>
                   </div>
-                  <span>{inr(i.price)}</span>
+                  <span>{inr(i.price)}{i.listPrice > i.price && <s className="ord-was">{inr(i.listPrice)}</s>}</span>
+                  {o.status === 'delivered' && <RateSeller order={o} item={i} onDone={load} />}
                 </li>
               ))}
             </ul>

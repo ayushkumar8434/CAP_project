@@ -1,0 +1,8 @@
+.stars { position: relative; display: inline-block; line-height: 1; letter-spacing: 2px; white-space: nowrap; }
+.stars-back { color: #d1d5db; }
+.stars-front { position: absolute; top: 0; left: 0; overflow: hidden; color: #f59e0b; }
+.star-input { display: inline-flex; gap: 4px; }
+.star-input button { padding: 2px 3px; border: 0; background: none; color: #d1d5db; font-size: 30px; line-height: 1; cursor: pointer; transition: transform 120ms, color 120ms; }
+.star-input button:hover { transform: scale(1.15); }
+.star-input button.is-on { color: #f59e0b; }
+.star-input button:focus-visible { outline: 2px solid #16a34a; outline-offset: 2px; border-radius: 6px; }

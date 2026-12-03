@@ -27,6 +27,7 @@ import OrderConfirmation from './pages/checkout/OrderConfirmation'
 import Orders from './pages/orders/Orders'
 import Saved from './pages/saved/Saved'
 import Receipt from './pages/orders/Receipt'
+import Offers from './pages/offers/Offers'
 import MyListings from './pages/sell/MyListings'
 import SellQuote from './pages/quote/SellQuote'
 import SellRequests from './pages/quote/SellRequests'
@@ -114,6 +115,7 @@ function AppContent() {
         <Route path="/wishlist" element={<RequireAuth><Saved /></RequireAuth>} />
         <Route path="/orders/:id/receipt" element={<RequireAuth><Receipt /></RequireAuth>} />
         <Route path="/orders" element={<RequireAuth><Orders /></RequireAuth>} />
+        <Route path="/offers" element={<RequireAuth><Offers /></RequireAuth>} />
         <Route path="/my-listings" element={<RequireAuth><MyListings /></RequireAuth>} />
         <Route path="/sell-quote" element={<SellQuote />} />
         <Route path="/sell-requests" element={<RequireAuth><SellRequests /></RequireAuth>} />

@@ -1,0 +1,19 @@
+.srv { margin-top: 12px; }
+.srv-none { margin: 8px 0 0; color: #6b7280; font-size: 13px; }
+.srv-top { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; }
+.srv-score { display: flex; flex-direction: column; gap: 4px; }
+.srv-score strong { color: #0b3d2e; font-size: 36px; line-height: 1; letter-spacing: -1px; }
+.srv-score small { color: #6b7280; font-size: 12px; }
+.srv-bars { margin: 0; padding: 0; list-style: none; }
+.srv-bars li { display: grid; grid-template-columns: 26px 1fr 22px; align-items: center; gap: 8px; color: #6b7280; font-size: 12px; }
+.srv-bars i { height: 6px; border-radius: 3px; background: #e5e7eb; overflow: hidden; }
+.srv-bars b { display: block; height: 100%; border-radius: 3px; background: #f59e0b; }
+.srv-bars em { font-style: normal; text-align: right; }
+.srv-list { margin: 16px 0 0; padding: 0; list-style: none; }
+.srv-list li { padding: 12px 0; border-top: 1px solid #eef1ef; }
+.srv-who { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.srv-who > span { color: #111827; font-weight: 700; }
+.srv-who small { margin-left: auto; color: #9ca3af; }
+.srv-list p { margin: 6px 0 4px; color: #374151; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.srv-verified { color: #16a34a; font-size: 11px; font-weight: 600; }
+.srv-more { padding: 6px 0; border: 0; background: none; color: #0b3d2e; font: inherit; font-size: 13px; font-weight: 700; text-decoration: underline; cursor: pointer; }

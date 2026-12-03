@@ -409,7 +409,10 @@ function Checkout() {
                       {phone.storage} • {phone.condition}
                     </p>
                   </div>
-                  <p className="checkout-item-price">{formatPrice(phone.price)}</p>
+                  <p className="checkout-item-price">
+                    {formatPrice(phone.price)}
+                    {phone.listPrice > phone.price && <s className="checkout-item-was">{formatPrice(phone.listPrice)}</s>}
+                  </p>
                 </div>
               ))}
             </div>

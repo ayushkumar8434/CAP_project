@@ -2,6 +2,7 @@ import './Navbar.css'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import { useWishlist } from '../context/wishlistContext'
+import { API_BASE_URL } from '../config'
 
 function Logo({ onClick }) {
   return (
@@ -28,6 +29,8 @@ function Navbar() {
   const menuButtonRef = useRef(null)
   const { ids: savedIds, refreshSession } = useWishlist()
   const userRef = useRef(null)
+  // Offers waiting for this user to answer, or accepted and ready to buy.
+  const [offerCount, setOfferCount] = useState(0)
 
   // Login status and cart count are read on every render; the navbar re-renders on route change.
   const token = localStorage.getItem('authToken')
@@ -50,6 +53,27 @@ function Navbar() {
   })()
   const cartCount = JSON.parse(localStorage.getItem('cart') || '[]').length
 
+  const sessionToken = token
+  useEffect(() => {
+    if (!sessionToken) return undefined
+    let cancelled = false
+    const check = () =>
+      fetch(`${API_BASE_URL}/offers/summary`, { headers: { Authorization: `Bearer ${sessionToken}` } })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (!cancelled) setOfferCount(d?.success ? d.needsAction + d.readyToBuy : 0)
+        })
+        .catch(() => {})
+    check()
+    const timer = setInterval(check, 60000)
+    window.addEventListener('offers-changed', check)
+    return () => {
+      cancelled = true
+      clearInterval(timer)
+      window.removeEventListener('offers-changed', check)
+    }
+    // Re-check on every page change, so the badge is fresh after answering an offer.
+  }, [sessionToken, pathname])
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
@@ -169,6 +193,7 @@ function Navbar() {
               >
                 <span className="nav-avatar" aria-hidden="true">{userName.charAt(0).toUpperCase()}</span>
                 <span className="nav-user-name">{userName}</span>
+                {offerCount > 0 && <span className="nav-dot" aria-label={`${offerCount} offers need you`} />}
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="m6 9 6 6 6-6" />
                 </svg>
@@ -177,6 +202,7 @@ function Navbar() {
                 <div className="nav-menu" role="menu">
                   {isAdmin && <Link role="menuitem" to="/admin" onClick={closeAll}>Admin panel</Link>}
                   <Link role="menuitem" to="/wishlist" onClick={closeAll}>Wishlist{savedIds.length > 0 ? ` (${savedIds.length})` : ''}</Link>
+                  <Link role="menuitem" to="/offers" onClick={closeAll}>Offers{offerCount > 0 ? ` (${offerCount})` : ''}</Link>
                   <Link role="menuitem" to="/orders" onClick={closeAll}>Your orders</Link>
                   <Link role="menuitem" to="/my-listings" onClick={closeAll}>My listings</Link>
                   <Link role="menuitem" to="/sell-requests" onClick={closeAll}>Pickup requests</Link>

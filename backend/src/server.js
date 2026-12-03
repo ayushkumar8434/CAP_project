@@ -10,6 +10,8 @@ import paymentRoutes from "./routes/paymentRoutes.js";
 import { quoteRouter, sellRequestRouter } from "./routes/quoteRoutes.js";
 import { orderRouter, adminRouter } from "./routes/orderRoutes.js";
 import wishlistRoutes from "./routes/wishlistRoutes.js";
+import offerRoutes from "./routes/offerRoutes.js";
+import reviewRoutes from "./routes/reviewRoutes.js";
 import uploadRoutes, { UPLOAD_DIR } from "./routes/uploadRoutes.js";
 
 dotenv.config();
@@ -34,6 +36,8 @@ app.use("/api/payment", paymentRoutes);
 app.use("/api/uploads", uploadRoutes);
 app.use("/api/orders", orderRouter);
 app.use("/api/wishlist", wishlistRoutes);
+app.use("/api/offers", offerRoutes);
+app.use("/api/reviews", reviewRoutes);
 app.use("/api/admin", adminRouter);
 app.use("/api/quotes", quoteRouter);
 app.use("/api/sell-requests", sellRequestRouter);
