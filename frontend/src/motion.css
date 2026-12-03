@@ -32,8 +32,8 @@
 .cards-in > :nth-child(n+10) { --i: 9; }
 
 /* ---------- Buttons: a light sweep on hover and a small press ---------- */
-.np-button--primary, .hero-submit, .value-button, .final-cta-primary { position: relative; overflow: hidden; isolation: isolate; }
-.np-button--primary::after, .hero-submit::after, .value-button::after {
+.np-button--primary, .hero-submit, .final-cta-primary { position: relative; overflow: hidden; isolation: isolate; }
+.np-button--primary::after, .hero-submit::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -41,8 +41,8 @@
   background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
   transform: translateX(-120%);
 }
-.np-button--primary:hover::after, .hero-submit:hover::after, .value-button:hover::after { transform: translateX(120%); transition: transform 700ms ease; }
-.np-button:active, .hero-submit:active, .value-button:active, .quote-chip:active, .tu-shapes button:active { transform: scale(0.97); }
+.np-button--primary:hover::after, .hero-submit:hover::after { transform: translateX(120%); transition: transform 700ms ease; }
+.np-button:active, .hero-submit:active, .quote-chip:active, .tu-shapes button:active { transform: scale(0.97); }
 
 /* ---------- Navbar: gets a shadow once you scroll, links get an underline that grows ---------- */
 .navbar { transition: box-shadow 220ms ease, background 220ms ease; }
@@ -82,7 +82,7 @@
 @media (prefers-reduced-motion: reduce) {
   .page-fade, .stagger.is-in > *, .cards-in > *, .cart-badge, .tick, .step-in { animation: none !important; }
   .stagger:not(.is-in) > * { opacity: 1; }
-  .np-button--primary::after, .hero-submit::after, .value-button::after { display: none; }
+  .np-button--primary::after, .hero-submit::after { display: none; }
   .nav-links > a::after { transition: none; }
   .scroll-progress { display: none; }
 }

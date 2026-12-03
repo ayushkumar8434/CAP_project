@@ -18,3 +18,4 @@
 .site-footer-bottom p { margin: 0; }
 @media (max-width: 900px) { .site-footer-main { grid-template-columns: 1fr 1fr; } .site-footer-brand { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .site-footer { padding-top: 40px; } .site-footer-main { grid-template-columns: 1fr 1fr; gap: 28px 20px; } .site-footer-bottom { flex-direction: column; align-items: flex-start; } }
+.page-fade:has(.final-cta-section) + .site-footer { margin-top: 0; }

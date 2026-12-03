@@ -9,7 +9,7 @@ import './PopularPhones.css'
 
 function PopularPhones() {
   const { phones: all, loading, error } = useLivePhones('limit=30&sort=newest')
-  const phones = showcase(all, 8)
+  const phones = showcase(all, 4)
   const insights = usePhoneInsights(phones)
   const reveal = useReveal()
 

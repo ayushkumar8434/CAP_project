@@ -10,12 +10,10 @@ import Hero from './components/Hero'
 import BrandSection from './components/BrandSection'
 import PopularPhones from './components/PopularPhones'
 import SellPhone from './pages/sell/sellphone'
-import StatsStrip from './components/StatsStrip'
 import PriceTicker from './components/PriceTicker'
 import TrustStrip from './components/TrustStrip'
 import BudgetSection from './components/BudgetSection'
 import TodaysDrops from './components/TodaysDrops'
-import YourPhoneValue from './components/YourPhoneValue'
 import FinalCTA from './components/FinalCTA'
 import HowItWorks from './components/HowItWorks'
 import Footer from './components/Footer'
@@ -75,12 +73,10 @@ function HomePage() {
       <Hero />
       <PriceTicker />
       <TrustStrip />
-      <StatsStrip />
       <BrandSection />
       <PopularPhones />
       <BudgetSection />
       <TodaysDrops />
-      <YourPhoneValue />
       <HowItWorks />
       <FinalCTA />
     </>
