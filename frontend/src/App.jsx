@@ -6,6 +6,8 @@ import ScrollProgress from './components/ScrollProgress'
 import { WishlistProvider } from './context/Wishlist'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
+import ForgotPassword from './pages/ForgotPassword'
+import ResetPassword from './pages/ResetPassword'
 import Hero from './components/Hero'
 import BrandSection from './components/BrandSection'
 import PopularPhones from './components/PopularPhones'
@@ -26,6 +28,9 @@ import Orders from './pages/orders/Orders'
 import Saved from './pages/saved/Saved'
 import Receipt from './pages/orders/Receipt'
 import Offers from './pages/offers/Offers'
+import Compare from './pages/compare/Compare'
+import SellerDashboard from './pages/sell/SellerDashboard'
+import CompareBar from './components/CompareBar'
 import MyListings from './pages/sell/MyListings'
 import SellQuote from './pages/quote/SellQuote'
 import SellRequests from './pages/quote/SellRequests'
@@ -112,6 +117,8 @@ function AppContent() {
         <Route path="/orders/:id/receipt" element={<RequireAuth><Receipt /></RequireAuth>} />
         <Route path="/orders" element={<RequireAuth><Orders /></RequireAuth>} />
         <Route path="/offers" element={<RequireAuth><Offers /></RequireAuth>} />
+        <Route path="/compare" element={<RequireAuth><Compare /></RequireAuth>} />
+        <Route path="/seller" element={<RequireAuth><SellerDashboard /></RequireAuth>} />
         <Route path="/my-listings" element={<RequireAuth><MyListings /></RequireAuth>} />
         <Route path="/sell-quote" element={<SellQuote />} />
         <Route path="/sell-requests" element={<RequireAuth><SellRequests /></RequireAuth>} />
@@ -121,10 +128,13 @@ function AppContent() {
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/sell" element={<RequireAuth><SellPhone /></RequireAuth>} />
         <Route path="/login" element={<Login />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       </div>
       {pathname !== '/login' && <Footer />}
+      <CompareBar />
     </>
   )
 }

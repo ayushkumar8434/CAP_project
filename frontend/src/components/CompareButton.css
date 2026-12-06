@@ -1,0 +1,5 @@
+.cmp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #cbd9d0; background: #fff; color: #0b3d2e; font: inherit; cursor: pointer; transition: background 150ms, border-color 150ms, color 150ms; }
+.cmp-btn:hover { border-color: #16a34a; }
+.cmp-btn.is-on { border-color: #16a34a; background: #16a34a; color: #fff; }
+.cmp-btn--icon { position: absolute; top: 52px; right: 12px; z-index: 3; width: 34px; height: 34px; padding: 0; border-radius: 50%; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
+.cmp-btn--text { padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 700; }

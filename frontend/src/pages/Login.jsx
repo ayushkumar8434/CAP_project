@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useWishlist } from '../context/wishlistContext'
 import './Login.css'
 
@@ -169,6 +169,7 @@ function Login() {
               <div className="login-field">
                 <div className="login-password-label">
                   <label htmlFor="login-password">Password</label>
+                  {!isSignup && <Link to="/forgot-password" className="login-forgot">Forgot password?</Link>}
                 </div>
                 <div className="login-password-input">
                   <input

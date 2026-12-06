@@ -561,3 +561,6 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+.login-password-label { display: flex; justify-content: space-between; align-items: baseline; }
+.login-forgot { color: #16a34a; font-size: 13px; font-weight: 700; text-decoration: none; }
+.login-forgot:hover { text-decoration: underline; }

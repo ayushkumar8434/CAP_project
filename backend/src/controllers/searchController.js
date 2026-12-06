@@ -1,6 +1,7 @@
 import Phone from "../models/Phone.js";
 import mongoose from "mongoose";
 import { closeOffersForPhones } from "../services/offers.js";
+import { alertPriceDrop, recentDrop } from "../services/priceAlerts.js";
 
 /**
  * ⚠️ IMPORTANT: This controller uses Phone model from ../models/Phone.js
@@ -217,7 +218,7 @@ const queryPhones = async (req, res) => {
       .sort(sortOption)
       .skip(skip)
       .limit(cappedLimit)
-      .select("-__v")
+      .select("-__v -priceHistory")
       .populate("seller", "name");
 
     // Count total matching documents
@@ -273,7 +274,7 @@ export const getPhoneById = async (req, res) => {
 
     // Find phone by ID
     const phone = await Phone.findById(id)
-      .select("-__v")
+      .select("-__v -priceHistory")
       .populate("seller", "name");
 
     if (!phone) {
@@ -510,6 +511,9 @@ export const updatePhone = async (req, res) => {
     if (title) phone.title = title.trim();
     if (brand) phone.brand = brand.trim();
     if (model) phone.model = model.trim();
+    const oldPrice = phone.price;
+    // Listings from before price history existed start their history from the price they had.
+    if (!phone.priceHistory?.length) phone.priceHistory = [{ price: oldPrice, at: phone.createdAt }];
     if (price !== undefined) phone.price = price;
     if (condition) phone.condition = condition;
     if (storage) phone.storage = storage;
@@ -522,6 +526,7 @@ export const updatePhone = async (req, res) => {
     // Save updated phone
     await phone.save();
     if (offersStale) await closeOffersForPhones([phone._id]);
+    if (phone.price < oldPrice) alertPriceDrop(phone, oldPrice);
 
     // Populate seller information
     await phone.populate("seller", "name");
@@ -605,6 +610,31 @@ export const deletePhone = async (req, res) => {
 };
 
 /**
+ * GET /api/phones/:id/price-history (public)
+ * The prices this listing has had, plus the lowest and highest in the last 30 days.
+ */
+export const getPriceHistory = async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ success: false, message: "Invalid phone ID." });
+  const phone = await Phone.findById(req.params.id).select("price priceHistory createdAt");
+  if (!phone) return res.status(404).json({ success: false, message: "Phone not found." });
+  const points = phone.priceHistory?.length
+    ? phone.priceHistory.map((p) => ({ price: p.price, at: p.at }))
+    : [{ price: phone.price, at: phone.createdAt }];
+  const since = Date.now() - 30 * 24 * 3600 * 1000;
+  const recent = points.filter((p) => new Date(p.at).getTime() >= since).map((p) => p.price);
+  const window = recent.length ? recent : [phone.price];
+  return res.status(200).json({
+    success: true,
+    current: phone.price,
+    now: new Date(),
+    points,
+    lowest30: Math.min(...window),
+    highest30: Math.max(...window),
+    drop: recentDrop(points),
+  });
+};
+
+/**
  * GET /api/phones/availability?ids=a,b,c (public)
  * Current status and price of phones, so the cart can warn about sold or repriced phones.
  */
@@ -627,7 +657,7 @@ export const getAvailability = async (req, res) => {
  */
 export const getMyPhones = async (req, res) => {
   try {
-    const phones = await Phone.find({ seller: req.user.id }).sort({ createdAt: -1 });
+    const phones = await Phone.find({ seller: req.user.id }).select("-priceHistory").sort({ createdAt: -1 });
     return res.status(200).json({ success: true, count: phones.length, data: phones });
   } catch (error) {
     console.error("Get my phones error:", error);

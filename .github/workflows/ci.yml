@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+    env:
+      MONGO_URI: mongodb://localhost:27017/pocketphone_ci
+      TEST_MONGO_URI: mongodb://localhost:27017/pocketphone_ci
+      JWT_SECRET: ci-only-secret
+      PORT: 5001
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - name: Start the API
+        run: |
+          nohup node src/server.js > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:5001/ && break; sleep 1; done
+      - name: API tests
+        run: npm test
+      - name: Show the server log if something failed
+        if: failure()
+        run: tail -n 80 server.log

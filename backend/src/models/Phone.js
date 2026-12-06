@@ -67,9 +67,22 @@ const phoneSchema = new mongoose.Schema(
       ref: "User",
       required: true,
     },
+    // Every price this listing has had, oldest first. Drives the price chart and the price-drop alerts.
+    priceHistory: {
+      type: [{ price: Number, at: { type: Date, default: Date.now }, _id: false }],
+      default: [],
+    },
   },
   { timestamps: true }
 );
+// Keep the history up to date wherever the price changes (new listing, edit, seed scripts).
+phoneSchema.pre("save", function () {
+  if (this.isNew && !this.priceHistory?.length) {
+    this.priceHistory = [{ price: this.price }];
+  } else if (!this.isNew && this.isModified("price")) {
+    this.priceHistory = [...(this.priceHistory ?? []), { price: this.price }].slice(-50);
+  }
+});
 
 // Index for search performance
 phoneSchema.index({ title: "text", brand: "text", model: "text" });

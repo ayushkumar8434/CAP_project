@@ -12,7 +12,8 @@ import { orderRouter, adminRouter } from "./routes/orderRoutes.js";
 import wishlistRoutes from "./routes/wishlistRoutes.js";
 import offerRoutes from "./routes/offerRoutes.js";
 import reviewRoutes from "./routes/reviewRoutes.js";
-import uploadRoutes, { UPLOAD_DIR } from "./routes/uploadRoutes.js";
+import sellerRoutes from "./routes/sellerRoutes.js";
+import uploadRoutes, { UPLOAD_DIR, serveUpload } from "./routes/uploadRoutes.js";
 
 dotenv.config();
 
@@ -38,9 +39,11 @@ app.use("/api/orders", orderRouter);
 app.use("/api/wishlist", wishlistRoutes);
 app.use("/api/offers", offerRoutes);
 app.use("/api/reviews", reviewRoutes);
+app.use("/api/seller", sellerRoutes);
 app.use("/api/admin", adminRouter);
 app.use("/api/quotes", quoteRouter);
 app.use("/api/sell-requests", sellRequestRouter);
+app.get("/uploads/:name", serveUpload);
 app.use("/uploads", express.static(UPLOAD_DIR));
 
 // Test route

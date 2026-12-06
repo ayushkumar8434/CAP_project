@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import Phone from "../models/Phone.js";
 import Wishlist from "../models/Wishlist.js";
+import { recentDrop } from "../services/priceAlerts.js";
 
 const MAX_SAVED = 100;
 
@@ -11,7 +12,12 @@ export const getWishlist = async (req, res) => {
   const phones = await Phone.find({ _id: { $in: ids } }).populate("seller", "name");
   // keep the order they were saved in, and drop phones that no longer exist
   const byId = new Map(phones.map((p) => [String(p._id), p]));
-  const ordered = [...ids].reverse().map((id) => byId.get(String(id))).filter(Boolean);
+  const ordered = [...ids]
+    .reverse()
+    .map((id) => byId.get(String(id)))
+    .filter(Boolean)
+    // A recent price cut is shown on the saved phone ("dropped by ₹X").
+    .map((p) => ({ ...p.toObject(), priceHistory: undefined, recentDrop: recentDrop(p.priceHistory) }));
   res.json({ success: true, count: ordered.length, phones: ordered, ids: ordered.map((p) => p._id) });
 };
 

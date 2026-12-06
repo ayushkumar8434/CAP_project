@@ -1,0 +1,18 @@
+.cmpp-page { min-height: calc(100vh - 72px); padding: 40px 20px 100px; background: #f6f8f7; }
+.cmpp-inner { max-width: 1000px; margin: 0 auto; }
+.cmpp-inner h1 { margin: 0 0 22px; color: #0b3d2e; font-size: 34px; letter-spacing: -1px; }
+.cmpp-empty { padding: 60px 0; text-align: center; }
+.cmpp-empty p { margin: 0 0 20px; color: #6b7280; }
+.cmpp-error { padding: 10px 14px; border: 1px solid #fca5a5; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.cmpp-scroll { overflow-x: auto; border: 1px solid #e6ebe8; border-radius: 20px; background: #fff; }
+.cmpp-table { width: 100%; min-width: 560px; border-collapse: collapse; table-layout: fixed; }
+.cmpp-table th, .cmpp-table td { padding: 14px 16px; border-bottom: 1px solid #f0f2f1; text-align: left; vertical-align: top; font-size: 14px; }
+.cmpp-table tbody th { width: 130px; color: #6b7280; font-weight: 700; }
+.cmpp-table thead th { vertical-align: bottom; }
+.cmpp-head { display: flex; flex-direction: column; gap: 10px; color: #0b3d2e; text-decoration: none; }
+.cmpp-head img { width: 100%; max-width: 140px; height: 150px; padding: 8px; border-radius: 14px; background: #f3f6f4; object-fit: contain; }
+.cmpp-head strong { font-size: 15px; }
+.cmpp-remove { margin-top: 8px; padding: 0; border: 0; background: none; color: #6b7280; font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
+.cmpp-table td.is-best { background: #f0fdf4; color: #166534; font-weight: 700; }
+.cmpp-table td small { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: #16a34a; color: #fff; font-size: 10px; letter-spacing: 0.5px; text-transform: uppercase; vertical-align: middle; }
+.cmpp-rating { display: inline-flex; align-items: center; gap: 6px; }

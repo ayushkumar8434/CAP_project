@@ -127,3 +127,34 @@ If something fails:
 - **Orders live in the browser** (`localStorage`), not in the database.
 - **Changing `JWT_SECRET` logs everyone out.**
 - Never commit `.env` files. They are in `.gitignore`. Use `frontend/.env.example` and `backend/.env.example` as templates.
+
+
+## Email (password reset, offers, orders, price drops)
+
+PocketPhone sends emails for: password reset, new offer / counter / accepted / declined, order placed / shipped / delivered / cancelled, a sale, and a price drop on a saved phone.
+
+Without SMTP settings it only prints each email in the server log, so nothing breaks. To send real emails, add these to **Render -> Environment**:
+
+| Variable | Example |
+|---|---|
+| `SMTP_HOST` | `smtp.gmail.com` |
+| `SMTP_PORT` | `587` |
+| `SMTP_USER` | your Gmail address |
+| `SMTP_PASS` | a Gmail **App Password** (Google Account -> Security -> 2-Step Verification -> App passwords) |
+| `MAIL_FROM` | `PocketPhone <you@gmail.com>` |
+
+`CLIENT_URL` must be your exact Vercel URL, because links in emails (reset password, open offers) are built from it.
+
+## Photos
+
+Photos are stored in MongoDB (resized to 1200px WEBP, about 100 KB each), so they survive Render redeploys. Nothing to configure. Photos uploaded before this change were on the server disk and may be gone on Render.
+
+## Tests and CI
+
+```
+cd backend
+npm run dev          # in one terminal (needs MongoDB)
+npm test             # in another: runs every file in backend/tests
+```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs frontend lint + build and the backend tests against a MongoDB container on every push.

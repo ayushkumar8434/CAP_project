@@ -205,6 +205,7 @@ function Navbar() {
                   <Link role="menuitem" to="/offers" onClick={closeAll}>Offers{offerCount > 0 ? ` (${offerCount})` : ''}</Link>
                   <Link role="menuitem" to="/orders" onClick={closeAll}>Your orders</Link>
                   <Link role="menuitem" to="/my-listings" onClick={closeAll}>My listings</Link>
+                  <Link role="menuitem" to="/seller" onClick={closeAll}>Seller dashboard</Link>
                   <Link role="menuitem" to="/sell-requests" onClick={closeAll}>Pickup requests</Link>
                   <button role="menuitem" type="button" className="nav-logout-btn" onClick={handleLogout}>
                     Log out

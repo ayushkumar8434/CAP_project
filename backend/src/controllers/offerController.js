@@ -11,6 +11,7 @@ import {
   hoursFromNow,
   minOffer,
 } from "../services/offers.js";
+import { notifyUser, offerMails } from "../services/notify.js";
 
 const fail = (res, status, message) => res.status(status).json({ success: false, message });
 const isRupees = (n) => Number.isSafeInteger(n) && n > 0;
@@ -80,6 +81,7 @@ export const createOffer = async (req, res) => {
       expiresAt: hoursFromNow(OPEN_HOURS),
     });
     await populate(offer);
+    notifyUser(phone.seller, offerMails.newOffer(offer));
     return res.status(201).json({ success: true, offer: present(offer, req.user.id) });
   } catch (err) {
     if (err?.code === 11000) return fail(res, 409, "You already have a live offer on this phone.");
@@ -164,6 +166,10 @@ export const respondToOffer = async (req, res) => {
   }
   const updated = await populate(Offer.findOneAndUpdate(same, update, { returnDocument: "after" }));
   if (!updated) return fail(res, 409, "This offer just changed. Please refresh.");
+  const otherId = idOf(role === "buyer" ? updated.seller : updated.buyer);
+  if (action === "accept") notifyUser(otherId, offerMails.accepted(updated, role));
+  else if (action === "decline") notifyUser(otherId, offerMails.declined(updated));
+  else notifyUser(otherId, offerMails.counter(updated, role));
   res.json({ success: true, offer: present(updated, me) });
 };
 

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { firstImage, PLACEHOLDER_IMAGE } from '../utils/images'
 import { AssuredBadge } from './AssuredBadge'
 import HeartButton from './HeartButton'
+import CompareButton from './CompareButton'
 import { useTilt } from '../hooks/useTilt'
 
 const inr = (price) =>
@@ -19,7 +20,9 @@ function verdictChip(insight) {
 }
 
 function PhoneCard({ phone, insight }) {
-  const chip = verdictChip(insight)
+  // A price cut in the last 7 days beats the other chips.
+  const cut = phone.recentDrop ? phone.recentDrop.from - phone.recentDrop.to : 0
+  const chip = cut > 0 ? { text: `Dropped ${inr(cut)}`, tone: 'great' } : verdictChip(insight)
   const tilt = useTilt()
   return (
     <Link to={`/phones/${phone._id}`} className="phone-card" aria-label={`${phone.title}, ${inr(phone.price)}`} {...tilt}>
@@ -33,6 +36,7 @@ function PhoneCard({ phone, insight }) {
         />
         <span className="phone-card-assured"><AssuredBadge size="sm" /></span>
         <HeartButton phone={phone} className="phone-card-heart" />
+        <CompareButton phone={phone} />
         <span className={`phone-card-condition ${CONDITION_CLASS[phone.condition] || 'good'}`}>
           {phone.condition}
         </span>

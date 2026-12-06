@@ -5,6 +5,7 @@ import Order, { ORDER_STATUSES, PAYMENT_METHODS } from "../models/Order.js";
 import Phone from "../models/Phone.js";
 import Offer from "../models/Offer.js";
 import Review from "../models/Review.js";
+import { notifyUser, orderMails } from "../services/notify.js";
 import { agreedPrices, closeOffersForPhones } from "../services/offers.js";
 
 const clean = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -112,6 +113,8 @@ export const createOrder = async (req, res) => {
       { $set: { status: "purchased", active: false, order: order._id } }
     );
     await closeOffersForPhones(reserved.map((p) => p._id));
+    notifyUser(req.user.id, orderMails.placed(order));
+    for (const item of order.items) if (item.seller) notifyUser(item.seller, orderMails.sold(order, item));
     return res.status(201).json({ success: true, order });
   } catch (err) {
     await release();
@@ -160,6 +163,7 @@ export const cancelOrder = async (req, res) => {
   order.history.push({ status: "cancelled" });
   await order.save();
   await Phone.updateMany({ _id: { $in: order.items.map((i) => i.phone) }, status: "sold" }, { $set: { status: "available" } });
+  notifyUser(req.user.id, orderMails.cancelled(order));
   res.json({ success: true, order });
 };
 
@@ -200,6 +204,9 @@ export const adminSetOrderStatus = async (req, res) => {
     await Phone.updateMany({ _id: { $in: phoneIds }, status: "sold" }, { $set: { status: "available" } });
   } else if (wasCancelled) {
     await Phone.updateMany({ _id: { $in: phoneIds }, status: "available" }, { $set: { status: "sold" } });
+  }
+  if (status === "shipped" || status === "delivered" || status === "cancelled") {
+    notifyUser(order.user, status === "cancelled" ? orderMails.cancelled(order) : orderMails.status(order, status));
   }
   res.json({ success: true, order });
 };

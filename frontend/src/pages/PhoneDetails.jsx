@@ -9,6 +9,8 @@ import { AssuredBadge, AssuredInfo } from '../components/AssuredBadge'
 import TradeUp from '../components/TradeUp'
 import OfferBox from '../components/OfferBox'
 import SellerReviews from '../components/SellerReviews'
+import PriceHistory from '../components/PriceHistory'
+import CompareButton from '../components/CompareButton'
 import { imageUrl, PLACEHOLDER_IMAGE } from '../utils/images'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import './PhoneDetails.css'
@@ -197,6 +199,7 @@ function PhoneDetails() {
 
             <p className="phone-details-price">{formatPrice(phone.price)}</p>
             <PriceMeter phoneId={phone._id} price={phone.price} />
+            <PriceHistory phoneId={phone._id} price={phone.price} />
             {isOwner ? (
               <div className="phone-details-owner">
                 <p>This is your listing, so buying is disabled.</p>
@@ -225,6 +228,7 @@ function PhoneDetails() {
               </div>
             )}
 
+            <div className="phone-details-compare"><CompareButton phone={phone} variant="text" /></div>
             {!isOwner && phone.status === 'available' && <OfferBox phone={phone} />}
             <div className="phone-details-specs">
               <div className="spec-item">
