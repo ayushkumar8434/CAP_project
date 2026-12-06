@@ -605,6 +605,24 @@ export const deletePhone = async (req, res) => {
 };
 
 /**
+ * GET /api/phones/availability?ids=a,b,c (public)
+ * Current status and price of phones, so the cart can warn about sold or repriced phones.
+ */
+export const getAvailability = async (req, res) => {
+  const ids = String(req.query.ids || "").split(",").map((s) => s.trim()).filter(Boolean);
+  if (ids.length === 0 || ids.length > 20 || !ids.every((id) => mongoose.isValidObjectId(id))) {
+    return res.status(400).json({ success: false, message: "Send 1 to 20 valid phone ids." });
+  }
+  const found = await Phone.find({ _id: { $in: ids } }).select("status price");
+  const byId = new Map(found.map((p) => [String(p._id), p]));
+  const phones = ids.map((id) => {
+    const p = byId.get(id);
+    return p ? { _id: id, status: p.status, price: p.price } : { _id: id, status: "gone", price: null };
+  });
+  return res.status(200).json({ success: true, phones });
+};
+
+/**
  * GET /api/phones/mine - listings created by the logged-in user (any status)
  */
 export const getMyPhones = async (req, res) => {

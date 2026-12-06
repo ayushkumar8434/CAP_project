@@ -11,10 +11,11 @@ export function ToastProvider({ children }) {
   const dismiss = useCallback((id) => setToasts((list) => list.filter((t) => t.id !== id)), [])
 
   const toast = useCallback(
-    (message, { type = 'success', action } = {}) => {
+    (message, { type = 'success', action, actions } = {}) => {
       const id = nextId.current++
-      setToasts((list) => [...list.slice(-2), { id, message, type, action }])
-      setTimeout(() => dismiss(id), action ? 6000 : 3500)
+      const buttons = actions ?? (action ? [action] : [])
+      setToasts((list) => [...list.slice(-2), { id, message, type, buttons }])
+      setTimeout(() => dismiss(id), buttons.length ? 7000 : 3500)
     },
     [dismiss],
   )
@@ -42,11 +43,11 @@ export function ToastProvider({ children }) {
           <div key={t.id} className={`toast toast--${t.type}`} role="status">
             <span className="toast-icon" aria-hidden="true">{t.type === 'error' ? '!' : '✓'}</span>
             <span className="toast-text">{t.message}</span>
-            {t.action && (
-              <button type="button" className="toast-action" onClick={() => { t.action.onClick(); dismiss(t.id) }}>
-                {t.action.label}
+            {t.buttons.map((b) => (
+              <button key={b.label} type="button" className="toast-action" onClick={() => { b.onClick(); dismiss(t.id) }}>
+                {b.label}
               </button>
-            )}
+            ))}
             <button type="button" className="toast-close" aria-label="Dismiss" onClick={() => dismiss(t.id)}>×</button>
           </div>
         ))}

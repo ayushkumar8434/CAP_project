@@ -7,6 +7,7 @@ import {
   updatePhone,
   deletePhone,
   getMyPhones,
+  getAvailability,
 } from "../controllers/searchController.js";
 import { getPhoneInsights, getBatchInsights, getSimilarPhones } from "../controllers/insightController.js";
 import { authMiddleware } from "../middleware/authMiddleware.js";
@@ -23,6 +24,7 @@ router.get("/search", searchPhones);
 // Logged-in seller's own listings (must be before /:id)
 router.get("/mine", authMiddleware, getMyPhones);
 
+router.get("/availability", (req, res, next) => getAvailability(req, res).catch(next));
 // Get all phones with filtering, sorting and pagination
 router.get("/", getAllPhones);
 

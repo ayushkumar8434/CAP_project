@@ -36,10 +36,11 @@ const orderSchema = new mongoose.Schema(
       method: { type: String, enum: PAYMENT_METHODS, required: true },
       detail: String, // e.g. the UPI id or bank name the buyer chose
       // paid: money received. pending: chosen but not processed yet. pay_on_delivery: cash on delivery.
-      status: { type: String, enum: ["paid", "pending", "pay_on_delivery"], required: true },
+      status: { type: String, enum: ["paid", "pending", "pay_on_delivery", "refunded"], required: true },
       intentId: String,
     },
     status: { type: String, enum: ORDER_STATUSES, default: "placed" },
+    cancelReason: String,
     history: [{ status: String, at: { type: Date, default: Date.now }, _id: false }],
   },
   { timestamps: true }

@@ -46,3 +46,7 @@
 .ord-rate-btn { padding: 6px 14px; border: 1px solid #f59e0b; border-radius: 999px; background: #fffbeb; color: #92400e; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .ord-rate-cancel { margin-left: 10px; border: 0; background: none; color: #6b7280; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
 .ord-rate-error { margin: 0; color: #b91c1c; font-size: 13px; }
+.ord-cancelled p { margin: 0; }
+.ord-back { margin-top: 4px !important; font-size: 13px; font-style: normal; }
+.ord-back a { color: #0b3d2e; font-weight: 700; }
+.ord-pay--refunded { background: #ede9fe; color: #5b21b6; }

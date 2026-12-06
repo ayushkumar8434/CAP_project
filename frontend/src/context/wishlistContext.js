@@ -4,6 +4,7 @@ export const WishlistContext = createContext({
   ids: [],
   isSaved: () => false,
   toggle: () => {},
+  save: () => Promise.resolve(false),
   refreshSession: () => {},
 })
 

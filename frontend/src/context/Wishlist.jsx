@@ -73,6 +73,23 @@ export function WishlistProvider({ children }) {
     [ids, navigate, toast],
   )
 
-  const value = useMemo(() => ({ ids, isSaved, toggle, refreshSession }), [ids, isSaved, toggle, refreshSession])
+  // Adds a phone without any toast (the caller says what happened). Safe to repeat. Returns true when it is saved.
+  const save = useCallback(
+    async (phone) => {
+      if (!loggedIn()) return false
+      if (ids.includes(phone._id)) return true
+      setIds((list) => [...list, phone._id])
+      try {
+        const res = await fetch(`${API_BASE_URL}/wishlist/${phone._id}`, { method: 'PUT', headers: headers() })
+        if (!res.ok) throw new Error('failed')
+        return true
+      } catch {
+        setIds((list) => list.filter((x) => x !== phone._id))
+        return false
+      }
+    },
+    [ids],
+  )
+  const value = useMemo(() => ({ ids, isSaved, toggle, save, refreshSession }), [ids, isSaved, toggle, save, refreshSession])
   return <WishlistContext.Provider value={value}>{children}</WishlistContext.Provider>
 }

@@ -5,6 +5,7 @@ import { usePageTitle } from '../../hooks/usePageTitle'
 import { API_BASE_URL } from '../../config'
 import { imageUrl, PLACEHOLDER_IMAGE } from '../../utils/images'
 import { Stars, StarInput } from '../../components/Stars'
+import CancelOrderDialog from '../../components/CancelOrderDialog'
 import { ORDER_FLOW, PAYMENT_LABELS, PAYMENT_STATUS } from './orderLabels'
 import './Orders.css'
 
@@ -12,7 +13,22 @@ const inr = (n) =>
   new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n)
 
 function Timeline({ order }) {
-  if (order.status === 'cancelled') return <p className="ord-cancelled">This order was cancelled.</p>
+  if (order.status === 'cancelled') {
+    return (
+      <div className="ord-cancelled">
+        <p>
+          This order was cancelled{order.cancelReason ? `. Reason: ${order.cancelReason}` : ''}.
+          {order.payment.status === 'refunded' && ' Your card was refunded.'}
+        </p>
+        <p className="ord-back">
+          The phone is back on sale:{' '}
+          {order.items.map((i, n) => (
+            <span key={i.phone}>{n > 0 && ', '}<Link to={`/phones/${i.phone}`}>{i.title}</Link></span>
+          ))}
+        </p>
+      </div>
+    )
+  }
   const reached = ORDER_FLOW.findIndex(([s]) => s === order.status)
   return (
     <ol className="ord-timeline">
@@ -98,7 +114,8 @@ function RateSeller({ order, item, onDone }) {
 }
 function Orders() {
   const navigate = useNavigate()
-  const { toast, confirm } = useToast()
+  const { toast } = useToast()
+  const [cancelling, setCancelling] = useState(null)
   usePageTitle('Your orders')
   const [orders, setOrders] = useState([])
   const [loading, setLoading] = useState(true)
@@ -127,15 +144,6 @@ function Orders() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- data fetch on mount
     load()
   }, [load])
-
-  async function cancel(id) {
-    const yes = await confirm({ title: 'Cancel this order?', message: 'The phone goes back on sale.', confirmText: 'Cancel order', danger: true })
-    if (!yes) return
-    setError('')
-    const res = await fetch(`${API_BASE_URL}/orders/${id}/cancel`, { method: 'PATCH', headers: headers() })
-    if (res.ok) { load(); toast('Order cancelled') }
-    else setError((await res.json()).message || 'Could not cancel the order.')
-  }
 
   return (
     <main className="ord-page">
@@ -193,13 +201,24 @@ function Orders() {
                 <strong>Total {inr(o.total)}</strong>
                 <Link to={`/orders/${o._id}/receipt`} className="ord-receipt">Receipt</Link>
                 {o.status === 'placed' && (
-                  <button type="button" className="ord-cancel" onClick={() => cancel(o._id)}>Cancel order</button>
+                  <button type="button" className="ord-cancel" onClick={() => setCancelling(o)}>Cancel order</button>
                 )}
               </div>
             </footer>
           </article>
         ))}
       </div>
+      {cancelling && (
+        <CancelOrderDialog
+          order={cancelling}
+          onClose={() => setCancelling(null)}
+          onCancelled={() => {
+            setCancelling(null)
+            toast('Order cancelled')
+            load()
+          }}
+        />
+      )}
     </main>
   )
 }

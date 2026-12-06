@@ -72,3 +72,6 @@
   .oc-check, .oc-tick, .oc-hero h1, .oc-hero p, .oc-card { animation: none !important; }
   .oc-confetti { display: none; }
 }
+.oc-note--ok { background: #f0fdf4; color: #166534; text-align: center; }
+.oc-cancel-line { margin: 22px 0 0; color: #6b7280; font-size: 14px; text-align: center; }
+.oc-cancel-line button { padding: 0; border: 0; background: none; color: #dc2626; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }

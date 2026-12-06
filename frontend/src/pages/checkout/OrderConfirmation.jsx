@@ -1,4 +1,7 @@
+import { useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
+import CancelOrderDialog from '../../components/CancelOrderDialog'
+import { useToast } from '../../context/toastContext'
 import { imageUrl, PLACEHOLDER_IMAGE } from '../../utils/images'
 import { PAYMENT_LABELS, PAYMENT_STATUS } from '../orders/orderLabels'
 import './OrderConfirmation.css'
@@ -9,10 +12,15 @@ const inr = (n) =>
 
 function OrderConfirmation() {
   usePageTitle('Order placed')
-  const order = useLocation().state?.order
+  const placed = useLocation().state?.order
+  const { toast } = useToast()
+  const [updated, setUpdated] = useState(null)
+  const [cancelling, setCancelling] = useState(false)
+  const order = updated ?? placed
   if (!order) return <Navigate to="/orders" replace />
 
   const pay = order.payment
+  const cancelled = order.status === 'cancelled'
   return (
     <main className="oc-page">
       <div className="oc-inner">
@@ -25,7 +33,7 @@ function OrderConfirmation() {
               <path className="oc-tick" d="M14 27l8 8 16-17" />
             </svg>
           </div>
-          <h1>Order placed</h1>
+          <h1>{cancelled ? 'Order cancelled' : 'Order placed'}</h1>
           <p>
             Thank you, {order.customer.fullName}. We have sent the details to {order.customer.email}.
           </p>
@@ -64,12 +72,33 @@ function OrderConfirmation() {
           </section>
         </div>
 
+        {cancelled ? (
+          <p className="oc-note oc-note--ok">
+            Your order was cancelled and the phone is back on sale.{pay.status === 'refunded' && ' Your card was refunded.'}
+          </p>
+        ) : (
+          <p className="oc-cancel-line">
+            Changed your mind? You can cancel for free until the order ships.{' '}
+            <button type="button" onClick={() => setCancelling(true)}>Cancel this order</button>
+          </p>
+        )}
         <div className="oc-actions">
-          <Link to="/orders" className="np-button np-button--primary">Track my order</Link>
+          <Link to="/orders" className="np-button np-button--primary">{cancelled ? 'My orders' : 'Track my order'}</Link>
           <Link to={`/orders/${order._id}/receipt`} className="np-button np-button--secondary">View receipt</Link>
           <Link to="/phones" className="np-button np-button--secondary">Continue shopping</Link>
         </div>
       </div>
+      {cancelling && (
+        <CancelOrderDialog
+          order={order}
+          onClose={() => setCancelling(false)}
+          onCancelled={(o) => {
+            setCancelling(false)
+            setUpdated({ ...order, ...o })
+            toast('Order cancelled')
+          }}
+        />
+      )}
     </main>
   )
 }

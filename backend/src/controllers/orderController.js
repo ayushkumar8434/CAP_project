@@ -134,7 +134,9 @@ export const myOrders = async (req, res) => {
   res.json({ success: true, count: orders.length, orders });
 };
 
-/** PATCH /api/orders/:id/cancel (owner). Only before it ships. */
+export const CANCEL_REASONS = ["Changed my mind", "Found a better price", "Ordered by mistake", "Wrong delivery address", "Other"];
+
+/** PATCH /api/orders/:id/cancel  { reason? } (owner). Only before it ships. */
 export const cancelOrder = async (req, res) => {
   if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ success: false, message: "Invalid order ID." });
   const order = await Order.findOne({ _id: req.params.id, user: req.user.id });
@@ -142,7 +144,19 @@ export const cancelOrder = async (req, res) => {
   if (order.status !== "placed") {
     return res.status(400).json({ success: false, message: "This order can no longer be cancelled." });
   }
+  // A card payment is refunded in full before the order is cancelled. If the refund fails the order stays as it is.
+  if (order.payment.method === "card" && order.payment.status === "paid" && order.payment.intentId) {
+    try {
+      await new Stripe(process.env.STRIPE_SECRET_KEY || "sk_test_dummy_key").refunds.create({ payment_intent: order.payment.intentId });
+      order.payment.status = "refunded";
+    } catch (err) {
+      console.error("Refund error:", err.message);
+      return res.status(502).json({ success: false, message: "We could not refund your card right now, so the order was not cancelled. Please try again in a few minutes." });
+    }
+  }
   order.status = "cancelled";
+  const reason = typeof req.body?.reason === "string" ? req.body.reason : "";
+  if (CANCEL_REASONS.includes(reason)) order.cancelReason = reason;
   order.history.push({ status: "cancelled" });
   await order.save();
   await Phone.updateMany({ _id: { $in: order.items.map((i) => i.phone) }, status: "sold" }, { $set: { status: "available" } });
