@@ -49,7 +49,7 @@
   line-height: 1.02;
 }
 
-.hero-title span { display: block; color: #16a34a; }
+.hero-title span { display: block; color: #15803d; }
 
 .hero-description {
   max-width: 520px;
@@ -103,7 +103,7 @@
 
 .hero-form select:focus,
 .hero-form input:focus { outline: none; border-color: #16a34a; box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.12); }
-.hero-form select:disabled { background: #f6f8f7; color: #9ca3af; }
+.hero-form select:disabled { background: #f6f8f7; color: #6b7280; }
 
 .hero-submit {
   min-height: 52px;
@@ -120,7 +120,7 @@
 }
 
 .hero-submit:hover { transform: translateY(-1px); box-shadow: 0 14px 26px rgba(22, 163, 74, 0.38); }
-.hero-note { margin: 0; color: #6b7280; font-size: 13px; text-align: center; }
+.hero-note { margin: 0; color: #4b5563; font-size: 13px; text-align: center; }
 
 .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -165,7 +165,7 @@
 .hero-phone img { width: 100%; aspect-ratio: 1 / 1; padding: 14px; border-radius: 22px 22px 0 0; background: #f3f6f4; object-fit: contain; }
 .hero-phone-info { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 14px; }
 .hero-phone-info strong { overflow: hidden; color: #111827; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
-.hero-phone-info em { color: #16a34a; font-size: 17px; font-style: normal; font-weight: 800; }
+.hero-phone-info em { color: #15803d; font-size: 17px; font-style: normal; font-weight: 800; }
 
 /* The middle card sits a little higher, so the row looks balanced rather than flat */
 .hero-phone--2 { transform: translateY(-16px); }

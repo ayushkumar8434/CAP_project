@@ -25,11 +25,11 @@
 .assured-info-icon { display: inline-flex; width: 42px; height: 42px; align-items: center; justify-content: center; border-radius: 12px; background: #0b1f18; color: #4ade80; }
 .assured-info h2 { margin: 0; color: #0b3d2e; font-size: 18px; }
 .assured-info h2 b { font-weight: 800; }
-.assured-info h2 em { color: #16a34a; font-style: normal; font-weight: 800; }
+.assured-info h2 em { color: #15803d; font-style: normal; font-weight: 800; }
 .assured-info-head p { margin: 2px 0 0; color: #4b6b5c; font-size: 13px; }
 .assured-info ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
 .assured-info li { display: flex; flex-direction: column; gap: 3px; padding: 11px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.75); }
 .assured-info li strong { color: #0b3d2e; font-size: 13.5px; }
 .assured-info li span { color: #4b5563; font-size: 12.5px; line-height: 1.5; }
-.assured-info-note { margin: 12px 0 0; padding: 9px 12px; border-radius: 10px; background: #fff; color: #6b7280; font-size: 12px; line-height: 1.55; }
+.assured-info-note { margin: 12px 0 0; padding: 9px 12px; border-radius: 10px; background: #fff; color: #4b5563; font-size: 12px; line-height: 1.55; }
 @media (max-width: 560px) { .assured-info ul { grid-template-columns: 1fr; } }

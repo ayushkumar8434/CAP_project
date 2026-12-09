@@ -1,0 +1,17 @@
+.ao-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 16px; }
+.ao-tiles > div { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid #e6ebe8; border-radius: 14px; background: #fff; }
+.ao-tiles small { color: #4b5563; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+.ao-tiles strong { color: #0b3d2e; font-size: 22px; letter-spacing: -0.5px; }
+.ao-tiles span { color: #4b5563; font-size: 12px; }
+.ao-card { margin-bottom: 16px; padding: 18px 20px; border: 1px solid #e6ebe8; border-radius: 16px; background: #fff; }
+.ao-card h2 { margin: 0 0 12px; color: #0b3d2e; font-size: 16px; }
+.ao-chart { display: block; width: 100%; height: auto; }
+.ao-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ao-none { margin: 0; color: #4b5563; font-size: 14px; }
+.ao-hbars { margin: 0; padding: 0; list-style: none; }
+.ao-hbars li { display: grid; grid-template-columns: 110px 1fr 64px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+.ao-hbars span { overflow: hidden; color: #1f2937; text-overflow: ellipsis; white-space: nowrap; }
+.ao-hbars i { height: 8px; border-radius: 4px; background: #eef1ef; overflow: hidden; }
+.ao-hbars b { display: block; height: 100%; border-radius: 4px; }
+.ao-hbars em { color: #4b5563; font-style: normal; text-align: right; }
+@media (max-width: 860px) { .ao-tiles { grid-template-columns: repeat(2, 1fr); } .ao-two { grid-template-columns: 1fr; } }

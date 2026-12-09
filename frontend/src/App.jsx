@@ -1,17 +1,16 @@
 import './App.css'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import Navbar from './components/Navbar'
 import ScrollProgress from './components/ScrollProgress'
 import { WishlistProvider } from './context/Wishlist'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
-import ForgotPassword from './pages/ForgotPassword'
-import ResetPassword from './pages/ResetPassword'
+import EmailBanner from './components/EmailBanner'
+import OfflineBanner from './components/OfflineBanner'
 import Hero from './components/Hero'
 import BrandSection from './components/BrandSection'
 import PopularPhones from './components/PopularPhones'
-import SellPhone from './pages/sell/sellphone'
 import PriceTicker from './components/PriceTicker'
 import TrustStrip from './components/TrustStrip'
 import BudgetSection from './components/BudgetSection'
@@ -19,27 +18,44 @@ import TodaysDrops from './components/TodaysDrops'
 import FinalCTA from './components/FinalCTA'
 import HowItWorks from './components/HowItWorks'
 import Footer from './components/Footer'
-import PhoneListing from './pages/PhoneListing'
-import PhoneDetails from './pages/PhoneDetails'
-import Cart from './pages/cart/cart'
-import Checkout from './pages/checkout/Checkout'
-import OrderConfirmation from './pages/checkout/OrderConfirmation'
-import Orders from './pages/orders/Orders'
-import Saved from './pages/saved/Saved'
-import Receipt from './pages/orders/Receipt'
-import Offers from './pages/offers/Offers'
-import Compare from './pages/compare/Compare'
-import SellerDashboard from './pages/sell/SellerDashboard'
 import CompareBar from './components/CompareBar'
-import MyListings from './pages/sell/MyListings'
-import SellQuote from './pages/quote/SellQuote'
-import SellRequests from './pages/quote/SellRequests'
-import Admin from './pages/admin/Admin'
-import Faq from './pages/info/Faq'
-import Terms from './pages/info/Terms'
-import Privacy from './pages/info/Privacy'
 import RequireAuth from './components/RequireAuth'
-import StripeWrapper from './components/StripeWrapper'
+
+// Pages load when they are first opened, so the first visit downloads less.
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'))
+const ResetPassword = lazy(() => import('./pages/ResetPassword'))
+const VerifyEmail = lazy(() => import('./pages/VerifyEmail'))
+const Track = lazy(() => import('./pages/orders/Track'))
+const SavedSearches = lazy(() => import('./pages/saved/SavedSearches'))
+const SellPhone = lazy(() => import('./pages/sell/sellphone'))
+const PhoneListing = lazy(() => import('./pages/PhoneListing'))
+const PhoneDetails = lazy(() => import('./pages/PhoneDetails'))
+const Cart = lazy(() => import('./pages/cart/cart'))
+const Checkout = lazy(() => import('./pages/checkout/Checkout'))
+const OrderConfirmation = lazy(() => import('./pages/checkout/OrderConfirmation'))
+const Orders = lazy(() => import('./pages/orders/Orders'))
+const Saved = lazy(() => import('./pages/saved/Saved'))
+const Receipt = lazy(() => import('./pages/orders/Receipt'))
+const Offers = lazy(() => import('./pages/offers/Offers'))
+const Compare = lazy(() => import('./pages/compare/Compare'))
+const SellerDashboard = lazy(() => import('./pages/sell/SellerDashboard'))
+const MyListings = lazy(() => import('./pages/sell/MyListings'))
+const SellQuote = lazy(() => import('./pages/quote/SellQuote'))
+const SellRequests = lazy(() => import('./pages/quote/SellRequests'))
+const Admin = lazy(() => import('./pages/admin/Admin'))
+const Faq = lazy(() => import('./pages/info/Faq'))
+const Terms = lazy(() => import('./pages/info/Terms'))
+const Privacy = lazy(() => import('./pages/info/Privacy'))
+const StripeWrapper = lazy(() => import('./components/StripeWrapper'))
+
+function RouteFallback() {
+  return (
+    <div className="route-fallback" role="status" aria-live="polite">
+      <span className="route-fallback-dot" aria-hidden="true" />
+      Loading...
+    </div>
+  )
+}
 
 function ScrollToHash() {
   const { pathname, hash } = useLocation()
@@ -94,9 +110,12 @@ function AppContent() {
   return (
     <>
       <ScrollProgress />
+      <OfflineBanner />
       <Navbar />
+      {pathname !== '/login' && <EmailBanner />}
       <ScrollToHash />
       <div key={pathname} className="page-fade">
+      <Suspense fallback={<RouteFallback />}>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/phones" element={<RequireAuth><PhoneListing /></RequireAuth>} />
@@ -130,8 +149,12 @@ function AppContent() {
         <Route path="/login" element={<Login />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/verify-email" element={<VerifyEmail />} />
+        <Route path="/track/:token" element={<Track />} />
+        <Route path="/saved-searches" element={<RequireAuth><SavedSearches /></RequireAuth>} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
       </div>
       {pathname !== '/login' && <Footer />}
       <CompareBar />

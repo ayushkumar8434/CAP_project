@@ -5,12 +5,12 @@ import './BrandSection.css'
 const BRANDS = [
   { name: 'Apple', mark: 'A', color: '#111827' },
   { name: 'Samsung', mark: 'S', color: '#1d4ed8' },
-  { name: 'OnePlus', mark: '1+', color: '#dc2626' },
-  { name: 'Google', mark: 'G', color: '#16a34a' },
-  { name: 'Xiaomi', mark: 'Mi', color: '#ea580c' },
+  { name: 'OnePlus', mark: '1+', color: '#b91c1c' },
+  { name: 'Google', mark: 'G', color: '#15803d' },
+  { name: 'Xiaomi', mark: 'Mi', color: '#9a3412' },
   { name: 'Vivo', mark: 'V', color: '#2563eb' },
   { name: 'Oppo', mark: 'O', color: '#15803d' },
-  { name: 'Realme', mark: 'R', color: '#ca8a04' },
+  { name: 'Realme', mark: 'R', color: '#a16207' },
   { name: 'Nothing', mark: 'N', color: '#374151' },
   { name: 'Motorola', mark: 'M', color: '#0369a1' },
 ]

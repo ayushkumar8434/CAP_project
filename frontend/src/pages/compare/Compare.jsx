@@ -102,7 +102,7 @@ function Compare() {
   return (
     <main className="cmpp-page">
       <div className="cmpp-inner">
-        <Link to="/phones" className="back-link">← Back to Browse</Link>
+        <Link to="/phones" className="cmpp-back">← Back to Browse</Link>
         <h1>Compare phones</h1>
         {error && <p className="cmpp-error" role="alert">{error}</p>}
         {!rows && !error && <p>Loading...</p>}

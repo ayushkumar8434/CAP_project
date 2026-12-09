@@ -158,3 +158,18 @@ npm test             # in another: runs every file in backend/tests
 ```
 
 GitHub Actions (`.github/workflows/ci.yml`) runs frontend lint + build and the backend tests against a MongoDB container on every push.
+
+
+## Email confirmation
+
+When `SMTP_HOST` is set, new accounts must confirm their email before they can list a phone, make an offer or place an order. They get a link by email, and a yellow banner with a "Resend link" button until they confirm. Accounts made before this existed count as confirmed.
+
+Without `SMTP_HOST` nobody could confirm, so the check is switched off. To force it on anyway (for example while testing), set `REQUIRE_VERIFIED_EMAIL=true`.
+
+## Keeping the API awake
+
+`.github/workflows/keepalive.yml` pings `https://pocket-phone.onrender.com/` every 10 minutes so Render's free plan does not put the API to sleep. If you use a different Render address, change the URL in that file. GitHub can delay scheduled runs and pauses them after 60 days without activity in the repository.
+
+## Installable app
+
+The site has a manifest and a small service worker (`frontend/public/sw.js`). On a phone, "Add to Home screen" installs it. Pages are always loaded from the network first, so a new deploy shows up straight away. Only the built files in `/assets/` are kept for offline use.

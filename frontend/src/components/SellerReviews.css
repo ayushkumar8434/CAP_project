@@ -1,11 +1,11 @@
 .srv { margin-top: 12px; }
-.srv-none { margin: 8px 0 0; color: #6b7280; font-size: 13px; }
+.srv-none { margin: 8px 0 0; color: #4b5563; font-size: 13px; }
 .srv-top { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; }
 .srv-score { display: flex; flex-direction: column; gap: 4px; }
 .srv-score strong { color: #0b3d2e; font-size: 36px; line-height: 1; letter-spacing: -1px; }
-.srv-score small { color: #6b7280; font-size: 12px; }
+.srv-score small { color: #4b5563; font-size: 12px; }
 .srv-bars { margin: 0; padding: 0; list-style: none; }
-.srv-bars li { display: grid; grid-template-columns: 26px 1fr 22px; align-items: center; gap: 8px; color: #6b7280; font-size: 12px; }
+.srv-bars li { display: grid; grid-template-columns: 26px 1fr 22px; align-items: center; gap: 8px; color: #4b5563; font-size: 12px; }
 .srv-bars i { height: 6px; border-radius: 3px; background: #e5e7eb; overflow: hidden; }
 .srv-bars b { display: block; height: 100%; border-radius: 3px; background: #f59e0b; }
 .srv-bars em { font-style: normal; text-align: right; }
@@ -13,7 +13,16 @@
 .srv-list li { padding: 12px 0; border-top: 1px solid #eef1ef; }
 .srv-who { display: flex; align-items: center; gap: 8px; font-size: 13px; }
 .srv-who > span { color: #111827; font-weight: 700; }
-.srv-who small { margin-left: auto; color: #9ca3af; }
+.srv-who small { margin-left: auto; color: #6b7280; }
 .srv-list p { margin: 6px 0 4px; color: #374151; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
-.srv-verified { color: #16a34a; font-size: 11px; font-weight: 600; }
+.srv-verified { color: #15803d; font-size: 11px; font-weight: 600; }
 .srv-more { padding: 6px 0; border: 0; background: none; color: #0b3d2e; font: inherit; font-size: 13px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.srv-reply { margin: 8px 0 0; padding: 10px 12px; border-left: 3px solid #16a34a; border-radius: 0 10px 10px 0; background: #f0fdf4; }
+.srv-reply strong { color: #166534; font-size: 12px; }
+.srv-reply p { margin: 4px 0 0; color: #374151; font-size: 14px; }
+.srv-link { margin-top: 6px; padding: 4px 0; border: 0; background: none; color: #0b3d2e; font: inherit; font-size: 13px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.srv-link--quiet { margin-left: 12px; color: #4b5563; font-weight: 600; }
+.srv-form { margin-top: 8px; }
+.srv-form textarea, .srv-form select { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 9px 12px; border: 1px solid #cbd9d0; border-radius: 10px; background: #fff; font: inherit; font-size: 14px; }
+.srv-form label { color: #374151; font-size: 13px; font-weight: 700; }
+.srv-form > div { display: flex; align-items: center; gap: 12px; margin-top: 8px; }

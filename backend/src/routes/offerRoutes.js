@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { authMiddleware } from "../middleware/authMiddleware.js";
 import { rateLimit } from "../middleware/rateLimit.js";
+import { requireVerifiedEmail } from "../middleware/requireVerified.js";
 import {
   createOffer,
   listOffers,
@@ -14,7 +15,7 @@ const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).cat
 
 const router = Router();
 router.use(authMiddleware);
-router.post("/", rateLimit({ max: 30 }), wrap(createOffer));
+router.post("/", requireVerifiedEmail, rateLimit({ max: 30 }), wrap(createOffer));
 router.get("/", wrap(listOffers));
 router.get("/summary", wrap(offerSummary));
 router.get("/phone/:phoneId", wrap(offerForPhone));

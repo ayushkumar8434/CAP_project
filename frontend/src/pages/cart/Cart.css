@@ -63,7 +63,7 @@
 
 .cart-empty p {
   margin: 0 0 24px;
-  color: #6b7280;
+  color: #4b5563;
 }
 
 .cart-items {
@@ -115,7 +115,7 @@
 }
 
 .cart-item-brand {
-  color: #6b7280;
+  color: #4b5563;
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -133,7 +133,7 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 8px;
-  color: #6b7280;
+  color: #4b5563;
   font-size: 14px;
 }
 
@@ -206,7 +206,7 @@
 .continue-shopping-link {
   display: block;
   margin-top: 16px;
-  color: #16a34a;
+  color: #15803d;
   font-size: 14px;
   font-weight: 600;
   text-align: center;
@@ -259,7 +259,7 @@
 .cart-item-image { height: 110px; border-radius: 14px; background: radial-gradient(circle at 50% 38%, #fff, #eef3f0); }
 .cart-item-image img { width: 100%; height: 100%; padding: 8px; object-fit: contain; }
 @media (max-width: 900px) { .cart-layout { grid-template-columns: 1fr; } .cart-layout .cart-summary { position: static; } }
-.cart-item-was { margin-left: 8px; color: #9ca3af; font-size: 0.7em; font-weight: 500; }
+.cart-item-was { margin-left: 8px; color: #6b7280; font-size: 0.7em; font-weight: 500; }
 .cart-item-offer { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #dcfce7; color: #166534; font-size: 0.6em; font-weight: 700; vertical-align: middle; }
 .cart-item.is-gone { opacity: 0.6; }
 .cart-item.is-gone .cart-item-image img { filter: grayscale(1); }

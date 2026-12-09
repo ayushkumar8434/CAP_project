@@ -3,7 +3,7 @@
 .oc-hero { margin-bottom: 28px; text-align: center; }
 .oc-check { display: inline-flex; width: 72px; height: 72px; align-items: center; justify-content: center; border-radius: 50%; background: linear-gradient(135deg, #16a34a, #0f7a37); color: #fff; font-size: 36px; box-shadow: 0 14px 30px rgba(22, 163, 74, 0.35); }
 .oc-hero h1 { margin: 16px 0 6px; color: #0b3d2e; font-size: 34px; font-weight: 800; letter-spacing: -1px; }
-.oc-hero p { margin: 0; color: #6b7280; }
+.oc-hero p { margin: 0; color: #4b5563; }
 .oc-ref { margin-top: 10px !important; }
 .oc-ref strong { padding: 4px 12px; border-radius: 999px; background: #e9f8ef; color: #166534; letter-spacing: 0.5px; }
 .oc-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: start; }
@@ -13,12 +13,12 @@
 .oc-items li { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #f0f2f1; }
 .oc-items img { width: 64px; height: 72px; padding: 6px; border-radius: 12px; background: #f3f6f4; object-fit: contain; }
 .oc-items strong { display: block; color: #111827; font-size: 15px; }
-.oc-items small { color: #6b7280; font-size: 12px; }
+.oc-items small { color: #4b5563; font-size: 12px; }
 .oc-items span { color: #0b3d2e; font-weight: 700; }
 .oc-total { display: flex; justify-content: space-between; margin-top: 14px; font-size: 18px; color: #0b3d2e; }
 .oc-dl { margin: 0; }
 .oc-dl div + div { margin-top: 16px; }
-.oc-dl dt { color: #6b7280; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+.oc-dl dt { color: #4b5563; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
 .oc-dl dd { margin: 4px 0 0; color: #1f2937; font-size: 14px; line-height: 1.6; }
 .oc-pay { display: inline-block; margin-top: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 .oc-pay--paid { background: #dcfce7; color: #166534; }
@@ -73,5 +73,5 @@
   .oc-confetti { display: none; }
 }
 .oc-note--ok { background: #f0fdf4; color: #166534; text-align: center; }
-.oc-cancel-line { margin: 22px 0 0; color: #6b7280; font-size: 14px; text-align: center; }
+.oc-cancel-line { margin: 22px 0 0; color: #4b5563; font-size: 14px; text-align: center; }
 .oc-cancel-line button { padding: 0; border: 0; background: none; color: #dc2626; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }

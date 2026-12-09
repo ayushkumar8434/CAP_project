@@ -50,7 +50,7 @@ export const orderMails = {
   placed: (order) => (name) => ({
     subject: `Order ${order.reference} placed`,
     title: "Thanks for your order",
-    lines: [`Hi ${name}, we have your order ${order.reference} for ${inr(order.total)}.`, ...order.items.map((i) => `${i.title} (${inr(i.price)})`), "You can cancel for free until it ships."],
+    lines: [`Hi ${name}, we have your order ${order.reference} for ${inr(order.total)}.`, ...order.items.map((i) => `${i.title} (${inr(i.price)})`), "You can cancel for free until it ships.", ...(order.trackToken ? [`Share this link to show the progress without sharing your account: ${siteUrl()}/track/${order.trackToken}`] : [])],
     button: link("/orders", "Track my order"),
   }),
   status: (order, status) => (name) => ({
@@ -79,3 +79,32 @@ export const priceDropMail = (phone, oldPrice) => (name) => ({
   lines: [`Hi ${name}, ${phone.title} went from ${inr(oldPrice)} to ${inr(phone.price)}.`, "Phones sell fast, and each one can only be bought once."],
   button: link(`/phones/${phone._id}`, "View the phone"),
 });
+
+export const savedSearchMail = (phone, label) => (name) => ({
+  subject: `New match: ${phone.title} for ${inr(phone.price)}`,
+  title: "A new phone matches your search",
+  lines: [`Hi ${name}, ${phone.title} (${phone.storage}, ${phone.condition}) was just listed for ${inr(phone.price)}.`, `Your saved search: ${label}.`],
+  button: link(`/phones/${phone._id}`, "View the phone"),
+});
+
+export const verifyMail = (url) => (name) => ({
+  subject: "Confirm your PocketPhone email",
+  title: "Confirm your email",
+  lines: [`Hi ${name}, welcome to PocketPhone. Please confirm this email address so you can list phones, make offers and place orders.`, "The link works for 24 hours."],
+  button: { label: "Confirm my email", url },
+});
+
+export const reviewMails = {
+  received: (review) => (name) => ({
+    subject: `You got a ${review.rating}-star review`,
+    title: "A buyer reviewed you",
+    lines: [`Hi ${name}, a buyer gave you ${review.rating} out of 5 for ${review.phoneTitle}.`, ...(review.comment ? [`"${review.comment}"`] : []), "You can reply once, and your reply shows under the review."],
+    button: link("/seller", "Open my dashboard"),
+  }),
+  replied: (review) => (name) => ({
+    subject: `The seller replied to your review of ${review.phoneTitle}`,
+    title: "The seller replied",
+    lines: [`Hi ${name}, the seller answered your review:`, `"${review.reply.text}"`],
+    button: link("/orders", "My orders"),
+  }),
+};

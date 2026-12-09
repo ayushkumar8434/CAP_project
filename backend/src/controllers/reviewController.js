@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import Order from "../models/Order.js";
 import Phone from "../models/Phone.js";
 import Review from "../models/Review.js";
+import { notifyUser, reviewMails } from "../services/notify.js";
 
 const fail = (res, status, message) => res.status(status).json({ success: false, message });
 
@@ -30,6 +31,7 @@ export const createReview = async (req, res) => {
       rating,
       comment,
     });
+    notifyUser(sellerId, reviewMails.received(review));
     return res.status(201).json({ success: true, review });
   } catch (err) {
     if (err?.code === 11000) return fail(res, 409, "You already reviewed this phone.");
@@ -43,8 +45,8 @@ export const sellerReviews = async (req, res) => {
   if (!mongoose.isValidObjectId(sellerId)) return fail(res, 400, "Invalid seller.");
   const _id = new mongoose.Types.ObjectId(sellerId);
   const [stats, reviews] = await Promise.all([
-    Review.aggregate([{ $match: { seller: _id } }, { $group: { _id: "$rating", n: { $sum: 1 } } }]),
-    Review.find({ seller: _id }).sort({ createdAt: -1 }).limit(20).populate("buyer", "name"),
+    Review.aggregate([{ $match: { seller: _id, hidden: { $ne: true } } }, { $group: { _id: "$rating", n: { $sum: 1 } } }]),
+    Review.find({ seller: _id, hidden: { $ne: true } }).sort({ createdAt: -1 }).limit(20).populate("buyer", "name"),
   ]);
   const breakdown = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
   let count = 0;
@@ -65,8 +67,42 @@ export const sellerReviews = async (req, res) => {
       rating: r.rating,
       comment: r.comment,
       phoneTitle: r.phoneTitle,
+      reply: r.reply?.text ? { text: r.reply.text, at: r.reply.at } : null,
       buyerName: (r.buyer?.name || "Buyer").trim().split(/\s+/)[0],
       createdAt: r.createdAt,
     })),
   });
+};
+
+/** POST /api/reviews/:id/reply { text }. The seller who was reviewed answers once. */
+export const replyToReview = async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) return fail(res, 400, "Invalid review.");
+  const text = typeof req.body?.text === "string" ? req.body.text.trim().slice(0, 300) : "";
+  if (!text) return fail(res, 400, "Write your reply first.");
+  const review = await Review.findOneAndUpdate(
+    { _id: req.params.id, seller: req.user.id, "reply.text": { $exists: false } },
+    { $set: { reply: { text, at: new Date() } } },
+    { returnDocument: "after" }
+  );
+  if (!review) {
+    const exists = await Review.exists({ _id: req.params.id, seller: req.user.id });
+    return exists ? fail(res, 409, "You already replied to this review.") : fail(res, 404, "Review not found.");
+  }
+  notifyUser(review.buyer, reviewMails.replied(review));
+  res.json({ success: true, review });
+};
+
+export const REPORT_REASONS = ["Not a real buyer", "Rude or abusive", "Spam", "Other"];
+
+/** POST /api/reviews/:id/report { reason }. Anyone except the reviewer, once each. An admin decides what happens next. */
+export const reportReview = async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) return fail(res, 400, "Invalid review.");
+  const reason = REPORT_REASONS.includes(req.body?.reason) ? req.body.reason : "Other";
+  const review = await Review.findById(req.params.id);
+  if (!review) return fail(res, 404, "Review not found.");
+  if (String(review.buyer) === req.user.id) return fail(res, 400, "You cannot report your own review.");
+  if (review.reports.some((r) => String(r.by) === req.user.id)) return fail(res, 409, "You already reported this review.");
+  review.reports.push({ by: req.user.id, reason });
+  await review.save();
+  res.status(201).json({ success: true, message: "Thanks. We will take a look." });
 };

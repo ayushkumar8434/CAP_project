@@ -11,6 +11,7 @@ import OfferBox from '../components/OfferBox'
 import SellerReviews from '../components/SellerReviews'
 import PriceHistory from '../components/PriceHistory'
 import CompareButton from '../components/CompareButton'
+import { trackViewed } from '../utils/recent'
 import { imageUrl, PLACEHOLDER_IMAGE } from '../utils/images'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import './PhoneDetails.css'
@@ -39,6 +40,9 @@ function PhoneDetails() {
   )
 
 
+  useEffect(() => {
+    if (phone) trackViewed(phone)
+  }, [phone])
   const addToCart = () => {
     const cart = JSON.parse(localStorage.getItem('cart') || '[]')
     

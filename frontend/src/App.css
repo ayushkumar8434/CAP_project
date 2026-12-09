@@ -123,3 +123,7 @@ img { max-width: 100%; }
     min-height: 44px;
   }
 }
+.route-fallback { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 50vh; color: #4b5563; font-size: 14px; }
+.route-fallback-dot { width: 12px; height: 12px; border-radius: 50%; background: #16a34a; animation: route-pulse 900ms ease-in-out infinite alternate; }
+@keyframes route-pulse { from { opacity: 0.3; transform: scale(0.8); } to { opacity: 1; transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .route-fallback-dot { animation: none; } }

@@ -1,7 +1,7 @@
 .ph { margin: 16px 0; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; }
 .ph-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; font-size: 14px; color: #0b3d2e; }
 .ph-drop { color: #15803d; font-size: 13px; font-weight: 700; }
-.ph-flat { color: #6b7280; font-size: 13px; }
+.ph-flat { color: #4b5563; font-size: 13px; }
 .ph-chart { display: block; width: 100%; height: 64px; }
-.ph-axis { display: flex; justify-content: space-between; margin-top: 4px; color: #6b7280; font-size: 12px; }
-.ph-note { margin: 12px 0; color: #6b7280; font-size: 13px; }
+.ph-axis { display: flex; justify-content: space-between; margin-top: 4px; color: #4b5563; font-size: 12px; }
+.ph-note { margin: 12px 0; color: #4b5563; font-size: 13px; }

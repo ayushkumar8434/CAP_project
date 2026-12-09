@@ -19,7 +19,7 @@
 
 .phone-listing-eyebrow {
   margin-bottom: 10px;
-  color: var(--newphone-green);
+  color: #15803d;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.6px;
@@ -83,7 +83,7 @@
   border: none;
   border-radius: 6px;
   background: transparent;
-  color: var(--newphone-green);
+  color: #15803d;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -255,7 +255,7 @@
 .pagination-button:hover:not(:disabled) {
   border-color: var(--newphone-green);
   background: var(--newphone-light-green);
-  color: var(--newphone-green);
+  color: #15803d;
 }
 
 .pagination-button:disabled {
@@ -288,7 +288,7 @@
 .pagination-page:hover {
   border-color: var(--newphone-green);
   background: var(--newphone-light-green);
-  color: var(--newphone-green);
+  color: #15803d;
 }
 
 .pagination-page.active {

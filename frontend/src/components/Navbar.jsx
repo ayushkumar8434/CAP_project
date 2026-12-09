@@ -2,6 +2,7 @@ import './Navbar.css'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import { useWishlist } from '../context/wishlistContext'
+import SearchBox from './SearchBox'
 import { API_BASE_URL } from '../config'
 
 function Logo({ onClick }) {
@@ -23,7 +24,6 @@ function Navbar() {
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
   const [userOpen, setUserOpen] = useState(false)
-  const [query, setQuery] = useState('')
   const [scrolled, setScrolled] = useState(false)
   const [, forceRender] = useState(0)
   const menuButtonRef = useRef(null)
@@ -115,12 +115,6 @@ function Navbar() {
     navigate('/')
   }
 
-  function handleSearch(e) {
-    e.preventDefault()
-    const q = query.trim()
-    closeAll()
-    navigate(q ? `/phones?q=${encodeURIComponent(q)}` : '/phones')
-  }
 
   if (pathname === '/login') {
     return (
@@ -138,19 +132,7 @@ function Navbar() {
       <nav className="nb-inner" aria-label="Main navigation">
         <Logo onClick={closeAll} />
 
-        <form className="nb-search" role="search" onSubmit={handleSearch}>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" />
-          </svg>
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search phones, e.g. iPhone 13"
-            aria-label="Search phones"
-          />
-        </form>
+        <SearchBox onNavigate={closeAll} />
 
         <button
           className="nav-menu-toggle"
@@ -171,7 +153,7 @@ function Navbar() {
           <Link to="/sell-quote" onClick={closeAll}>Sell</Link>
 
           {isLoggedIn && (
-            <Link to="/cart" className="nav-cart-link" onClick={closeAll} aria-label={`Cart, ${cartCount} items`}>
+            <Link to="/cart" className="nav-cart-link" onClick={closeAll}>
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M3 4h2l2.2 11h10.5L20 8H6.2" />
                 <circle cx="9" cy="19" r="1.4" />
@@ -201,6 +183,7 @@ function Navbar() {
               {userOpen && (
                 <div className="nav-menu" role="menu">
                   {isAdmin && <Link role="menuitem" to="/admin" onClick={closeAll}>Admin panel</Link>}
+                  <Link role="menuitem" to="/saved-searches" onClick={closeAll}>Saved searches</Link>
                   <Link role="menuitem" to="/wishlist" onClick={closeAll}>Wishlist{savedIds.length > 0 ? ` (${savedIds.length})` : ''}</Link>
                   <Link role="menuitem" to="/offers" onClick={closeAll}>Offers{offerCount > 0 ? ` (${offerCount})` : ''}</Link>
                   <Link role="menuitem" to="/orders" onClick={closeAll}>Your orders</Link>

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { API_BASE_URL } from '../../config'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { Stars } from '../../components/Stars'
+import SellerReviews from '../../components/SellerReviews'
 import './SellerDashboard.css'
 
 const inr = (n) =>
@@ -91,6 +92,11 @@ function SellerDashboard() {
                 )}
               </div>
             </div>
+
+            <section className="sd-card sd-reviews">
+              <h2>Your reviews</h2>
+              <SellerReviews sellerId={JSON.parse(localStorage.getItem('user') || '{}')._id} />
+            </section>
 
             <section className="sd-card">
               <h2>Recent sales</h2>

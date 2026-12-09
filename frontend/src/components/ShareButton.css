@@ -1,4 +1,4 @@
-.share { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; color: #6b7280; font-size: 13px; font-weight: 600; flex-wrap: wrap; }
+.share { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; color: #4b5563; font-size: 13px; font-weight: 600; flex-wrap: wrap; }
 .share-btn { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid #dfe5e2; border-radius: 999px; background: #fff; color: #1f2937; font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; }
 .share-btn:hover { border-color: #16a34a; background: #f0fdf4; }
 .share-btn--wa { border-color: #25d366; color: #0f7a37; }

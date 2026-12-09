@@ -1,9 +1,9 @@
 .brands { padding-top: 64px; }
 
 .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
-.section-eyebrow { margin: 0 0 6px; color: #16a34a; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; }
+.section-eyebrow { margin: 0 0 6px; color: #15803d; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; }
 .section-head h2 { margin: 0; color: #0b3d2e; font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -0.8px; }
-.section-link { color: #16a34a; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.section-link { color: #15803d; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .section-link:hover { color: #0b3d2e; }
 
 .brand-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }

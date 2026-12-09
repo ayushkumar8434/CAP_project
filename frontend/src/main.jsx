@@ -12,3 +12,10 @@ createRoot(document.getElementById('root')).render(
     </ToastProvider>
   </StrictMode>,
 )
+
+// Offline support only in the built site, so it never gets in the way while developing.
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {})
+  })
+}

@@ -3,21 +3,21 @@
 .tu-head:hover { background: #f7faf8; }
 .tu-icon { display: inline-flex; flex: 0 0 40px; height: 40px; align-items: center; justify-content: center; border-radius: 12px; background: #fef3c7; color: #b45309; font-size: 20px; font-weight: 800; }
 .tu-head strong { display: block; color: #0b3d2e; font-size: 15px; }
-.tu-head small { display: block; margin-top: 2px; color: #6b7280; font-size: 13px; line-height: 1.4; }
-.tu-caret { margin-left: auto; color: #16a34a; font-size: 22px; font-weight: 700; }
+.tu-head small { display: block; margin-top: 2px; color: #4b5563; font-size: 13px; line-height: 1.4; }
+.tu-caret { margin-left: auto; color: #15803d; font-size: 22px; font-weight: 700; }
 .tu-body { padding: 4px 16px 18px; border-top: 1px dashed #e6ebe8; }
 .tu-row { display: grid; grid-template-columns: 1fr 1fr 0.8fr; gap: 8px; margin-top: 14px; }
 .tu-row select { min-height: 44px; padding: 0 10px; border: 1px solid #dfe5e2; border-radius: 10px; background: #fff; color: #111827; font: inherit; font-size: 14px; }
-.tu-row select:disabled { background: #f6f8f7; color: #9ca3af; }
+.tu-row select:disabled { background: #f6f8f7; color: #6b7280; }
 .tu-row select:focus { outline: none; border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12); }
 .tu-shapes { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
 .tu-shapes button { padding: 8px 14px; border: 1px solid #dfe5e2; border-radius: 999px; background: #fff; color: #374151; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
-.tu-shapes button.is-on { border-color: #16a34a; background: #16a34a; color: #fff; }
+.tu-shapes button.is-on { border-color: #16a34a; background: #15803d; color: #fff; }
 .tu-result { margin-top: 14px; padding: 14px; border-radius: 12px; background: #f7faf8; }
 .tu-sum { display: flex; justify-content: space-between; padding: 5px 0; color: #374151; font-size: 14px; }
 .tu-minus strong { color: #dc2626; }
 .tu-net { margin-top: 6px; padding: 10px 12px; border-radius: 10px; background: #0b3d2e; color: #fff; font-size: 15px; }
 .tu-net strong { color: #fbbf24; font-size: 18px; }
-.tu-hint { margin: 10px 0 0; color: #6b7280; font-size: 12px; line-height: 1.55; }
-.tu-hint a { color: #16a34a; font-weight: 600; }
+.tu-hint { margin: 10px 0 0; color: #4b5563; font-size: 12px; line-height: 1.55; }
+.tu-hint a { color: #15803d; font-weight: 600; }
 @media (max-width: 520px) { .tu-row { grid-template-columns: 1fr; } }

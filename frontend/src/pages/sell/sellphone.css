@@ -13,14 +13,14 @@
 }
 
 .sell-back-link {
-	color: #6b7280;
+	color: #4b5563;
 	font-size: 14px;
 	text-decoration: none;
 }
 
 .sell-back-link span {
 	padding: 0 8px;
-	color: #9ca3af;
+	color: #6b7280;
 }
 
 .sell-page-header {
@@ -29,7 +29,7 @@
 }
 
 .sell-eyebrow {
-	color: #16a34a;
+	color: #15803d;
 	font-size: 12px;
 	font-weight: 700;
 	letter-spacing: 1.5px;
@@ -45,7 +45,7 @@
 }
 
 .sell-page-description {
-	color: #6b7280;
+	color: #4b5563;
 	font-size: 15px;
 	line-height: 1.6;
 }
@@ -100,7 +100,7 @@
 
 .sell-message p {
 	margin: 0;
-	color: #6b7280;
+	color: #4b5563;
 	font-size: 14px;
 	line-height: 1.5;
 }
@@ -165,7 +165,7 @@
 
 .sell-form-input:disabled {
 	background: #f9fafb;
-	color: #9ca3af;
+	color: #6b7280;
 	cursor: not-allowed;
 }
 
@@ -192,7 +192,7 @@
 
 .sell-form-hint {
 	margin-top: 6px;
-	color: #9ca3af;
+	color: #6b7280;
 	font-size: 13px;
 	line-height: 1.5;
 }
@@ -240,7 +240,7 @@
 
 .sell-form-note {
 	margin-top: 12px;
-	color: #9ca3af;
+	color: #6b7280;
 	font-size: 13px;
 }
 

@@ -1,0 +1,3 @@
+.ssb { width: 100%; margin: 0 0 16px; padding: 10px 14px; border: 1px dashed #16a34a; border-radius: 12px; background: #f0fdf4; color: #166534; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background 150ms; }
+.ssb:hover { background: #dcfce7; }
+.ssb:disabled { opacity: 0.6; cursor: default; }

@@ -1,27 +1,27 @@
 .rc-page { min-height: calc(100vh - 72px); padding: 32px 20px 80px; background: #f6f8f7; }
 .rc-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: min(820px, 100%); margin: 0 auto 16px; }
-.rc-back { color: #16a34a; font-weight: 600; text-decoration: none; }
-.rc-loading, .rc-error { width: min(820px, 100%); margin: 40px auto; text-align: center; color: #6b7280; }
+.rc-back { color: #15803d; font-weight: 600; text-decoration: none; }
+.rc-loading, .rc-error { width: min(820px, 100%); margin: 40px auto; text-align: center; color: #4b5563; }
 .rc-sheet { width: min(820px, 100%); margin: 0 auto; padding: 40px; border: 1px solid #e6ebe8; border-radius: 6px; background: #fff; box-shadow: 0 10px 30px rgba(11, 61, 46, 0.08); }
 .rc-head { display: flex; justify-content: space-between; gap: 24px; padding-bottom: 22px; border-bottom: 2px solid #0b3d2e; flex-wrap: wrap; }
 .rc-brand { margin: 0; color: #0b3d2e; font-size: 28px; font-weight: 800; letter-spacing: -1px; }
-.rc-brand span { color: #16a34a; }
-.rc-sub { margin: 4px 0 0; color: #6b7280; font-size: 14px; }
+.rc-brand span { color: #15803d; }
+.rc-sub { margin: 4px 0 0; color: #4b5563; font-size: 14px; }
 .rc-head dl { display: grid; gap: 6px; margin: 0; font-size: 14px; }
 .rc-head dl div { display: flex; gap: 14px; justify-content: space-between; }
-.rc-head dt { color: #6b7280; }
+.rc-head dt { color: #4b5563; }
 .rc-head dd { margin: 0; color: #111827; font-weight: 600; }
 .rc-cap { text-transform: capitalize; }
 .rc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0; }
-.rc-cols h2 { margin: 0 0 6px; color: #6b7280; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+.rc-cols h2 { margin: 0 0 6px; color: #4b5563; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
 .rc-cols p { margin: 0; color: #1f2937; font-size: 14px; line-height: 1.7; }
 .rc-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.rc-table th { padding: 10px 8px; border-bottom: 1px solid #d1d5db; color: #6b7280; font-size: 12px; letter-spacing: 0.5px; text-align: left; text-transform: uppercase; }
+.rc-table th { padding: 10px 8px; border-bottom: 1px solid #d1d5db; color: #4b5563; font-size: 12px; letter-spacing: 0.5px; text-align: left; text-transform: uppercase; }
 .rc-table td { padding: 12px 8px; border-bottom: 1px solid #f0f2f1; color: #1f2937; }
 .rc-right { text-align: right !important; white-space: nowrap; }
 .rc-table tfoot td { border-bottom: 0; }
 .rc-total td { padding-top: 14px; border-top: 2px solid #0b3d2e; color: #0b3d2e; font-size: 17px; font-weight: 800; }
-.rc-note { margin: 28px 0 0; color: #6b7280; font-size: 12px; line-height: 1.6; }
+.rc-note { margin: 28px 0 0; color: #4b5563; font-size: 12px; line-height: 1.6; }
 @media (max-width: 600px) { .rc-sheet { padding: 22px; } .rc-cols { grid-template-columns: 1fr; } }
 
 /* When printing, show only the receipt itself */

@@ -9,9 +9,12 @@ import {
   getMyPhones,
   getAvailability,
   getPriceHistory,
+  getSuggestions,
 } from "../controllers/searchController.js";
 import { getPhoneInsights, getBatchInsights, getSimilarPhones } from "../controllers/insightController.js";
 import { authMiddleware } from "../middleware/authMiddleware.js";
+import { rateLimit } from "../middleware/rateLimit.js";
+import { requireVerifiedEmail } from "../middleware/requireVerified.js";
 
 const router = Router();
 
@@ -25,6 +28,7 @@ router.get("/search", searchPhones);
 // Logged-in seller's own listings (must be before /:id)
 router.get("/mine", authMiddleware, getMyPhones);
 
+router.get("/suggest", rateLimit({ max: 120 }), (req, res, next) => getSuggestions(req, res).catch(next));
 router.get("/availability", (req, res, next) => getAvailability(req, res).catch(next));
 // Get all phones with filtering, sorting and pagination
 router.get("/", getAllPhones);
@@ -39,7 +43,7 @@ router.get("/:id/insights", (req, res, next) => getPhoneInsights(req, res).catch
 router.get("/:id", getPhoneById);
 
 // POST create new phone (requires authentication)
-router.post("/", authMiddleware, createPhone);
+router.post("/", authMiddleware, requireVerifiedEmail, createPhone);
 
 // PUT update phone by ID (requires authentication + ownership check in controller)
 router.put("/:id", authMiddleware, updatePhone);

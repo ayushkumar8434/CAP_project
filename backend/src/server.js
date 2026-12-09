@@ -13,6 +13,8 @@ import wishlistRoutes from "./routes/wishlistRoutes.js";
 import offerRoutes from "./routes/offerRoutes.js";
 import reviewRoutes from "./routes/reviewRoutes.js";
 import sellerRoutes from "./routes/sellerRoutes.js";
+import savedSearchRoutes from "./routes/savedSearchRoutes.js";
+import trackRoutes from "./routes/trackRoutes.js";
 import uploadRoutes, { UPLOAD_DIR, serveUpload } from "./routes/uploadRoutes.js";
 
 dotenv.config();
@@ -40,6 +42,8 @@ app.use("/api/wishlist", wishlistRoutes);
 app.use("/api/offers", offerRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/seller", sellerRoutes);
+app.use("/api/saved-searches", savedSearchRoutes);
+app.use("/api/track", trackRoutes);
 app.use("/api/admin", adminRouter);
 app.use("/api/quotes", quoteRouter);
 app.use("/api/sell-requests", sellRequestRouter);

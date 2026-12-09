@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import SaveSearchButton from '../components/SaveSearchButton'
+import RecentlyViewed from '../components/RecentlyViewed'
 import PhoneCard from '../components/PhoneCard'
 import { CardSkeletons } from '../components/Skeleton'
 import { usePhoneInsights } from '../hooks/usePhoneInsights'
@@ -147,6 +149,7 @@ function PhoneListing() {
           </p>
         </header>
 
+        {searchParams.toString() === '' && <RecentlyViewed />}
         <div className="phone-listing-layout">
           {/* Filters Sidebar */}
           <aside className="phone-listing-filters">
@@ -161,6 +164,7 @@ function PhoneListing() {
               </button>
             </div>
 
+            <SaveSearchButton searchParams={searchParams} />
             {/* Search */}
             <div className="filter-group">
               <label htmlFor="search-input" className="filter-label">

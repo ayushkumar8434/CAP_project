@@ -40,7 +40,7 @@ export const dashboard = async (req, res) => {
       { $match: { "items.phone": { $in: mine } } },
       { $group: { _id: "$status", count: { $sum: 1 }, revenue: { $sum: "$items.price" } } },
     ]),
-    Review.aggregate([{ $match: { seller: me } }, { $group: { _id: null, count: { $sum: 1 }, average: { $avg: "$rating" } } }]),
+    Review.aggregate([{ $match: { seller: me, hidden: { $ne: true } } }, { $group: { _id: null, count: { $sum: 1 }, average: { $avg: "$rating" } } }]),
     Order.find({ status: { $ne: "cancelled" }, "items.phone": { $in: mine } })
       .sort({ createdAt: -1 })
       .limit(5)

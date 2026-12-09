@@ -91,6 +91,7 @@ export const createOrder = async (req, res) => {
     const order = await Order.create({
       user: req.user.id,
       reference: newReference(),
+      trackToken: crypto.randomBytes(16).toString("hex"),
       items: reserved.map((p) => ({
         phone: p._id,
         seller: p.seller,
@@ -126,6 +127,13 @@ export const createOrder = async (req, res) => {
 /** GET /api/orders/mine (auth) */
 export const myOrders = async (req, res) => {
   const found = await Order.find({ user: req.user.id }).sort({ createdAt: -1 });
+  // Orders from before tracking links existed get theirs the first time they are listed.
+  for (const o of found) {
+    if (!o.trackToken) {
+      o.trackToken = crypto.randomBytes(16).toString("hex");
+      await Order.updateOne({ _id: o._id, trackToken: { $exists: false } }, { $set: { trackToken: o.trackToken } });
+    }
+  }
   // Mark the items the buyer already rated, so the page can show the stars instead of a form.
   const reviews = await Review.find({ buyer: req.user.id, order: { $in: found.map((o) => o._id) } });
   const byKey = new Map(reviews.map((r) => [`${r.order}:${r.phone}`, { rating: r.rating, comment: r.comment }]));

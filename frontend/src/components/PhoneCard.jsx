@@ -25,7 +25,7 @@ function PhoneCard({ phone, insight }) {
   const chip = cut > 0 ? { text: `Dropped ${inr(cut)}`, tone: 'great' } : verdictChip(insight)
   const tilt = useTilt()
   return (
-    <Link to={`/phones/${phone._id}`} className="phone-card" aria-label={`${phone.title}, ${inr(phone.price)}`} {...tilt}>
+    <Link to={`/phones/${phone._id}`} className="phone-card" {...tilt}>
       <div className="phone-card-image-wrapper">
         <img
           src={firstImage(phone)}

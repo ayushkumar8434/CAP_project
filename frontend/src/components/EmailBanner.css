@@ -1,0 +1,3 @@
+.eb { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding: 8px 16px; background: #fef3c7; color: #78350f; font-size: 13px; text-align: center; }
+.eb button { padding: 4px 12px; border: 1px solid #b45309; border-radius: 999px; background: #fff; color: #78350f; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.eb button:disabled { opacity: 0.6; cursor: default; }

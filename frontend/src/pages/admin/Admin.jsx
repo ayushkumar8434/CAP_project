@@ -3,6 +3,8 @@ import { Navigate, useNavigate } from 'react-router-dom'
 import { API_BASE_URL } from '../../config'
 import { PAYMENT_LABELS, PAYMENT_STATUS } from '../orders/orderLabels'
 import './Admin.css'
+import AdminOverview from './AdminOverview'
+import AdminReviews from './AdminReviews'
 import { usePageTitle } from '../../hooks/usePageTitle'
 
 const inr = (n) =>
@@ -34,7 +36,7 @@ function isAdmin() {
 function Admin() {
   usePageTitle('Admin')
   const navigate = useNavigate()
-  const [tab, setTab] = useState('orders')
+  const [tab, setTab] = useState('overview')
   const [orders, setOrders] = useState([])
   const [requests, setRequests] = useState([])
   const [loading, setLoading] = useState(true)
@@ -99,13 +101,17 @@ function Admin() {
         </div>
 
         <div className="adm-tabs" role="tablist">
+          <button type="button" role="tab" aria-selected={tab === 'overview'} className={tab === 'overview' ? 'is-on' : ''} onClick={() => setTab('overview')}>Overview</button>
           <button type="button" role="tab" aria-selected={tab === 'orders'} className={tab === 'orders' ? 'is-on' : ''} onClick={() => setTab('orders')}>Orders ({orders.length})</button>
           <button type="button" role="tab" aria-selected={tab === 'sell'} className={tab === 'sell' ? 'is-on' : ''} onClick={() => setTab('sell')}>Pickup requests ({requests.length})</button>
+          <button type="button" role="tab" aria-selected={tab === 'reviews'} className={tab === 'reviews' ? 'is-on' : ''} onClick={() => setTab('reviews')}>Reported reviews</button>
         </div>
 
         {error && <p className="adm-error" role="alert">{error}</p>}
         {loading && <p>Loading...</p>}
 
+        {!loading && tab === 'overview' && <AdminOverview />}
+        {!loading && tab === 'reviews' && <AdminReviews />}
         {!loading && tab === 'orders' && (
           <div className="adm-table-wrap">
             <table className="adm-table">

@@ -38,13 +38,17 @@ Rule used everywhere: **the server decides the price**. The browser only sends i
 | Fair-price meter | Compares a phone with similar listings and says great, fair or high, only when there is enough data to compare |
 | Phone page | Photos, specs, seller, share button, similar phones, trade-up estimate, **price history chart** |
 | Compare phones | Pick up to 3 phones, see them side by side. The best value in each row is marked |
+| Search suggestions | Type 2 letters in the navbar: brands first, then models on sale now. Arrow keys work |
+| Saved searches | "Apple, under ₹20,000": tap *Alert me about new matches*. An email when a matching phone is listed, and a "3 new" badge on the saved search |
+| Recently viewed | The last 8 phones you opened, at the top of the browse page |
 | Price-drop alerts | Save a phone and you get an email when the seller lowers the price. The saved card shows "Dropped ₹X" for 7 days |
 | Make an offer | Negotiate the price (see section 3) |
 | Cart | Live check against the server: sold phones are flagged, price changes are shown, checkout is blocked until fixed. Undo on remove, "Move to wishlist" |
 | Wishlist | Saved on the server, so it follows the user to any device |
 | Checkout | Card (Stripe), UPI, net banking, wallet, cash on delivery |
 | Orders | Timeline (placed, shipped, delivered), receipt page, cancel with a reason |
-| Reviews | Rate the seller after delivery |
+| Reviews | Rate the seller after delivery. The seller can reply once, and anyone can report a review |
+| Share order progress | A tracking link anyone can open. It shows the phone, city and steps, never the price, address or contact details |
 
 ### Selling
 | Feature | What it does |
@@ -61,12 +65,15 @@ Rule used everywhere: **the server decides the price**. The browser only sends i
 - **Verified reviews.** Only a buyer of a delivered order can review, once per phone. Only the first name is shown.
 
 ### Platform
-- Accounts: forgot password and reset by email (token is hashed, works once, expires in 1 hour, same answer for unknown emails)
+- Accounts: email confirmation on sign up (listing, offering and buying need a confirmed email once email is set up), forgot password and reset by email (token is hashed, works once, expires in 1 hour, same answer for unknown emails)
 - Emails (SMTP optional): password reset, new offer, counter, accepted, declined, order placed, shipped, delivered, cancelled, a sale, price drop
 - Photos stored in MongoDB, resized to 1200px WEBP (about 100 KB each), so they survive redeploys
-- Admin panel: all orders, change status, all pickup requests (admin role is set with `node src/makeAdmin.js email`)
+- Admin panel: **Overview** (orders per day, revenue, top brands, why buyers cancel), all orders, change status, all pickup requests (admin role is set with `node src/makeAdmin.js email`)
 - Toasts with Undo, confirm dialogs, skeleton loading, page titles, receipts, FAQ, Terms, Privacy
 - Motion: page fade, scroll reveal, 3D card tilt, cursor spotlight, price ticker, respects "reduce motion"
+- Installable app (manifest, icons) and a small offline mode: the app still opens and the cart still works without internet
+- Faster first load: pages load on demand (main script 450 kB -> 308 kB)
+- Accessibility: every main page passes the axe-core WCAG 2 A and AA check for serious problems
 - Security basics: JWT, bcrypt, rate limits on public endpoints, upload file-signature check, CORS limited to the site, atomic "one buyer per phone"
 
 ---
@@ -107,18 +114,16 @@ Rule used everywhere: **the server decides the price**. The browser only sends i
 
 ## 5. Known gaps (be honest about these)
 
-Fixed since the first version: photos lost on redeploy (now in MongoDB), no password reset, no notifications, tests missing from the repo, missing `og-image.png`.
-
 | Gap | Impact | Fix |
 |---|---|---|
 | **Stripe keys are placeholders** | Card payment and card refund do not work live. The refund success path was never tested against real Stripe | Add Stripe test keys, then pay, cancel and check the refund |
-| **Email needs SMTP settings on Render** | Without `SMTP_HOST` etc. the emails only appear in the server log, so password reset does not reach users | Add the SMTP variables (see `DEPLOYMENT.md`) |
-| **UPI, net banking, wallet are not real** | Orders stay "payment pending" | Use Stripe or Razorpay for these, or hide them |
+| **Email needs SMTP settings on Render** | Without `SMTP_HOST` etc. the emails only appear in the server log: no password reset, no confirm link, no alerts | Add the SMTP variables (see `DEPLOYMENT.md`) |
+| **UPI, net banking, wallet are not real** | Orders stay "payment pending" | Needs a payment gateway account (Razorpay or Stripe) |
 | **Sellers are never paid** | The sell flow ends at a pickup request. There is no inspection or payout | Out of scope for a demo. Say so clearly |
-| **Old photos on Render are gone** | Listings uploaded before the change point to files that no longer exist | Re-upload, or delete those listings |
-| **Render free plan sleeps** | First request after idle takes 30 to 60 seconds | Cron ping, or a paid plan |
+| **Old photos on Render are gone** | Listings uploaded before photos moved to MongoDB point to files that no longer exist | Re-upload, or delete those listings |
+| **Render free plan sleeps** | First request after idle takes 30 to 60 seconds | A GitHub Action pings the API every 10 minutes (`keepalive.yml`). GitHub may delay or pause it, so a paid plan is the real fix |
 | **Rate limits are in memory** | Reset on restart, not shared across servers | Fine for now |
-| **No email verification** | Anyone can sign up with someone else's email | Send a confirm link |
+| Offers on several phones from one seller as a bundle | Not built | Needs a bundle model on top of offers |
 | Social links and support email are defaults | Footer icons open the platform home pages | Set the `VITE_*` variables |
 | Browser tests need Chrome on your machine | They do not run in CI | API tests do run in CI |
 
@@ -128,23 +133,12 @@ Fixed since the first version: photos lost on redeploy (now in MongoDB), no pass
 
 Only buy and sell features.
 
-### Do first
 1. Add real **Stripe test keys** and run pay, cancel, refund once.
-2. Add the **SMTP variables** on Render (Gmail app password is enough) and try "Forgot password" on the live site.
-3. **Email verification** on sign up.
-
-### Strong additions
-4. **Saved searches with alerts**: "iPhone 13 under ₹30,000, 128GB". Email when a match is listed.
-5. **Seller reply** to a review, and report a review.
-6. **Make offers on several phones at once** from a seller (bundle price).
-7. **Admin dashboard with charts** (orders per day, top brands, refunds).
-8. **Order tracking page** with a shareable link.
-
-### Nice to have
-9. Search suggestions as you type, recently viewed phones.
-10. PWA install and offline cart.
-11. Accessibility pass and a Lighthouse score above 90.
-12. Real payments for UPI and wallets through a gateway.
+2. Add the **SMTP variables** on Render, then try sign up, "Forgot password" and an offer on the live site.
+3. **Bundle offers** (one price for several phones from the same seller).
+4. **Seller verification** (phone number OTP) for higher trust.
+5. A real **payment gateway** for UPI and wallets.
+6. Run Lighthouse on the live site and fix what it reports.
 
 ---
 
@@ -155,7 +149,7 @@ Only buy and sell features.
 - Added **verified-purchase seller reviews** with unique-index guarantees and aggregated ratings.
 - Made the cart **self-correcting**: it re-checks availability and price against the server and blocks checkout on sold phones.
 - Added **price history and price-drop email alerts**, a **compare-phones** page and a **seller dashboard** built from MongoDB aggregations.
-- Wrote **190+ API checks and 100+ browser checks**, run in CI (GitHub Actions) with a MongoDB service container.
+- Wrote **250+ API checks and 230+ browser checks** (including an axe-core accessibility audit of 20 pages), run in CI (GitHub Actions) with a MongoDB service container.
 - Deployed on Vercel, Render and MongoDB Atlas, with rate limiting, JWT auth, resized photo storage in MongoDB and hashed single-use password-reset tokens.
 
 ---

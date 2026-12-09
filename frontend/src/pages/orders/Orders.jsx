@@ -116,6 +116,19 @@ function Orders() {
   const navigate = useNavigate()
   const { toast } = useToast()
   const [cancelling, setCancelling] = useState(null)
+  // Copies a link anyone can open to see where the order is (no address, price or contact details).
+  async function shareTracking(order) {
+    const url = `${window.location.origin}/track/${order.trackToken}`
+    try {
+      if (navigator.share) await navigator.share({ title: `Order ${order.reference}`, url })
+      else {
+        await navigator.clipboard.writeText(url)
+        toast('Tracking link copied')
+      }
+    } catch (err) {
+      if (err?.name !== 'AbortError') toast(url)
+    }
+  }
   usePageTitle('Your orders')
   const [orders, setOrders] = useState([])
   const [loading, setLoading] = useState(true)
@@ -200,6 +213,9 @@ function Orders() {
               <div className="ord-foot-right">
                 <strong>Total {inr(o.total)}</strong>
                 <Link to={`/orders/${o._id}/receipt`} className="ord-receipt">Receipt</Link>
+                {o.trackToken && (
+                  <button type="button" className="ord-receipt" onClick={() => shareTracking(o)}>Share tracking</button>
+                )}
                 {o.status === 'placed' && (
                   <button type="button" className="ord-cancel" onClick={() => setCancelling(o)}>Cancel order</button>
                 )}

@@ -8,7 +8,7 @@
 .site-footer-follow { margin: 22px 0 10px; color: #86efac; font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
 .site-footer-social { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .site-footer-social a { display: inline-flex; width: 42px; height: 42px; align-items: center; justify-content: center; border: 1px solid rgba(220, 252, 231, 0.22); border-radius: 12px; color: #dcfce7; transition: background 160ms ease, color 160ms ease, transform 160ms ease; }
-.site-footer-social a:hover { background: #16a34a; border-color: #16a34a; color: #fff; transform: translateY(-3px); }
+.site-footer-social a:hover { background: #15803d; border-color: #16a34a; color: #fff; transform: translateY(-3px); }
 .site-footer-nav { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; }
 .site-footer-heading { margin: 0 0 6px; color: #86efac; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
 .site-footer-nav a { color: #e6f4ec; font-size: 14px; line-height: 1.4; text-decoration: none; transition: color 140ms ease; }

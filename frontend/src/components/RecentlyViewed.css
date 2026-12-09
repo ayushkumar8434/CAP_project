@@ -1,0 +1,9 @@
+.rv { margin: 0 0 24px; }
+.rv h2 { margin: 0 0 10px; color: #0b3d2e; font-size: 16px; }
+.rv ul { display: flex; gap: 12px; margin: 0; padding: 0 0 6px; overflow-x: auto; list-style: none; scroll-snap-type: x proximity; }
+.rv li { flex: none; width: 150px; scroll-snap-align: start; }
+.rv a { display: flex; flex-direction: column; gap: 4px; padding: 10px; border: 1px solid #e6ebe8; border-radius: 14px; background: #fff; color: inherit; text-decoration: none; transition: border-color 150ms, transform 150ms; }
+.rv a:hover { border-color: #16a34a; transform: translateY(-2px); }
+.rv img { width: 100%; height: 90px; padding: 4px; border-radius: 10px; background: #f3f6f4; object-fit: contain; }
+.rv span { overflow: hidden; color: #111827; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.rv strong { color: #0b3d2e; font-size: 14px; }

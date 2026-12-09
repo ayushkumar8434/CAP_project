@@ -1,0 +1,19 @@
+.sv-page { min-height: calc(100vh - 72px); padding: 48px 20px 80px; background: #f6f8f7; }
+.sv-inner { max-width: 760px; margin: 0 auto; }
+.sv-head { margin-bottom: 22px; }
+.sv-eyebrow { margin: 0 0 6px; color: #15803d; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; }
+.sv-head h1 { margin: 0 0 6px; color: #0b3d2e; font-size: 34px; font-weight: 800; letter-spacing: -1px; }
+.sv-head p:last-child { margin: 0; color: #4b5563; }
+.sv-error { padding: 10px 14px; border: 1px solid #fca5a5; border-radius: 10px; background: #fef2f2; color: #b91c1c; }
+.sv-empty { padding: 56px 24px; text-align: center; border: 1px dashed #cbd9d0; border-radius: 20px; background: #fff; }
+.sv-empty > div { font-size: 48px; }
+.sv-empty h2 { margin: 8px 0; color: #0b3d2e; }
+.sv-empty p { margin: 0 0 20px; color: #4b5563; }
+.sv-card { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 12px; padding: 16px 20px; border: 1px solid #e6ebe8; border-radius: 18px; background: #fff; }
+.sv-card > div:first-child { flex: 1 1 220px; }
+.sv-card strong { display: block; color: #0b3d2e; font-size: 16px; }
+.sv-card small { color: #4b5563; font-size: 12px; }
+.sv-new { padding: 3px 12px; border-radius: 999px; background: #15803d; color: #fff; font-size: 12px; font-weight: 800; }
+.sv-actions { display: flex; align-items: center; gap: 12px; }
+.sv-delete { padding: 8px 4px; border: 0; background: none; color: #4b5563; font: inherit; font-size: 13px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.sv-delete:hover { color: #b91c1c; }

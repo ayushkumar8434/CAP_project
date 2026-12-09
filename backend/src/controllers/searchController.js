@@ -2,6 +2,7 @@ import Phone from "../models/Phone.js";
 import mongoose from "mongoose";
 import { closeOffersForPhones } from "../services/offers.js";
 import { alertPriceDrop, recentDrop } from "../services/priceAlerts.js";
+import { alertSavedSearches } from "../services/savedSearches.js";
 
 /**
  * ⚠️ IMPORTANT: This controller uses Phone model from ../models/Phone.js
@@ -13,7 +14,7 @@ import { alertPriceDrop, recentDrop } from "../services/priceAlerts.js";
 /**
  * Build filter object from query parameters
  */
-const buildFilterObject = (queryParams) => {
+export const buildFilterObject = (queryParams) => {
   const {
     q,
     brand,
@@ -386,6 +387,7 @@ export const createPhone = async (req, res) => {
       images: images || [],
       seller,
     });
+    alertSavedSearches(phone);
 
     // Populate seller information
     await phone.populate("seller", "name");
@@ -607,6 +609,31 @@ export const deletePhone = async (req, res) => {
       error: error.message,
     });
   }
+};
+
+/**
+ * GET /api/phones/suggest?q=iph (public)
+ * Up to 6 ideas for the search box: matching brands first, then models people can buy right now.
+ */
+export const getSuggestions = async (req, res) => {
+  const q = typeof req.query.q === "string" ? req.query.q.trim().slice(0, 40) : "";
+  if (q.length < 2) return res.status(200).json({ success: true, suggestions: [] });
+  const rx = { $regex: q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" };
+  const found = await Phone.find({ status: "available", $or: [{ title: rx }, { brand: rx }, { model: rx }] })
+    .select("brand model title")
+    .limit(60);
+  const brands = new Map();
+  const models = new Map();
+  for (const p of found) {
+    if (new RegExp(rx.$regex, "i").test(p.brand)) brands.set(p.brand, (brands.get(p.brand) || 0) + 1);
+    const label = p.model && p.brand ? (p.model.toLowerCase().startsWith(p.brand.toLowerCase()) ? p.model : `${p.brand} ${p.model}`) : p.title;
+    models.set(label, (models.get(label) || 0) + 1);
+  }
+  const suggestions = [
+    ...[...brands].map(([label, n]) => ({ type: "brand", label, count: n })),
+    ...[...models].sort((a, b) => b[1] - a[1]).map(([label, n]) => ({ type: "phone", label, count: n })),
+  ].slice(0, 6);
+  return res.status(200).json({ success: true, suggestions });
 };
 
 /**

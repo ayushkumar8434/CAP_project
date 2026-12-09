@@ -41,6 +41,8 @@ const orderSchema = new mongoose.Schema(
     },
     status: { type: String, enum: ORDER_STATUSES, default: "placed" },
     cancelReason: String,
+    // A random link token, so a buyer can share order progress without sharing an account.
+    trackToken: { type: String, unique: true, sparse: true },
     history: [{ status: String, at: { type: Date, default: Date.now }, _id: false }],
   },
   { timestamps: true }

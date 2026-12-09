@@ -3,6 +3,7 @@ import jwt from "jsonwebtoken";
 import crypto from "crypto";
 import User from "../models/User.js";
 import { sendMail, siteUrl } from "../services/mailer.js";
+import { notifyUser, verifyMail } from "../services/notify.js";
 
 const invalidCredentialsResponse = {
   success: false,
@@ -43,10 +44,14 @@ export async function registerUser(req, res) {
       name,
       email: normalizedEmail,
       password: hashedPassword,
+      emailVerified: false,
     });
+    sendVerification(user);
 
     const userResponse = user.toObject();
     delete userResponse.password;
+    delete userResponse.verifyTokenHash;
+    delete userResponse.verifyExpires;
 
     return res.status(201).json({
       success: true,
@@ -107,6 +112,7 @@ export async function loginUser(req, res) {
         name: user.name,
         email: user.email,
         role: user.role,
+        emailVerified: user.emailVerified !== false,
       },
     });
   } catch {
@@ -161,4 +167,41 @@ export async function resetPassword(req, res) {
   user.resetExpires = undefined;
   await user.save();
   return res.status(200).json({ success: true, message: "Password changed. You can log in now." });
+}
+
+/** Makes a fresh confirm link (valid 24 hours) and emails it. */
+async function sendVerification(user) {
+  try {
+    const token = crypto.randomBytes(32).toString("hex");
+    user.verifyTokenHash = hashToken(token);
+    user.verifyExpires = new Date(Date.now() + 24 * 3600 * 1000);
+    await user.save();
+    notifyUser(user._id, verifyMail(`${siteUrl()}/verify-email?token=${token}`));
+  } catch (err) {
+    console.error("Verification mail error:", err.message);
+  }
+}
+
+/** POST /api/auth/verify { token } */
+export async function verifyEmail(req, res) {
+  const { token } = req.body ?? {};
+  if (typeof token !== "string" || !/^[a-f0-9]{64}$/.test(token)) {
+    return res.status(400).json({ success: false, message: "This confirmation link is not valid." });
+  }
+  const user = await User.findOne({ verifyTokenHash: hashToken(token), verifyExpires: { $gt: new Date() } }).select("+verifyTokenHash +verifyExpires");
+  if (!user) return res.status(400).json({ success: false, message: "This link has expired or was already used. Ask for a new one from your account." });
+  user.emailVerified = true;
+  user.verifyTokenHash = undefined;
+  user.verifyExpires = undefined;
+  await user.save();
+  return res.status(200).json({ success: true, message: "Email confirmed. Thank you!" });
+}
+
+/** POST /api/auth/resend-verification (logged in) */
+export async function resendVerification(req, res) {
+  const user = await User.findById(req.user.id);
+  if (!user) return res.status(404).json({ success: false, message: "User not found." });
+  if (user.emailVerified !== false) return res.status(200).json({ success: true, message: "Your email is already confirmed." });
+  await sendVerification(user);
+  return res.status(200).json({ success: true, message: "We sent a new link to your email." });
 }
